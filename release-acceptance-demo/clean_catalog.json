@@ -1,0 +1,102 @@
+[
+  {
+    "operation": "connector.file.read/v1",
+    "inputs": {
+      "source": "connector.file.grant/v1"
+    },
+    "output": "text.raw/v1",
+    "available": false,
+    "reason": "No active file grants"
+  },
+  {
+    "operation": "connector.http.get/v1",
+    "inputs": {
+      "source": "connector.http.grant/v1"
+    },
+    "output": "text.raw/v1",
+    "available": false,
+    "reason": "No active http grants"
+  },
+  {
+    "operation": "csv.normalize/v1",
+    "inputs": {
+      "csv": "expense.csv/v1"
+    },
+    "output": "expense.rows/v1",
+    "proof": "Reconcile each normalized row with source CSV",
+    "available": true
+  },
+  {
+    "operation": "rows.categories/v1",
+    "inputs": {
+      "rows": "expense.rows/v1"
+    },
+    "output": "expense.categories/v1",
+    "proof": "Reconcile sorted distinct categories",
+    "available": true
+  },
+  {
+    "operation": "rows.count/v1",
+    "inputs": {
+      "rows": "expense.rows/v1"
+    },
+    "output": "expense.count/v1",
+    "proof": "Independent iteration count",
+    "available": true
+  },
+  {
+    "operation": "rows.net/v1",
+    "inputs": {
+      "rows": "expense.rows/v1"
+    },
+    "output": "expense.net/v1",
+    "proof": "Reconcile against grouped totals",
+    "available": true
+  },
+  {
+    "operation": "rows.summary/v1",
+    "inputs": {
+      "rows": "expense.rows/v1"
+    },
+    "output": "expense.summary/v1",
+    "proof": "Independently reconcile groups and total",
+    "available": true
+  },
+  {
+    "operation": "summary.report/v1",
+    "inputs": {
+      "summary": "expense.summary/v1",
+      "count": "expense.count/v1"
+    },
+    "output": "expense.report/v1",
+    "proof": "Verify independent count, total and rendered category lines",
+    "available": true
+  },
+  {
+    "operation": "text.tokenize/v1",
+    "inputs": {
+      "text": "text.raw/v1"
+    },
+    "output": "text.words/v1",
+    "proof": "Reconcile casefolded whitespace-delimited tokens",
+    "available": true
+  },
+  {
+    "operation": "words.count/v1",
+    "inputs": {
+      "words": "text.words/v1"
+    },
+    "output": "text.count/v1",
+    "proof": "Independent iteration count",
+    "available": true
+  },
+  {
+    "operation": "words.frequency/v1",
+    "inputs": {
+      "words": "text.words/v1"
+    },
+    "output": "text.frequency/v1",
+    "proof": "Independently count each unique token",
+    "available": true
+  }
+]

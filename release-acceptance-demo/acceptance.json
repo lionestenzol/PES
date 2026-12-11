@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "result": 42,
+  "recovery_result": 42,
+  "restart": "pass",
+  "receipt_reconciliation": "pass",
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "scope": "restricted integer expression, explicit typed goal and fixture approvals"
+}

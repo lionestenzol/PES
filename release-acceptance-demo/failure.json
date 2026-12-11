@@ -1,0 +1,998 @@
+{
+  "format": "pes/terminal-receipt/v2",
+  "workflow": "capability-plan/v1",
+  "run": {
+    "run_id": "failure",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "failed",
+    "created_at": "2026-12-09 04:38:53",
+    "finished_at": "2026-12-09 04:38:53"
+  },
+  "output": null,
+  "stop_reason": "Input limit",
+  "intake": [
+    {
+      "message_id": "failure:message",
+      "run_id": "failure",
+      "ordinal": 1,
+      "role": "human",
+      "content": "Double 10000000000",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "intent": [
+    {
+      "intent_id": "failure:intent",
+      "run_id": "failure",
+      "parent_intent_id": null,
+      "source_message_id": "failure:message",
+      "category_id": null,
+      "parsed_goal": "Double 10000000000",
+      "status": "validated",
+      "revision_no": 1,
+      "supersedes_id": null
+    }
+  ],
+  "requirements": [
+    {
+      "item_id": "failure:goal",
+      "intent_id": "failure:intent",
+      "kind": "want",
+      "description": "Declared plan outputs",
+      "value": {
+        "result": {
+          "step": "s1"
+        }
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "failure:message"
+    },
+    {
+      "item_id": "failure:has:x",
+      "intent_id": "failure:intent",
+      "kind": "has",
+      "description": "x",
+      "value": {
+        "sha256": "e476a1537b03d06db3ffffdbe4ac07a137333c5f6ef58d7375a4238751d7c3d8",
+        "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "failure:message"
+    }
+  ],
+  "validation": [
+    {
+      "validation_id": "failure:validation",
+      "intent_id": "failure:intent",
+      "gate": "intake",
+      "check_name": "gate_decision",
+      "result": "pass",
+      "evidence": {
+        "reason": null
+      },
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "context": [
+    {
+      "context_id": "failure:ctx:x",
+      "run_id": "failure",
+      "object_id": "failure:resource:x",
+      "snapshot": {
+        "authorization": "supplied for run",
+        "sha256": "e476a1537b03d06db3ffffdbe4ac07a137333c5f6ef58d7375a4238751d7c3d8",
+        "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+      },
+      "captured_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "failure:fact:x",
+      "subject_id": "failure:resource:x",
+      "predicate": "sha256",
+      "value": "e476a1537b03d06db3ffffdbe4ac07a137333c5f6ef58d7375a4238751d7c3d8",
+      "source_ref": "failure:input:x",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:53"
+    },
+    {
+      "fact_id": "failure:asserted:x",
+      "subject_id": "failure:resource:x",
+      "predicate": "supplied_value",
+      "value": 10000000000,
+      "source_ref": "failure:message",
+      "epistemic_status": "asserted",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "failure:resource:x",
+      "resource_type": "data",
+      "locator": "failure:input:x",
+      "purpose": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    },
+    {
+      "resource_id": "failure:output-resource:result",
+      "resource_type": "planned_output",
+      "locator": "failure:inventory-output:result",
+      "purpose": "Declared output",
+      "availability": "unknown",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "failure:pre:x",
+      "run_id": "failure",
+      "description": "Supplied typed input",
+      "related_object_id": "failure:resource:x",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "failure:input:x",
+      "resolution_ref": null
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "failure:plan",
+      "run_id": "failure",
+      "intent_id": "failure:intent",
+      "revision_no": 1,
+      "supersedes_id": null,
+      "status": "approved"
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:work",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Double 10000000000",
+      "description": "Double 10000000000"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:w:s1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "double",
+      "description": "double"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:inventory-input:x",
+      "ordinal": 3,
+      "kind": "resource",
+      "label": "Input x",
+      "description": "x"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:inventory-output:result",
+      "ordinal": 4,
+      "kind": "output",
+      "label": "Output result",
+      "description": "result"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:work",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Double 10000000000"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:w:s1",
+      "parent_work_id": "failure:work",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "double"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:inventory-output:result",
+      "parent_work_id": "failure:w:s1",
+      "depth": 2,
+      "path": "00000001/00000002/00000004",
+      "label": "Output result"
+    },
+    {
+      "plan_id": "failure:plan",
+      "work_id": "failure:inventory-input:x",
+      "parent_work_id": "failure:work",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Input x"
+    }
+  ],
+  "dependencies": [],
+  "graph": [
+    {
+      "from_id": "failure:fact:x",
+      "to_id": "failure:resource:x",
+      "relation": "describes",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:resource:x",
+      "to_id": "failure:input:x",
+      "relation": "contains",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:asserted:x",
+      "to_id": "failure:resource:x",
+      "relation": "describes",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:w:s1",
+      "to_id": "failure:resource:x",
+      "relation": "uses",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:w:s1",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:inventory-input:x",
+      "to_id": "failure:resource:x",
+      "relation": "represents",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:inventory-output:result",
+      "to_id": "failure:output-resource:result",
+      "relation": "represents",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:t:s1",
+      "to_id": "failure:w:s1",
+      "relation": "implements",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:t:s1",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:w:s1",
+      "to_id": "failure:inventory-output:result",
+      "relation": "parent_of",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:work",
+      "to_id": "failure:w:s1",
+      "relation": "parent_of",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:work",
+      "to_id": "failure:inventory-input:x",
+      "relation": "parent_of",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:start",
+      "to_id": "failure:n:s1",
+      "relation": "process_flow",
+      "context_run_id": "failure"
+    },
+    {
+      "from_id": "failure:n:s1",
+      "to_id": "failure:end",
+      "relation": "process_flow",
+      "context_run_id": "failure"
+    }
+  ],
+  "routing": [
+    {
+      "process_id": "failure:process",
+      "flow_id": "failure:flow:0",
+      "from_node_id": "failure:start",
+      "from_name": "Start",
+      "to_node_id": "failure:n:s1",
+      "to_name": "double",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "failure:process",
+      "flow_id": "failure:flow:1",
+      "from_node_id": "failure:n:s1",
+      "from_name": "double",
+      "to_node_id": "failure:end",
+      "to_name": "End",
+      "condition": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "failure:t:s1",
+      "run_id": "failure",
+      "plan_id": "failure:plan",
+      "process_node_id": "failure:n:s1",
+      "work_id": "failure:w:s1",
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "input": {
+        "x": {
+          "artifact": "failure:input:x"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+        "pure_local": true
+      },
+      "expected_output": {
+        "type": "integer"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "failure:t:s1",
+      "current_state": "failed",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "failure:t:s1:assignment",
+      "ticket_id": "failure:t:s1",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-09 04:38:53",
+      "received_at": "2026-12-09 04:38:53",
+      "status": "finished"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "failure:attempt:s1",
+      "ticket_id": "failure:t:s1",
+      "assignment_id": "failure:t:s1:assignment",
+      "attempt_no": 1,
+      "status": "failed",
+      "started_at": "2026-12-09 04:38:53",
+      "finished_at": "2026-12-09 04:38:53",
+      "result": null,
+      "error_code": "contract_violation",
+      "stdout": null,
+      "stderr": "ContractError: Input limit"
+    }
+  ],
+  "proof_requirements": [
+    {
+      "requirement_id": "failure:t:s1:proof",
+      "ticket_id": "failure:t:s1",
+      "description": "Independent polynomial reconciliation",
+      "validator_ref": "verifier",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    }
+  ],
+  "proof": [],
+  "evidence": [],
+  "events": [
+    {
+      "event_id": 45,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "intake_received",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "fingerprint": "8f7cb0c7879d0b9e06ea58df26662965e0ce2b9e29f14f6a02225ecaf6e2b9f8",
+        "workflow": "capability-plan/v1"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 46,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "intake",
+        "subject": "failure",
+        "to_state": "parsed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 47,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "parsed",
+        "subject": "failure",
+        "to_state": "validated"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 48,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "validated",
+        "subject": "failure",
+        "to_state": "planned"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 49,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "planned",
+        "subject": "failure",
+        "to_state": "structured"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 50,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "structured",
+        "subject": "failure",
+        "to_state": "ticketed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 51,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ticketed",
+        "subject": "failure",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 52,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "failure",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 53,
+      "run_id": "failure",
+      "object_id": "failure:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "failure:t:s1",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 54,
+      "run_id": "failure",
+      "object_id": "failure:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "failure:t:s1",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 55,
+      "run_id": "failure",
+      "object_id": "failure:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "failure:t:s1",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 56,
+      "run_id": "failure",
+      "object_id": "failure:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "failure:t:s1",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 57,
+      "run_id": "failure",
+      "object_id": "failure:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "failure:t:s1",
+        "to_state": "failed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 58,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "failure",
+        "to_state": "troubleshooting"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 59,
+      "run_id": "failure",
+      "object_id": "failure:failure",
+      "event_type": "recovery_required",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "error_code": "contract_violation",
+        "next_step": "Review input or validator; submit corrected work as a new run."
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 60,
+      "run_id": "failure",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "troubleshooting",
+        "subject": "failure",
+        "to_state": "failed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 37,
+      "event_id": 46,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 38,
+      "event_id": 47,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 39,
+      "event_id": 48,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 40,
+      "event_id": 49,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 41,
+      "event_id": 50,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 42,
+      "event_id": 51,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 43,
+      "event_id": 52,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 44,
+      "event_id": 53,
+      "machine": "ticket",
+      "object_ref": "failure:t:s1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 45,
+      "event_id": 54,
+      "machine": "ticket",
+      "object_ref": "failure:t:s1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 46,
+      "event_id": 55,
+      "machine": "ticket",
+      "object_ref": "failure:t:s1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 47,
+      "event_id": 56,
+      "machine": "ticket",
+      "object_ref": "failure:t:s1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 48,
+      "event_id": 57,
+      "machine": "ticket",
+      "object_ref": "failure:t:s1",
+      "from_state": "executing",
+      "to_state": "failed"
+    },
+    {
+      "transition_id": 49,
+      "event_id": 58,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "executing",
+      "to_state": "troubleshooting"
+    },
+    {
+      "transition_id": 50,
+      "event_id": 60,
+      "machine": "run",
+      "object_ref": "failure",
+      "from_state": "troubleshooting",
+      "to_state": "failed"
+    }
+  ],
+  "state_updates": [],
+  "failures": [
+    {
+      "failure_id": "failure:failure",
+      "run_id": "failure",
+      "affected_ticket_id": "failure:t:s1",
+      "attempt_id": "failure:attempt:s1",
+      "error_code": "contract_violation",
+      "description": "Input limit",
+      "evidence_id": null,
+      "status": "open"
+    }
+  ],
+  "proposal": [
+    {
+      "run_id": "failure",
+      "proposal": {
+        "format": "pes/plan/v1",
+        "inputs": {
+          "x": {
+            "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x",
+            "value": 10000000000
+          }
+        },
+        "intent": "Double 10000000000",
+        "outputs": {
+          "result": {
+            "step": "s1"
+          }
+        },
+        "steps": [
+          {
+            "bindings": {
+              "x": {
+                "input": "x"
+              }
+            },
+            "id": "s1",
+            "operation": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397"
+          }
+        ]
+      },
+      "fingerprint": "8f7cb0c7879d0b9e06ea58df26662965e0ce2b9e29f14f6a02225ecaf6e2b9f8"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "failure:asserted:x",
+      "object_type": "fact",
+      "run_id": "failure",
+      "label": "x supplied value",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:attempt:s1",
+      "object_type": "attempt",
+      "run_id": "failure",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:end",
+      "object_type": "process_node",
+      "run_id": "failure",
+      "label": "End",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:fact:x",
+      "object_type": "fact",
+      "run_id": "failure",
+      "label": "x fingerprint",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:failure",
+      "object_type": "failure",
+      "run_id": "failure",
+      "label": "Input limit",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:input:x",
+      "object_type": "artifact",
+      "run_id": "failure",
+      "label": "x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:intent",
+      "object_type": "intent",
+      "run_id": "failure",
+      "label": "Double 10000000000",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:inventory-input:x",
+      "object_type": "work_item",
+      "run_id": "failure",
+      "label": "Input x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:inventory-output:result",
+      "object_type": "work_item",
+      "run_id": "failure",
+      "label": "Output result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:n:s1",
+      "object_type": "process_node",
+      "run_id": "failure",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:output-resource:result",
+      "object_type": "resource",
+      "run_id": "failure",
+      "label": "result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:plan",
+      "object_type": "plan",
+      "run_id": "failure",
+      "label": "Double 10000000000",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:process",
+      "object_type": "process",
+      "run_id": "failure",
+      "label": "Dependency DAG projection",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:resource:x",
+      "object_type": "resource",
+      "run_id": "failure",
+      "label": "x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:start",
+      "object_type": "process_node",
+      "run_id": "failure",
+      "label": "Start",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:t:s1",
+      "object_type": "ticket",
+      "run_id": "failure",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:w:s1",
+      "object_type": "work_item",
+      "run_id": "failure",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "failure:work",
+      "object_type": "work_item",
+      "run_id": "failure",
+      "label": "Double 10000000000",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "failure:input:x",
+      "media_type": "application/json",
+      "locator": null,
+      "content": 10000000000,
+      "sha256": "e476a1537b03d06db3ffffdbe4ac07a137333c5f6ef58d7375a4238751d7c3d8",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "failure:comparison:x",
+      "intent_id": "failure:intent",
+      "want_item_id": "failure:goal",
+      "has_item_id": "failure:has:x",
+      "outcome": "partial",
+      "explanation": "Supplied input contributes to type-checked execution path"
+    }
+  ],
+  "resolutions": [],
+  "operations": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "name": "double",
+      "handler_ref": "local:handler",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "integer"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:output",
+      "validator_ref": "verifier",
+      "implementation_sha256": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+      "verification_status": "verified"
+    }
+  ],
+  "capability_ports": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "port_name": "x",
+      "type_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+    }
+  ],
+  "outputs": [
+    {
+      "run_id": "failure",
+      "output_name": "result",
+      "ticket_id": "failure:t:s1"
+    }
+  ],
+  "event_high_water": 60,
+  "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+  "connector_observations": [],
+  "connector_grants": [],
+  "registered_capabilities": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "verification_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "approved_by": "fixture operator",
+      "fingerprint": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+      "candidate_id": "ingest:66361c374eba0eb12eb2bbe72d0c7621ed1c3d2d6a015401afa6a8a914be7cb1",
+      "profile": "pure-integer-expression/v1",
+      "implementation_sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd",
+      "evidence_json": "{\"cases\":[{\"actual\":4,\"expected\":4,\"inputs\":{\"x\":2},\"pass\":true},{\"actual\":-6,\"expected\":-6,\"inputs\":{\"x\":-3},\"pass\":true}],\"execution_authorized\":false,\"expression\":[\"Mult\",[\"input\",\"x\"],[\"literal\",2]],\"invalid_input_rejected\":true,\"profile\":\"pure-integer-expression/v1\",\"spec\":{\"approved_by\":\"fixture operator\",\"cases\":[{\"expected\":4,\"inputs\":{\"x\":2}},{\"expected\":-6,\"inputs\":{\"x\":-3}}],\"inputs\":{\"x\":{\"type\":\"integer\"}},\"output\":{\"type\":\"integer\"},\"permission\":\"verification_only\"}}",
+      "status": "passed"
+    }
+  ],
+  "ingestion": []
+}

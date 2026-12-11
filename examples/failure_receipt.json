@@ -1,0 +1,1110 @@
+{
+  "format": "pes/terminal-receipt/v2",
+  "workflow": "capability-plan/v1",
+  "run": {
+    "run_id": "bad-input",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "failed",
+    "created_at": "2026-12-03 20:49:52",
+    "finished_at": "2026-12-03 20:49:52"
+  },
+  "output": null,
+  "stop_reason": "Invalid CSV row ending on line 2.",
+  "intake": [
+    {
+      "message_id": "bad-input:message",
+      "run_id": "bad-input",
+      "ordinal": 1,
+      "role": "human",
+      "content": "Verify expense data",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "intent": [
+    {
+      "intent_id": "bad-input:intent",
+      "run_id": "bad-input",
+      "parent_intent_id": null,
+      "source_message_id": "bad-input:message",
+      "category_id": null,
+      "parsed_goal": "Verify expense data",
+      "status": "validated",
+      "revision_no": 1,
+      "supersedes_id": null
+    }
+  ],
+  "requirements": [
+    {
+      "item_id": "bad-input:goal",
+      "intent_id": "bad-input:intent",
+      "kind": "want",
+      "description": "Declared plan outputs",
+      "value": {
+        "result": {
+          "step": "s4"
+        }
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "bad-input:message"
+    },
+    {
+      "item_id": "bad-input:has:source",
+      "intent_id": "bad-input:intent",
+      "kind": "has",
+      "description": "source",
+      "value": {
+        "sha256": "00ebaef1af2d0bd667dee09a52d2b4673d6374a3ea38fece49cbba1ee2095e91",
+        "type": "expense.csv/v1"
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "bad-input:message"
+    }
+  ],
+  "validation": [
+    {
+      "validation_id": "bad-input:validation",
+      "intent_id": "bad-input:intent",
+      "gate": "intake",
+      "check_name": "gate_decision",
+      "result": "pass",
+      "evidence": {
+        "reason": null
+      },
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "context": [
+    {
+      "context_id": "bad-input:ctx:source",
+      "run_id": "bad-input",
+      "object_id": "bad-input:resource:source",
+      "snapshot": {
+        "authorization": "supplied for run",
+        "sha256": "00ebaef1af2d0bd667dee09a52d2b4673d6374a3ea38fece49cbba1ee2095e91",
+        "type": "expense.csv/v1"
+      },
+      "captured_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "bad-input:fact:source",
+      "subject_id": "bad-input:resource:source",
+      "predicate": "sha256",
+      "value": "00ebaef1af2d0bd667dee09a52d2b4673d6374a3ea38fece49cbba1ee2095e91",
+      "source_ref": "bad-input:input:source",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "bad-input:resource:source",
+      "resource_type": "data",
+      "locator": "bad-input:input:source",
+      "purpose": "expense.csv/v1",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "bad-input:pre:source",
+      "run_id": "bad-input",
+      "description": "Supplied typed input",
+      "related_object_id": "bad-input:resource:source",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "bad-input:input:source",
+      "resolution_ref": null
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "bad-input:plan",
+      "run_id": "bad-input",
+      "intent_id": "bad-input:intent",
+      "revision_no": 1,
+      "supersedes_id": null,
+      "status": "approved"
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:work",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Verify expense data",
+      "description": "Verify expense data"
+    },
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:w:s1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "Normalize expenses",
+      "description": "Normalize expenses"
+    },
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:w:s4",
+      "ordinal": 3,
+      "kind": "action",
+      "label": "Calculate net",
+      "description": "Calculate net"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:work",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Verify expense data"
+    },
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:w:s1",
+      "parent_work_id": "bad-input:work",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "Normalize expenses"
+    },
+    {
+      "plan_id": "bad-input:plan",
+      "work_id": "bad-input:w:s4",
+      "parent_work_id": "bad-input:work",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Calculate net"
+    }
+  ],
+  "dependencies": [
+    {
+      "scope": "work",
+      "context_id": "bad-input:plan",
+      "predecessor_id": "bad-input:w:s1",
+      "successor_id": "bad-input:w:s4"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "bad-input",
+      "predecessor_id": "bad-input:t:s1",
+      "successor_id": "bad-input:t:s4"
+    }
+  ],
+  "graph": [
+    {
+      "from_id": "bad-input:fact:source",
+      "to_id": "bad-input:resource:source",
+      "relation": "describes",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:resource:source",
+      "to_id": "bad-input:input:source",
+      "relation": "contains",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:w:s1",
+      "to_id": "bad-input:resource:source",
+      "relation": "uses",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:w:s1",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:w:s4",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:t:s1",
+      "to_id": "bad-input:w:s1",
+      "relation": "implements",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:t:s1",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:t:s4",
+      "to_id": "bad-input:w:s4",
+      "relation": "implements",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:t:s4",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:work",
+      "to_id": "bad-input:w:s1",
+      "relation": "parent_of",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:work",
+      "to_id": "bad-input:w:s4",
+      "relation": "parent_of",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:w:s1",
+      "to_id": "bad-input:w:s4",
+      "relation": "requires_work",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:t:s1",
+      "to_id": "bad-input:t:s4",
+      "relation": "requires_ticket",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:start",
+      "to_id": "bad-input:n:s1",
+      "relation": "process_flow",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:n:s1",
+      "to_id": "bad-input:n:s4",
+      "relation": "process_flow",
+      "context_run_id": "bad-input"
+    },
+    {
+      "from_id": "bad-input:n:s4",
+      "to_id": "bad-input:end",
+      "relation": "process_flow",
+      "context_run_id": "bad-input"
+    }
+  ],
+  "routing": [
+    {
+      "process_id": "bad-input:process",
+      "flow_id": "bad-input:flow:0",
+      "from_node_id": "bad-input:start",
+      "from_name": "Start",
+      "to_node_id": "bad-input:n:s1",
+      "to_name": "Normalize expenses",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "bad-input:process",
+      "flow_id": "bad-input:flow:1",
+      "from_node_id": "bad-input:n:s1",
+      "from_name": "Normalize expenses",
+      "to_node_id": "bad-input:n:s4",
+      "to_name": "Calculate net",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "bad-input:process",
+      "flow_id": "bad-input:flow:2",
+      "from_node_id": "bad-input:n:s4",
+      "from_name": "Calculate net",
+      "to_node_id": "bad-input:end",
+      "to_name": "End",
+      "condition": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "bad-input:t:s1",
+      "run_id": "bad-input",
+      "plan_id": "bad-input:plan",
+      "process_node_id": "bad-input:n:s1",
+      "work_id": "bad-input:w:s1",
+      "operation_id": "csv.normalize/v1",
+      "input": {
+        "csv": {
+          "artifact": "bad-input:input:source"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+        "pure_local": true
+      },
+      "expected_output": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "bad-input:t:s1",
+      "current_state": "failed",
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "ticket_id": "bad-input:t:s4",
+      "run_id": "bad-input",
+      "plan_id": "bad-input:plan",
+      "process_node_id": "bad-input:n:s4",
+      "work_id": "bad-input:w:s4",
+      "operation_id": "rows.net/v1",
+      "input": {
+        "rows": {
+          "ticket": "bad-input:t:s1"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+        "pure_local": true
+      },
+      "expected_output": {
+        "type": "integer"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "bad-input:t:s4",
+      "current_state": "cancelled",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "bad-input:t:s1:assignment",
+      "ticket_id": "bad-input:t:s1",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "bad-input:attempt:s1",
+      "ticket_id": "bad-input:t:s1",
+      "assignment_id": "bad-input:t:s1:assignment",
+      "attempt_no": 1,
+      "status": "failed",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": null,
+      "error_code": "invalid_input",
+      "stdout": null,
+      "stderr": "DataError: Invalid CSV row ending on line 2."
+    }
+  ],
+  "proof_requirements": [
+    {
+      "requirement_id": "bad-input:t:s1:proof",
+      "ticket_id": "bad-input:t:s1",
+      "description": "Reconcile each normalized row with source CSV",
+      "validator_ref": "check_normalize",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    },
+    {
+      "requirement_id": "bad-input:t:s4:proof",
+      "ticket_id": "bad-input:t:s4",
+      "description": "Reconcile against grouped totals",
+      "validator_ref": "check_net",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    }
+  ],
+  "proof": [],
+  "evidence": [],
+  "events": [
+    {
+      "event_id": 135,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "intake_received",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "fingerprint": "6f540ba6f0862837f5a149304cfabddefbe816431a25752cdb1c595ad54262e9",
+        "workflow": "capability-plan/v1"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 136,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "intake",
+        "subject": "bad-input",
+        "to_state": "parsed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 137,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "parsed",
+        "subject": "bad-input",
+        "to_state": "validated"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 138,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "validated",
+        "subject": "bad-input",
+        "to_state": "planned"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 139,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "planned",
+        "subject": "bad-input",
+        "to_state": "structured"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 140,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "structured",
+        "subject": "bad-input",
+        "to_state": "ticketed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 141,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ticketed",
+        "subject": "bad-input",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 142,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "bad-input",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 143,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "bad-input:t:s1",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 144,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "bad-input:t:s1",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 145,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "bad-input:t:s1",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 146,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "bad-input:t:s1",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 147,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "bad-input:t:s1",
+        "to_state": "failed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 148,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "bad-input",
+        "to_state": "troubleshooting"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 149,
+      "run_id": "bad-input",
+      "object_id": "bad-input:failure",
+      "event_type": "recovery_required",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "error_code": "invalid_input",
+        "next_step": "Review input or validator; submit corrected work as a new run."
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 150,
+      "run_id": "bad-input",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "troubleshooting",
+        "subject": "bad-input",
+        "to_state": "failed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 151,
+      "run_id": "bad-input",
+      "object_id": "bad-input:t:s4",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "bad-input:t:s4",
+        "to_state": "cancelled"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 121,
+      "event_id": 136,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 122,
+      "event_id": 137,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 123,
+      "event_id": 138,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 124,
+      "event_id": 139,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 125,
+      "event_id": 140,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 126,
+      "event_id": 141,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 127,
+      "event_id": 142,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 128,
+      "event_id": 143,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 129,
+      "event_id": 144,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 130,
+      "event_id": 145,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 131,
+      "event_id": 146,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 132,
+      "event_id": 147,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s1",
+      "from_state": "executing",
+      "to_state": "failed"
+    },
+    {
+      "transition_id": 133,
+      "event_id": 148,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "executing",
+      "to_state": "troubleshooting"
+    },
+    {
+      "transition_id": 134,
+      "event_id": 150,
+      "machine": "run",
+      "object_ref": "bad-input",
+      "from_state": "troubleshooting",
+      "to_state": "failed"
+    },
+    {
+      "transition_id": 135,
+      "event_id": 151,
+      "machine": "ticket",
+      "object_ref": "bad-input:t:s4",
+      "from_state": "created",
+      "to_state": "cancelled"
+    }
+  ],
+  "state_updates": [],
+  "failures": [
+    {
+      "failure_id": "bad-input:failure",
+      "run_id": "bad-input",
+      "affected_ticket_id": "bad-input:t:s1",
+      "attempt_id": "bad-input:attempt:s1",
+      "error_code": "invalid_input",
+      "description": "Invalid CSV row ending on line 2.",
+      "evidence_id": null,
+      "status": "open"
+    }
+  ],
+  "proposal": [
+    {
+      "run_id": "bad-input",
+      "proposal": {
+        "format": "pes/plan/v1",
+        "inputs": {
+          "source": {
+            "type": "expense.csv/v1",
+            "value": "category,amount_cents\nFood,3.5\n"
+          }
+        },
+        "intent": "Verify expense data",
+        "outputs": {
+          "result": {
+            "step": "s4"
+          }
+        },
+        "steps": [
+          {
+            "bindings": {
+              "csv": {
+                "input": "source"
+              }
+            },
+            "id": "s1",
+            "operation": "csv.normalize/v1"
+          },
+          {
+            "bindings": {
+              "rows": {
+                "step": "s1"
+              }
+            },
+            "id": "s4",
+            "operation": "rows.net/v1"
+          }
+        ]
+      },
+      "fingerprint": "6f540ba6f0862837f5a149304cfabddefbe816431a25752cdb1c595ad54262e9"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "bad-input:attempt:s1",
+      "object_type": "attempt",
+      "run_id": "bad-input",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:end",
+      "object_type": "process_node",
+      "run_id": "bad-input",
+      "label": "End",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:fact:source",
+      "object_type": "fact",
+      "run_id": "bad-input",
+      "label": "source fingerprint",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:failure",
+      "object_type": "failure",
+      "run_id": "bad-input",
+      "label": "Invalid CSV row ending on line 2.",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:input:source",
+      "object_type": "artifact",
+      "run_id": "bad-input",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:intent",
+      "object_type": "intent",
+      "run_id": "bad-input",
+      "label": "Verify expense data",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:n:s1",
+      "object_type": "process_node",
+      "run_id": "bad-input",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:n:s4",
+      "object_type": "process_node",
+      "run_id": "bad-input",
+      "label": "Calculate net",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:plan",
+      "object_type": "plan",
+      "run_id": "bad-input",
+      "label": "Verify expense data",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:process",
+      "object_type": "process",
+      "run_id": "bad-input",
+      "label": "Dependency DAG projection",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:resource:source",
+      "object_type": "resource",
+      "run_id": "bad-input",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:start",
+      "object_type": "process_node",
+      "run_id": "bad-input",
+      "label": "Start",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:t:s1",
+      "object_type": "ticket",
+      "run_id": "bad-input",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:t:s4",
+      "object_type": "ticket",
+      "run_id": "bad-input",
+      "label": "Calculate net",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:w:s1",
+      "object_type": "work_item",
+      "run_id": "bad-input",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:w:s4",
+      "object_type": "work_item",
+      "run_id": "bad-input",
+      "label": "Calculate net",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "bad-input:work",
+      "object_type": "work_item",
+      "run_id": "bad-input",
+      "label": "Verify expense data",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "bad-input:input:source",
+      "media_type": "application/json",
+      "locator": null,
+      "content": "category,amount_cents\nFood,3.5\n",
+      "sha256": "00ebaef1af2d0bd667dee09a52d2b4673d6374a3ea38fece49cbba1ee2095e91",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "bad-input:comparison:source",
+      "intent_id": "bad-input:intent",
+      "want_item_id": "bad-input:goal",
+      "has_item_id": "bad-input:has:source",
+      "outcome": "partial",
+      "explanation": "Supplied input contributes to type-checked execution path"
+    }
+  ],
+  "resolutions": [],
+  "operations": [
+    {
+      "operation_id": "rows.net/v1",
+      "name": "Calculate net",
+      "handler_ref": "local:net",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "integer"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.net/v1",
+      "validator_ref": "check_net",
+      "implementation_sha256": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+      "verification_status": "verified"
+    },
+    {
+      "operation_id": "csv.normalize/v1",
+      "name": "Normalize expenses",
+      "handler_ref": "local:normalize",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "csv": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "csv"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.rows/v1",
+      "validator_ref": "check_normalize",
+      "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+      "verification_status": "verified"
+    }
+  ],
+  "capability_ports": [
+    {
+      "operation_id": "rows.net/v1",
+      "port_name": "rows",
+      "type_id": "expense.rows/v1"
+    },
+    {
+      "operation_id": "csv.normalize/v1",
+      "port_name": "csv",
+      "type_id": "expense.csv/v1"
+    }
+  ],
+  "outputs": [
+    {
+      "run_id": "bad-input",
+      "output_name": "result",
+      "ticket_id": "bad-input:t:s4"
+    }
+  ],
+  "event_high_water": 151,
+  "scope": "local typed DAG; sequential scheduler; no external side effects"
+}

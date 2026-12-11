@@ -1,0 +1,64 @@
+{
+  "verification_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+  "status": "passed",
+  "evidence": {
+    "spec": {
+      "inputs": {
+        "x": {
+          "type": "integer"
+        }
+      },
+      "output": {
+        "type": "integer"
+      },
+      "cases": [
+        {
+          "inputs": {
+            "x": 2
+          },
+          "expected": 4
+        },
+        {
+          "inputs": {
+            "x": -3
+          },
+          "expected": -6
+        }
+      ],
+      "approved_by": "fixture operator",
+      "permission": "verification_only"
+    },
+    "profile": "pure-integer-expression/v1",
+    "cases": [
+      {
+        "inputs": {
+          "x": 2
+        },
+        "expected": 4,
+        "actual": 4,
+        "pass": true
+      },
+      {
+        "inputs": {
+          "x": -3
+        },
+        "expected": -6,
+        "actual": -6,
+        "pass": true
+      }
+    ],
+    "execution_authorized": false,
+    "expression": [
+      "Mult",
+      [
+        "input",
+        "x"
+      ],
+      [
+        "literal",
+        2
+      ]
+    ],
+    "invalid_input_rejected": true
+  }
+}

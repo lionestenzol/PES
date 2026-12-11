@@ -1,0 +1,28 @@
+# PES V2 Runtime 0.8 — Governed recursive development
+
+## Objective and scope
+PES applies its existing operational architecture to an improvement of its own canonical system definition: discovering missing implementation mappings, constructing a verification plan, obtaining approval, executing registered operations through the generic runtime, and publishing verified implementation references. The initial policy is deliberately narrow: `verify-implementation-map/v1`. A missing mapping is a documentation/traceability gap, not evidence that a component is unimplemented. No arbitrary source edits, code generation, subprocess execution, self-installation or automatic promotion of discovered symbols occurs.
+
+## Lifecycle
+1. `audit` snapshots hashes of top-level installed Python files and SQL migrations and uses the existing static Python mapper. The scan is persisted in `code_scans`/`code_symbols`. It records the canonical component coverage projection and current local operation mapping gaps, including blocked registry entries. A hash protects the stored report against accidental changes.
+2. `propose` selects a local approved operation with a known synthetic fixture. It verifies the missing mapping is present in the audit, verifies the handler and validator were observed in `capabilities.py`, pins the source snapshot and operation revision, and creates a typed one-ticket plan with fixed expected output. The exact review hash and deterministic run ID are persisted. No implementation mapping is written yet.
+3. `approve` requires the exact review hash and an operator label, and validates the current source and mapping state again. The label is not cryptographic authentication.
+4. `execute` uses the same generic `pes_next.Engine` orchestration and a subclass enforcing the development review inside the execution transaction. It revalidates the audit, code fingerprints, plan, current registry and approval. Existing dependency, ticket, attempt, evidence and proof machinery executes the fixture.
+5. A successful ticket must also match the fixed expected value, independently of the registered verifier. Only then may the transaction insert handler and validator references into `implementation_refs`, linked through notes to the proposal and proof run. Failed proof or unexpected fixture output records a rejected development outcome and no new references. A run may be computationally completed while the development outcome is rejected; those are distinct states.
+6. The terminal receipt contains the review, approval and outcome. A repeated execution returns the same integrity-checked receipt rather than duplicating work. A new audit detects already-current mappings. Stale proposals and conflicting refs stop rather than overwrite prior records.
+
+## Data model
+- `development_audits`: static scan reference, report JSON and hash.
+- `development_proposals`: audit, exact review, fingerprint, reserved run ID.
+- `development_approvals`: reviewed fingerprint and operator label.
+- `development_outcomes`: run, applied/rejected decision, reason, reference IDs.
+All four are append-only under normal database use. Their migration is additive. `implementation_refs` remains the existing canonical component-to-implementation mapping table. The `3.11` (Middle Box) and `3.13` (Proof) mapping records are revision-specific. The new records are fixture-verified references, not a claim that those entire components or all inputs have been verified. Historical refs remain in the coverage projection; the audit separately distinguishes current revision-specific gaps.
+
+## Experience boundary
+Synthetic verification runs are excluded from normal experience capture so test fixtures do not inflate operational reliability. This changes `experience.py` only; previous runtime behavior and operation fingerprints remain intact. The dedicated development receipt and tables retain test evidence. The current refresh scan may revisit excluded runs; it does not insert them into experience statistics.
+
+## Trust and limits
+The operator is responsible for trusted installation files and access to the working database. Hashes detect ordinary drift, not malicious actors with database/source write access. Static scanning does not prove semantic behavior. Fixed fixtures and existing validators provide bounded evidence only. No sandbox, authenticated operator identities, signed releases, full semantic dependency analysis, arbitrary architecture-gap inference, source patch generation, external connector qualification, multi-process source locking, automated rollback or autonomous release deployment is implemented. The explicit source snapshot covers top-level Python and migrations, not all repository assets or environment dependencies. No universal self-improvement claim is made. Changes to trusted files during execution are not safely synchronized; run in a stable local environment. Unexpected exceptions outside the normal engine failure path can roll back the development transaction; durable crash reconciliation remains outstanding.
+
+## Acceptance criteria
+A clean database yields nine missing local operation mappings, with no changes to authorized operations. A mapping proposal cannot execute without approval, with stale source/registry, or after the mapping has been filled by another proposal. A fixture that fails its proof or returns a wrong expected value cannot register mappings. A valid proposal creates an ordinary verified ticket and two reference records, and a fresh audit reflects the change. The demonstration executes this for both text and finance capabilities. All prior regression suites and the new development suite must pass.

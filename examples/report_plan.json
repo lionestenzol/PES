@@ -1,0 +1,56 @@
+{
+  "format": "pes/plan/v1",
+  "intent": "Produce verified expense.report/v1",
+  "inputs": {
+    "source": {
+      "type": "expense.csv/v1",
+      "value": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "operation": "csv.normalize/v1",
+      "bindings": {
+        "csv": {
+          "input": "source"
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "operation": "rows.count/v1",
+      "bindings": {
+        "rows": {
+          "step": "s1"
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "operation": "rows.summary/v1",
+      "bindings": {
+        "rows": {
+          "step": "s1"
+        }
+      }
+    },
+    {
+      "id": "s6",
+      "operation": "summary.report/v1",
+      "bindings": {
+        "summary": {
+          "step": "s5"
+        },
+        "count": {
+          "step": "s3"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "result": {
+      "step": "s6"
+    }
+  }
+}

@@ -1,0 +1,2551 @@
+{
+  "status": "full acceptance not established",
+  "total": 138,
+  "with_scoped_evidence": 138,
+  "without_established_evidence": 0,
+  "explicit_breadth_limits": 11,
+  "requirements": [
+    {
+      "id": "REQ-0-01",
+      "code": "0",
+      "requirement": "Register versioned control definitions.",
+      "acceptance": "Retrieve a control definition by version.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0-02",
+      "code": "0",
+      "requirement": "Apply control across system stages.",
+      "acceptance": "Trace a control definition to each applicable stage.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_actual_intake_control (test_acceptance_gaps.AcceptanceGapTests.test_actual_intake_control)",
+          "scope": "Actual intake invokes a versioned prompt control; result leads to validation and approved execution. Other stages do not yet invoke their own controls.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Controls run in intake and can be invoked with a ticket reference. Cross-stage runtime invocation is not established."
+    },
+    {
+      "id": "REQ-0.1-01",
+      "code": "0.1",
+      "requirement": "Maintain a master prompt coverage index.",
+      "acceptance": "Compare indexed components with the architecture registry.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.1-02",
+      "code": "0.1",
+      "requirement": "Identify missing control roles.",
+      "acceptance": "Remove a candidate mapping in a test copy; expect a gap report.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_index_detected (test_acceptance_gaps.AcceptanceGapTests.test_missing_index_detected)",
+          "scope": "Removed initial slot and system connection are reported as coverage gaps.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.10-01",
+      "code": "0.10",
+      "requirement": "Associate prompt transitions with control definitions.",
+      "acceptance": "Trace a prompt result to its next stage.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_actual_intake_control (test_acceptance_gaps.AcceptanceGapTests.test_actual_intake_control)",
+          "scope": "Actual intake invokes a versioned prompt control; result leads to validation and approved execution. Other stages do not yet invoke their own controls.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.10-02",
+      "code": "0.10",
+      "requirement": "Stop an undefined transition.",
+      "acceptance": "Submit a result with no applicable transition; expect a stop.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.11-01",
+      "code": "0.11",
+      "requirement": "Associate prompts with applicable rules.",
+      "acceptance": "Retrieve the rules for a prompt.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.11-02",
+      "code": "0.11",
+      "requirement": "Stop on a policy conflict.",
+      "acceptance": "Submit a conflicting instruction; expect a stop.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Gate rejects false/unknown rule checks, but is not a general independent policy evaluator."
+    },
+    {
+      "id": "REQ-0.12-01",
+      "code": "0.12",
+      "requirement": "Evaluate prompt invocation gates.",
+      "acceptance": "Record the decision for a valid invocation.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.12-02",
+      "code": "0.12",
+      "requirement": "Block failed gates.",
+      "acceptance": "Fail a required check; confirm no invocation.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.13-01",
+      "code": "0.13",
+      "requirement": "Record prompt failures.",
+      "acceptance": "Cause a prompt failure; inspect the record.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_model_exception_persisted (test_intelligence.IntakeTests.test_model_exception_persisted)",
+          "scope": "Model failure recorded in persistent intelligence decision.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.13-02",
+      "code": "0.13",
+      "requirement": "Route recoverable prompt failures.",
+      "acceptance": "Confirm the failure selects a recovery path.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Failure is routed to a recovery component; automatic prompt troubleshooting is not established."
+    },
+    {
+      "id": "REQ-0.14-01",
+      "code": "0.14",
+      "requirement": "Report complete prompt coverage.",
+      "acceptance": "Compare all component roles with the index.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Only initial component index; complete clause-level A-to-Z prompt coverage is open."
+    },
+    {
+      "id": "REQ-0.14-02",
+      "code": "0.14",
+      "requirement": "Identify unmapped roles.",
+      "acceptance": "Introduce an unmapped role; expect explicit report.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Only initial component index; complete clause-level A-to-Z prompt coverage is open."
+    },
+    {
+      "id": "REQ-0.2-01",
+      "code": "0.2",
+      "requirement": "Register macro prompt contracts.",
+      "acceptance": "Retrieve cross-stage inputs and outputs by version.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.2-02",
+      "code": "0.2",
+      "requirement": "Reject undefined macro contracts.",
+      "acceptance": "Submit a macro without a contract; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.3-01",
+      "code": "0.3",
+      "requirement": "Register micro prompt contracts.",
+      "acceptance": "Retrieve atomic inputs and outputs by version.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.3-02",
+      "code": "0.3",
+      "requirement": "Reject undefined micro contracts.",
+      "acceptance": "Submit a micro prompt with missing input or output contract; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.4-01",
+      "code": "0.4",
+      "requirement": "Index prompt and non-prompt mechanisms.",
+      "acceptance": "Query each component's selected mechanism.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.4-02",
+      "code": "0.4",
+      "requirement": "Detect incomplete index coverage.",
+      "acceptance": "Remove an entry; expect a missing-component result.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.5-01",
+      "code": "0.5",
+      "requirement": "Link parent and child prompt slots.",
+      "acceptance": "Retrieve the hierarchy from stored links.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.5-02",
+      "code": "0.5",
+      "requirement": "Reject invalid prompt parents.",
+      "acceptance": "Submit an unknown parent; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.6-01",
+      "code": "0.6",
+      "requirement": "Link each prompt slot to a component.",
+      "acceptance": "Resolve the component for each slot.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.6-02",
+      "code": "0.6",
+      "requirement": "Reject unknown component references.",
+      "acceptance": "Insert an invalid reference; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.7-01",
+      "code": "0.7",
+      "requirement": "Associate a ticket prompt invocation with its prompt version.",
+      "acceptance": "Trace invocation to ticket and version.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.7-02",
+      "code": "0.7",
+      "requirement": "Reject an invalid ticket or version.",
+      "acceptance": "Submit an unknown ticket or version; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.8-01",
+      "code": "0.8",
+      "requirement": "Define prompt input contracts.",
+      "acceptance": "Retrieve the required input fields.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.8-02",
+      "code": "0.8",
+      "requirement": "Check required prompt inputs.",
+      "acceptance": "Omit a required field; expect a stop.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_model_invented_goal_or_source (test_intelligence.IntakeTests.test_model_invented_goal_or_source)",
+          "scope": "Reject unknown goal or source in model decision; bounded intake contract.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.9-01",
+      "code": "0.9",
+      "requirement": "Define prompt output contracts.",
+      "acceptance": "Retrieve the expected output fields.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_prompt_contract_gate (test_acceptance_gaps.AcceptanceGapTests.test_prompt_contract_gate)",
+          "scope": "Versioned macro/micro contracts, schema and rule checks, ticket linkage and explicit success/failure routes; caller supplies rule decisions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-0.9-02",
+      "code": "0.9",
+      "requirement": "Validate prompt output.",
+      "acceptance": "Submit an invalid output; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_model_invented_goal_or_source (test_intelligence.IntakeTests.test_model_invented_goal_or_source)",
+          "scope": "Reject unknown goal or source in model decision; bounded intake contract.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1-01",
+      "code": "1",
+      "requirement": "Convert raw input into validated intent or clarification.",
+      "acceptance": "Submit complete and incomplete requests; compare outcomes.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1-02",
+      "code": "1",
+      "requirement": "Prevent unvalidated intent from reaching planning.",
+      "acceptance": "Submit incomplete intent; confirm no approved plan.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-1-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_missing_binding_rejected",
+          "scope": "Invalid proposed plan cannot generate tickets",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_no_implicit_execution (test_intelligence.IntakeTests.test_no_implicit_execution)",
+          "scope": "Intake cannot execute without approval.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.1-01",
+      "code": "1.1",
+      "requirement": "Collect intake messages in a conversational sequence.",
+      "acceptance": "Submit two answers; inspect order and context.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_success_replay_and_history (test_intelligence.IntakeTests.test_success_replay_and_history)",
+          "scope": "Persistent intake and approved decision history.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.1-02",
+      "code": "1.1",
+      "requirement": "Select questions for missing required information.",
+      "acceptance": "Omit a required parameter; expect a relevant question.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.2-01",
+      "code": "1.2",
+      "requirement": "Extract goal, target, parameters and constraints.",
+      "acceptance": "Submit a request containing each; compare parsed fields.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_structured_intent (test_acceptance_gaps.AcceptanceGapTests.test_structured_intent)",
+          "scope": "Explicit separated structured intent fields persist; conflicting constraints stop a session; approved independent session completes. General extraction from arbitrary language not established.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Explicit structured field input, not unrestricted natural-language extraction."
+    },
+    {
+      "id": "REQ-1.2-02",
+      "code": "1.2",
+      "requirement": "Preserve missing information as unknown.",
+      "acceptance": "Omit a required parameter; confirm no fabricated value.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.3-01",
+      "code": "1.3",
+      "requirement": "Separate unrelated intents.",
+      "acceptance": "Submit two independent goals; expect separate intent records.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_structured_intent (test_acceptance_gaps.AcceptanceGapTests.test_structured_intent)",
+          "scope": "Explicit separated structured intent fields persist; conflicting constraints stop a session; approved independent session completes. General extraction from arbitrary language not established.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Explicit separated sessions, not autonomous splitting of unrelated goals."
+    },
+    {
+      "id": "REQ-1.3-02",
+      "code": "1.3",
+      "requirement": "Identify unclear intent grouping.",
+      "acceptance": "Submit ambiguous grouping; expect clarification.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_ambiguous_goal_then_answer (test_intelligence.IntakeTests.test_ambiguous_goal_then_answer)",
+          "scope": "Ambiguous goal prompts clarification, then explicit selection.",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_negation_and_compound (test_intelligence.IntakeTests.test_negation_and_compound)",
+          "scope": "Ambiguous compound or negated request stops local interpretation.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.4-01",
+      "code": "1.4",
+      "requirement": "Record starting resources and facts with provenance.",
+      "acceptance": "Provide an asset; inspect its has record and source.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Source-backed has record, typed resources, prerequisites, graph relationship, asserted supplied value vs verified digest, transitions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.4-02",
+      "code": "1.4",
+      "requirement": "Identify missing required assets.",
+      "acceptance": "Omit an asset; expect an explicit gap.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.5-01",
+      "code": "1.5",
+      "requirement": "Record desired outcomes and constraints.",
+      "acceptance": "Submit a goal with a constraint; inspect want records.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_success_replay_and_history (test_intelligence.IntakeTests.test_success_replay_and_history)",
+          "scope": "Persistent intake and approved decision history.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.5-02",
+      "code": "1.5",
+      "requirement": "Identify missing required outcomes.",
+      "acceptance": "Submit incomplete goal; expect clarification.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_ambiguous_goal_then_answer (test_intelligence.IntakeTests.test_ambiguous_goal_then_answer)",
+          "scope": "Ambiguous goal prompts clarification, then explicit selection.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.6-01",
+      "code": "1.6",
+      "requirement": "Compare starting state with desired state.",
+      "acceptance": "Provide one available and one missing item; inspect gap records.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.6-02",
+      "code": "1.6",
+      "requirement": "Detect conflicting requirements.",
+      "acceptance": "Submit incompatible constraints; expect conflict.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_negation_and_compound (test_intelligence.IntakeTests.test_negation_and_compound)",
+          "scope": "Ambiguous compound or negated request stops local interpretation.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.7-01",
+      "code": "1.7",
+      "requirement": "Record intent validation decisions.",
+      "acceptance": "Submit valid and invalid requests; inspect gate decisions.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_then_supplied (test_intelligence.IntakeTests.test_missing_then_supplied)",
+          "scope": "Missing source triggers clarification; supplied source permits approved plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-1.7-02",
+      "code": "1.7",
+      "requirement": "Block required failed or unknown checks.",
+      "acceptance": "Fail a required check; confirm planning does not proceed.",
+      "status": "specified",
+      "test_candidates": "test_intelligence.py; test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-1.7-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_missing_binding_rejected",
+          "scope": "Missing typed binding blocks tickets",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_no_implicit_execution (test_intelligence.IntakeTests.test_no_implicit_execution)",
+          "scope": "Intake cannot execute without approval.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2-01",
+      "code": "2",
+      "requirement": "Establish knowledge, resources and prerequisites before planning.",
+      "acceptance": "Inspect the context for a valid run.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Source-backed has record, typed resources, prerequisites, graph relationship, asserted supplied value vs verified digest, transitions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2-02",
+      "code": "2",
+      "requirement": "Stop when required reality or access is absent.",
+      "acceptance": "Remove required access; expect a block.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_revocation (test_registered_candidates.RegistrationTests.test_revocation)",
+          "scope": "Revoked source grant blocks registered capability path.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.1-01",
+      "code": "2.1",
+      "requirement": "Retrieve relevant current and historical facts.",
+      "acceptance": "Request context for a known object; compare facts and revisions.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_ingest_graph_and_provenance (test_ingestion.IngestionTests.test_ingest_graph_and_provenance)",
+          "scope": "Verified SQLite schema objects, source and declared FK edge recorded; no generic graph update claim.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.1-02",
+      "code": "2.1",
+      "requirement": "Distinguish asserted and verified facts.",
+      "acceptance": "Supply an unverified assertion; confirm it is not marked verified.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Source-backed has record, typed resources, prerequisites, graph relationship, asserted supplied value vs verified digest, transitions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.2-01",
+      "code": "2.2",
+      "requirement": "Register resource availability and authorization separately.",
+      "acceptance": "Record an available but unauthorized resource; inspect both fields.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-2.2-01",
+          "test_id": "test_ingestion.IngestionTests.test_ingest_graph_and_provenance",
+          "scope": "Historical metadata has unknown authorization",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.2-01",
+          "test_id": "test_ingestion_contract.ContractTests.test_text_metadata_opt_in",
+          "scope": "Text metadata opt-in",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_sqlite_full_interface (test_release_workflows.ReleaseWorkflowTests.test_sqlite_full_interface)",
+          "scope": "Read-only source grant and schema graph persisted through approved workflow.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.2-02",
+      "code": "2.2",
+      "requirement": "Identify usable resources.",
+      "acceptance": "Revoke access; confirm resource is not usable.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-2.2-02",
+          "test_id": "test_connectivity.ConnectivityTests.test_revoked",
+          "scope": "Revoked connector grant blocks attempts",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.2-02",
+          "test_id": "test_ingestion.IngestionTests.test_revoked",
+          "scope": "Revoked source blocked",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.2-02",
+          "test_id": "test_repository_ingestion.RepositoryTests.test_repository_revoked",
+          "scope": "Revoked archive grant blocks run",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_revocation (test_registered_candidates.RegistrationTests.test_revocation)",
+          "scope": "Revoked source grant blocks registered capability path.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.3-01",
+      "code": "2.3",
+      "requirement": "Map resources to work and prerequisites.",
+      "acceptance": "Inspect links from work to resources.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Source-backed has record, typed resources, prerequisites, graph relationship, asserted supplied value vs verified digest, transitions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.3-02",
+      "code": "2.3",
+      "requirement": "Identify missing locator or permission.",
+      "acceptance": "Remove required locator or permission; expect a block.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_revocation (test_registered_candidates.RegistrationTests.test_revocation)",
+          "scope": "Revoked source grant blocks registered capability path.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.4-01",
+      "code": "2.4",
+      "requirement": "Represent knowledge entities and relationships.",
+      "acceptance": "Ingest a known relationship; query both endpoints and edge.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-2.4-01",
+          "test_id": "test_ingestion.IngestionTests.test_ingest_graph_and_provenance",
+          "scope": "SQLite metadata graph only",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.4-01",
+          "test_id": "test_ingestion_contract.ContractTests.test_both_types",
+          "scope": "Two supported resource types",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.4-01",
+          "test_id": "test_ingestion_runtime.AutomaticTests.test_automatic_receipt",
+          "scope": "Automatic schema graph projection and receipt",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-2.4-01",
+          "test_id": "test_repository_ingestion.RepositoryTests.test_graph_no_execution",
+          "scope": "Static Python repository graph",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_ingest_graph_and_provenance (test_ingestion.IngestionTests.test_ingest_graph_and_provenance)",
+          "scope": "Verified SQLite schema objects, source and declared FK edge recorded; no generic graph update claim.",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_sqlite_full_interface (test_release_workflows.ReleaseWorkflowTests.test_sqlite_full_interface)",
+          "scope": "Read-only source grant and schema graph persisted through approved workflow.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.4-02",
+      "code": "2.4",
+      "requirement": "Require relationship evidence.",
+      "acceptance": "Submit unsupported edge; confirm no verified relationship.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-2.4-02",
+          "test_id": "test_ingestion.IngestionTests.test_receipt_tamper",
+          "scope": "Tampered discovery evidence rejected",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.5-01",
+      "code": "2.5",
+      "requirement": "Represent resource identities and dependencies.",
+      "acceptance": "Map two dependent resources; query the edge.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_ingest_graph_and_provenance (test_ingestion.IngestionTests.test_ingest_graph_and_provenance)",
+          "scope": "Verified SQLite schema objects, source and declared FK edge recorded; no generic graph update claim.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.5-02",
+      "code": "2.5",
+      "requirement": "Identify unknown resource dependencies.",
+      "acceptance": "Supply an unresolved dependency; expect an explicit gap.",
+      "status": "specified",
+      "test_candidates": "test_connectivity.py; demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Unknown binding persists as failed intake validation with no tickets. No general resource discovery.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Unknown typed binding stops; no general resource dependency discovery."
+    },
+    {
+      "id": "REQ-2.6-01",
+      "code": "2.6",
+      "requirement": "Link knowledge to resources.",
+      "acceptance": "Map a fact to a resource that can use it; inspect the link.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_sqlite_full_interface (test_release_workflows.ReleaseWorkflowTests.test_sqlite_full_interface)",
+          "scope": "Read-only source grant and schema graph persisted through approved workflow.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.6-02",
+      "code": "2.6",
+      "requirement": "Identify missing capabilities.",
+      "acceptance": "Provide knowledge without a usable capability; expect a gap.",
+      "status": "specified",
+      "test_candidates": "demo_discovery.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_unreachable_goal (test_capability_runtime.GenericRuntimeTests.test_unreachable_goal)",
+          "scope": "Unavailable typed goal cannot produce a plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.7-01",
+      "code": "2.7",
+      "requirement": "Discover missing prerequisites and conflicts.",
+      "acceptance": "Submit a fixture with missing prerequisite and conflict; inspect records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_structured_intent (test_acceptance_gaps.AcceptanceGapTests.test_structured_intent)",
+          "scope": "Explicit separated structured intent fields persist; conflicting constraints stop a session; approved independent session completes. General extraction from arbitrary language not established.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-2.7-02",
+      "code": "2.7",
+      "requirement": "Block unresolved required prerequisites.",
+      "acceptance": "Confirm blocked work cannot execute.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_unreachable_goal (test_capability_runtime.GenericRuntimeTests.test_unreachable_goal)",
+          "scope": "Unavailable typed goal cannot produce a plan.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3-01",
+      "code": "3",
+      "requirement": "Transform work through the required structural stages.",
+      "acceptance": "Trace list, tree, dependencies, graph, process and tickets.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3-02",
+      "code": "3",
+      "requirement": "Execute and verify before completion.",
+      "acceptance": "Fail proof; confirm run is not complete.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_proof_rejection (test_capability_runtime.GenericRuntimeTests.test_proof_rejection)",
+          "scope": "Incorrect proof stops completion and output.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.1-01",
+      "code": "3.1",
+      "requirement": "Create a flat inventory of actions, resources and outputs.",
+      "acceptance": "Compare inventory with fixture requirements.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_output_state_and_inventory (test_acceptance_gaps.AcceptanceGapTests.test_output_state_and_inventory)",
+          "scope": "List contains group/resource/action/output, hierarchy depth, proof-gated available resource and missing lifecycle record detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.1-02",
+      "code": "3.1",
+      "requirement": "Identify missing required inventory items.",
+      "acceptance": "Omit a required item; expect a gap.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dependency_cycle_and_missing_inventory (test_acceptance_gaps.AcceptanceGapTests.test_dependency_cycle_and_missing_inventory)",
+          "scope": "Missing binding, invalid cyclic reference and cyclic parent are rejected; cyclic dependency fixture may fail at type validation.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.10-01",
+      "code": "3.10",
+      "requirement": "Record ticket lifecycle transitions.",
+      "acceptance": "Inspect state history from creation to completion.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.10-02",
+      "code": "3.10",
+      "requirement": "Reject invalid state transitions.",
+      "acceptance": "Attempt to skip a required state; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.11-01",
+      "code": "3.11",
+      "requirement": "Execute discrete registered operations.",
+      "acceptance": "Run a typed ticket; inspect result and attempt.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.11-01",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_four_discovered_plans_same_engine",
+          "scope": "Four typed operations chains produce verified outputs",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.11-02",
+      "code": "3.11",
+      "requirement": "Separate deterministic execution from model interpretation.",
+      "acceptance": "Execute a deterministic handler without a model call.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.12-01",
+      "code": "3.12",
+      "requirement": "Record ticket execution telemetry.",
+      "acceptance": "Inspect identity, timestamps, results and error records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.12-02",
+      "code": "3.12",
+      "requirement": "Preserve execution history.",
+      "acceptance": "Reopen database; compare event history.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_end_to_end (test_registered_candidates.RegistrationTests.test_end_to_end)",
+          "scope": "Reopen data, compare receipts, replay, and check accepted proof.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.13-01",
+      "code": "3.13",
+      "requirement": "Check evidence against proof requirements.",
+      "acceptance": "Submit correct evidence; expect pass.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.13-01",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_four_discovered_plans_same_engine",
+          "scope": "Every ticket has passing proof",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.13-02",
+      "code": "3.13",
+      "requirement": "Reject missing or incorrect evidence.",
+      "acceptance": "Submit incorrect evidence; confirm ticket not complete.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.13-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_proof_rejection",
+          "scope": "Incorrect proof stops run; missing proof not separately covered",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-3.13-02",
+          "test_id": "test_ingestion_contract.ContractTests.test_text_failed_proof",
+          "scope": "Failed proof blocks text metadata",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-3.13-02",
+          "test_id": "test_ingestion_runtime.AutomaticTests.test_failed_proof_no_projection",
+          "scope": "Failed proof blocks schema ingestion",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-3.13-02",
+          "test_id": "test_repository_ingestion.RepositoryTests.test_proof_failure",
+          "scope": "Failed proof blocks repository ingestion",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_proof_rejection (test_capability_runtime.GenericRuntimeTests.test_proof_rejection)",
+          "scope": "Incorrect proof stops completion and output.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.14-01",
+      "code": "3.14",
+      "requirement": "Apply accepted state changes.",
+      "acceptance": "Complete a ticket; inspect state update.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.14-01",
+          "test_id": "test_ingestion_runtime.AutomaticTests.test_automatic_receipt",
+          "scope": "Schema ingestion state update included in receipt",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.14-02",
+      "code": "3.14",
+      "requirement": "Reevaluate downstream eligibility.",
+      "acceptance": "Complete a prerequisite; confirm successor becomes eligible.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.14-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal",
+          "scope": "Accepted predecessor updates precede readiness",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.15-01",
+      "code": "3.15",
+      "requirement": "Create structured recovery work from failure evidence.",
+      "acceptance": "Cause failure; inspect recovery intent and ticket.",
+      "status": "specified",
+      "test_candidates": "test_resilience.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_lineage_and_resolution (test_resilience.RecoveryTests.test_lineage_and_resolution)",
+          "scope": "Reviewed recovery run and ticket link to original failure.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.15-02",
+      "code": "3.15",
+      "requirement": "Record resolution and return to affected process.",
+      "acceptance": "Execute recovery; inspect links and final state.",
+      "status": "specified",
+      "test_candidates": "test_resilience.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_lineage_and_resolution (test_resilience.RecoveryTests.test_lineage_and_resolution)",
+          "scope": "Reviewed recovery run and ticket link to original failure.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.16-01",
+      "code": "3.16",
+      "requirement": "Export lifecycle records as JSON.",
+      "acceptance": "Compare receipt with persisted lifecycle records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.16-02",
+      "code": "3.16",
+      "requirement": "Preserve a verifiable execution record.",
+      "acceptance": "Alter a receipt copy; expect integrity mismatch.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_receipt_tamper_rejected (test_capability_runtime.GenericRuntimeTests.test_receipt_tamper_rejected)",
+          "scope": "Modified stored receipt detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.2-01",
+      "code": "3.2",
+      "requirement": "Create parent-child work relationships.",
+      "acceptance": "Inspect a multi-level hierarchy.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_output_state_and_inventory (test_acceptance_gaps.AcceptanceGapTests.test_output_state_and_inventory)",
+          "scope": "List contains group/resource/action/output, hierarchy depth, proof-gated available resource and missing lifecycle record detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.2-02",
+      "code": "3.2",
+      "requirement": "Reject cyclic or invalid hierarchy.",
+      "acceptance": "Submit a cycle or unknown parent; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dependency_cycle_and_missing_inventory (test_acceptance_gaps.AcceptanceGapTests.test_dependency_cycle_and_missing_inventory)",
+          "scope": "Missing binding, invalid cyclic reference and cyclic parent are rejected; cyclic dependency fixture may fail at type validation.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.3-01",
+      "code": "3.3",
+      "requirement": "Record prerequisite sequencing.",
+      "acceptance": "Inspect directed prerequisite records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.3-02",
+      "code": "3.3",
+      "requirement": "Reject dependency cycles.",
+      "acceptance": "Submit a cyclic plan; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_type_compatible_dependency_cycle (test_acceptance_gaps.AcceptanceGapTests.test_type_compatible_dependency_cycle)",
+          "scope": "Type-compatible synthetic operation graph has an actual cycle; planner rejects it before dispatch.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.4-01",
+      "code": "3.4",
+      "requirement": "Project dependency edges and parallel paths.",
+      "acceptance": "Compare a branched fixture with its projection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.4-02",
+      "code": "3.4",
+      "requirement": "Identify blocked paths.",
+      "acceptance": "Fail a predecessor; confirm successor remains blocked.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.4-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream",
+          "scope": "Invalid input stops downstream execution",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_bad_csv_stops_downstream (test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream)",
+          "scope": "Failed predecessor stops downstream execution.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.5-01",
+      "code": "3.5",
+      "requirement": "Map work, resources, states and dependencies.",
+      "acceptance": "Query each relationship type for a fixture.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Source-backed has record, typed resources, prerequisites, graph relationship, asserted supplied value vs verified digest, transitions.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.5-02",
+      "code": "3.5",
+      "requirement": "Identify unresolved relationships.",
+      "acceptance": "Supply unresolved edge; expect explicit status.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_context_and_assertions (test_acceptance_gaps.AcceptanceGapTests.test_context_and_assertions)",
+          "scope": "Unknown binding persists as failed intake validation with no tickets. No general resource discovery.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Unknown typed binding stops; unresolved arbitrary graph edges not modeled."
+    },
+    {
+      "id": "REQ-3.6-01",
+      "code": "3.6",
+      "requirement": "Represent process sequence and decision branches.",
+      "acceptance": "Inspect process nodes, flows and branch conditions.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_exclusive_routes (test_acceptance_gaps.AcceptanceGapTests.test_exclusive_routes)",
+          "scope": "Supplied boolean selects exactly one approved branch; both outcomes tested. Pre-execution routing only.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Exclusive boolean gateway and DAG only; not full BPMN."
+    },
+    {
+      "id": "REQ-3.6-02",
+      "code": "3.6",
+      "requirement": "Route according to branch conditions.",
+      "acceptance": "Execute both outcomes of a decision; compare selected paths.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_exclusive_routes (test_acceptance_gaps.AcceptanceGapTests.test_exclusive_routes)",
+          "scope": "Supplied boolean selects exactly one approved branch; both outcomes tested. Pre-execution routing only.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": "Condition fixed and reviewed before execution; not runtime evaluation of arbitrary gateways."
+    },
+    {
+      "id": "REQ-3.7-01",
+      "code": "3.7",
+      "requirement": "Generate tickets from executable process work.",
+      "acceptance": "Compare tickets with executable process nodes.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.7-02",
+      "code": "3.7",
+      "requirement": "Require operation and proof criteria.",
+      "acceptance": "Omit either; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_proof_contract_required (test_acceptance_gaps.AcceptanceGapTests.test_proof_contract_required)",
+          "scope": "Missing operation rejected; missing proof contract stops before dispatch.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.8-01",
+      "code": "3.8",
+      "requirement": "Store ticket identity, inputs, requirements and expected result.",
+      "acceptance": "Inspect a ticket against its contract.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.8-02",
+      "code": "3.8",
+      "requirement": "Store ticket dependencies and destination.",
+      "acceptance": "Inspect predecessor and executor references.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.9-01",
+      "code": "3.9",
+      "requirement": "Route tickets to compatible authorized executors.",
+      "acceptance": "Compare assigned executor with capability registry.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-3.9-02",
+      "code": "3.9",
+      "requirement": "Block work without compatible authorization.",
+      "acceptance": "Disable executor or revoke access; expect a block.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py; test_connectivity.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-3.9-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_disabled_registry_executor_blocks",
+          "scope": "Disabled executor blocks attempts",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-3.9-02",
+          "test_id": "test_connectivity.ConnectivityTests.test_revoked",
+          "scope": "Revocation blocks attempts",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_revocation (test_registered_candidates.RegistrationTests.test_revocation)",
+          "scope": "Revoked source grant blocks registered capability path.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4-01",
+      "code": "4",
+      "requirement": "Maintain traceable cross-stage references.",
+      "acceptance": "Trace a run from input to final output.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4-02",
+      "code": "4",
+      "requirement": "Identify broken references.",
+      "acceptance": "Introduce invalid reference in a test copy; expect detection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_corrupt_reference_detected (test_acceptance_gaps.AcceptanceGapTests.test_corrupt_reference_detected)",
+          "scope": "Injected broken endpoint is detected by SQLite foreign_key_check.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.1-01",
+      "code": "4.1",
+      "requirement": "Assign stable component identities.",
+      "acceptance": "Retrieve component across database reopen.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Initial 69-component index and parent links inspected; missing link and invalid reference detected. No full prompt clause coverage.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.1-02",
+      "code": "4.1",
+      "requirement": "Reject duplicate identity.",
+      "acceptance": "Insert duplicate ID; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.10-01",
+      "code": "4.10",
+      "requirement": "Update resource availability and attributes.",
+      "acceptance": "Change resource state; inspect updated record.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_output_state_and_inventory (test_acceptance_gaps.AcceptanceGapTests.test_output_state_and_inventory)",
+          "scope": "List contains group/resource/action/output, hierarchy depth, proof-gated available resource and missing lifecycle record detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.10-02",
+      "code": "4.10",
+      "requirement": "Prevent unsupported resource claims.",
+      "acceptance": "Submit unconfirmed change; confirm no verified update.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.10-02",
+          "test_id": "test_ingestion_contract.ContractTests.test_text_changed_after_proof",
+          "scope": "Post-proof source change blocks ingestion",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "requirement_id": "REQ-4.10-02",
+          "test_id": "test_repository_ingestion.RepositoryTests.test_changed",
+          "scope": "Changed archive rejected",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.11-01",
+      "code": "4.11",
+      "requirement": "Update graph relationships after state changes.",
+      "acceptance": "Change a relationship; inspect graph revision.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.11-01",
+          "test_id": "test_ingestion_runtime.AutomaticTests.test_projection_failure_rolls_back",
+          "scope": "Projection rollback on failure",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_ingest_graph_and_provenance (test_ingestion.IngestionTests.test_ingest_graph_and_provenance)",
+          "scope": "Verified SQLite schema objects, source and declared FK edge recorded; no generic graph update claim.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.11-02",
+      "code": "4.11",
+      "requirement": "Reject invalid relationships.",
+      "acceptance": "Submit invalid edge; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.12-01",
+      "code": "4.12",
+      "requirement": "Apply controlled state transitions.",
+      "acceptance": "Execute valid transition; inspect current and historical state.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.12-02",
+      "code": "4.12",
+      "requirement": "Reject invalid transition.",
+      "acceptance": "Attempt forbidden transition; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.13-01",
+      "code": "4.13",
+      "requirement": "Evaluate dependencies from current state.",
+      "acceptance": "Compare eligible work before and after prerequisite completion.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.13-01",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal",
+          "scope": "Predecessor update precedes ready event",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.13-02",
+      "code": "4.13",
+      "requirement": "Block unmet conditions.",
+      "acceptance": "Invalidate required condition; expect blocked state.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_bad_csv_stops_downstream (test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream)",
+          "scope": "Failed predecessor stops downstream execution.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.14-01",
+      "code": "4.14",
+      "requirement": "Expose eligible next tickets.",
+      "acceptance": "Complete prerequisite; inspect ready work.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.14-02",
+      "code": "4.14",
+      "requirement": "Exclude blocked work.",
+      "acceptance": "Query ready work with unmet dependency; expect exclusion.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_bad_csv_stops_downstream (test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream)",
+          "scope": "Failed predecessor stops downstream execution.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.15-01",
+      "code": "4.15",
+      "requirement": "Create recovery work that re-enters intake.",
+      "acceptance": "Cause recoverable failure; inspect linked intake and ticket.",
+      "status": "specified",
+      "test_candidates": "test_resilience.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_lineage_and_resolution (test_resilience.RecoveryTests.test_lineage_and_resolution)",
+          "scope": "Reviewed recovery run and ticket link to original failure.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.15-02",
+      "code": "4.15",
+      "requirement": "Preserve original failure identity.",
+      "acceptance": "Complete recovery; trace it to original failure.",
+      "status": "specified",
+      "test_candidates": "test_resilience.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_lineage_and_resolution (test_resilience.RecoveryTests.test_lineage_and_resolution)",
+          "scope": "Reviewed recovery run and ticket link to original failure.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.16-01",
+      "code": "4.16",
+      "requirement": "Serialize execution lifecycle.",
+      "acceptance": "Compare receipt fields with run records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.16-02",
+      "code": "4.16",
+      "requirement": "Identify missing required lifecycle records.",
+      "acceptance": "Omit a required record; expect export failure.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_output_state_and_inventory (test_acceptance_gaps.AcceptanceGapTests.test_output_state_and_inventory)",
+          "scope": "List contains group/resource/action/output, hierarchy depth, proof-gated available resource and missing lifecycle record detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.17-01",
+      "code": "4.17",
+      "requirement": "Preserve verifiable audit export.",
+      "acceptance": "Retrieve export and compare its digest.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_end_to_end (test_registered_candidates.RegistrationTests.test_end_to_end)",
+          "scope": "Reopen data, compare receipts, replay, and check accepted proof.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.17-02",
+      "code": "4.17",
+      "requirement": "Detect integrity mismatch.",
+      "acceptance": "Change export bytes; expect mismatch.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.17-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_receipt_tamper_rejected",
+          "scope": "Modified receipt content rejected",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_receipt_tamper_rejected (test_capability_runtime.GenericRuntimeTests.test_receipt_tamper_rejected)",
+          "scope": "Modified stored receipt detected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.18-01",
+      "code": "4.18",
+      "requirement": "Deliver final machine-readable output.",
+      "acceptance": "Retrieve final JSON and compare accepted result.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.18-02",
+      "code": "4.18",
+      "requirement": "Distinguish success from failure.",
+      "acceptance": "Run a failing scenario; confirm output is not marked successful.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.18-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_proof_rejection",
+          "scope": "Failed proof produces failed run with no output",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_proof_rejection (test_capability_runtime.GenericRuntimeTests.test_proof_rejection)",
+          "scope": "Incorrect proof stops completion and output.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.2-01",
+      "code": "4.2",
+      "requirement": "Store typed component relationships.",
+      "acceptance": "Query known relationship and endpoints.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Canonical typed component connections and hierarchy inspected by index audit.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.2-02",
+      "code": "4.2",
+      "requirement": "Reject unknown endpoints.",
+      "acceptance": "Insert invalid endpoint; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.3-01",
+      "code": "4.3",
+      "requirement": "Record component location.",
+      "acceptance": "Resolve component to storage and implementation location.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_audit_feedback (test_development.DevelopmentTests.test_audit_feedback)",
+          "scope": "Verified code references added to development map; bounded built-in operations.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.3-02",
+      "code": "4.3",
+      "requirement": "Identify missing location.",
+      "acceptance": "Remove location mapping; expect a gap.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_audit_feedback (test_development.DevelopmentTests.test_audit_feedback)",
+          "scope": "Verified code references added to development map; bounded built-in operations.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.4-01",
+      "code": "4.4",
+      "requirement": "Record cross-system connections.",
+      "acceptance": "Trace connected components.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_architecture_index (test_release_workflows.ReleaseWorkflowTests.test_architecture_index)",
+          "scope": "Canonical typed component connections and hierarchy inspected by index audit.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.4-02",
+      "code": "4.4",
+      "requirement": "Identify unmapped connections.",
+      "acceptance": "Omit required link; expect coverage gap.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_missing_index_detected (test_acceptance_gaps.AcceptanceGapTests.test_missing_index_detected)",
+          "scope": "Removed initial slot and system connection are reported as coverage gaps.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.5-01",
+      "code": "4.5",
+      "requirement": "Link tickets to dependencies.",
+      "acceptance": "Inspect predecessor and successor IDs.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_dag_join_and_out_of_order_proposal (test_capability_runtime.GenericRuntimeTests.test_dag_join_and_out_of_order_proposal)",
+          "scope": "Typed DAG routes predecessors before successor, checks dependency links.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.5-02",
+      "code": "4.5",
+      "requirement": "Block unmet predecessors.",
+      "acceptance": "Fail predecessor; confirm successor does not execute.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.5-02",
+          "test_id": "test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream",
+          "scope": "Failed predecessor stops downstream attempts",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_bad_csv_stops_downstream (test_capability_runtime.GenericRuntimeTests.test_bad_csv_stops_downstream)",
+          "scope": "Failed predecessor stops downstream execution.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.6-01",
+      "code": "4.6",
+      "requirement": "Link tickets to graph objects.",
+      "acceptance": "Trace ticket to associated work and resources.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.6-02",
+      "code": "4.6",
+      "requirement": "Detect broken graph references.",
+      "acceptance": "Submit invalid endpoint; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.7-01",
+      "code": "4.7",
+      "requirement": "Link logs to ticket identities.",
+      "acceptance": "Query events for a ticket.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.7-02",
+      "code": "4.7",
+      "requirement": "Reject logs with invalid required identity.",
+      "acceptance": "Submit an unknown ticket reference; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.8-01",
+      "code": "4.8",
+      "requirement": "Link state updates to events.",
+      "acceptance": "Trace accepted update to its event.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.8-02",
+      "code": "4.8",
+      "requirement": "Reject invalid event reference.",
+      "acceptance": "Insert update with unknown event; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.9-01",
+      "code": "4.9",
+      "requirement": "Record knowledge revisions with provenance.",
+      "acceptance": "Change a verified fact; inspect old and new records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "requirement_id": "REQ-4.9-01",
+          "test_id": "test_ingestion.IngestionTests.test_changed_source_requires_approval",
+          "scope": "Versioned snapshot history, not general fact revisions",
+          "result": "pass (bounded evidence)"
+        },
+        {
+          "test_id": "test_ingest_graph_and_provenance (test_ingestion.IngestionTests.test_ingest_graph_and_provenance)",
+          "scope": "Verified SQLite schema objects, source and declared FK edge recorded; no generic graph update claim.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-4.9-02",
+      "code": "4.9",
+      "requirement": "Require supporting evidence for revision.",
+      "acceptance": "Submit unsupported revision; expect rejection or unverified state.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_source_revision (test_acceptance_gaps.AcceptanceGapTests.test_source_revision)",
+          "scope": "Verified source revisions preserve history; unsupported output update rejected.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-DB-01",
+      "code": "DB",
+      "requirement": "Persist canonical records in SQLite.",
+      "acceptance": "Close and reopen the database; compare records.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_end_to_end (test_registered_candidates.RegistrationTests.test_end_to_end)",
+          "scope": "Reopen data, compare receipts, replay, and check accepted proof.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-DB-02",
+      "code": "DB",
+      "requirement": "Enforce database relationships.",
+      "acceptance": "Attempt an invalid foreign-key insert; expect rejection.",
+      "status": "specified",
+      "test_candidates": "test_schema.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_database_relationships (test_acceptance_gaps.AcceptanceGapTests.test_database_relationships)",
+          "scope": "SQLite rejects bad component, prompt, object, event, state-update or transition references and duplicate identity.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-ROOT-01",
+      "code": "ROOT",
+      "requirement": "Preserve the separation of intent, planning, execution, evidence and state.",
+      "acceptance": "Inspect a completed run; identify separate records for each stage.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    },
+    {
+      "id": "REQ-ROOT-02",
+      "code": "ROOT",
+      "requirement": "Preserve an auditable lifecycle.",
+      "acceptance": "Reconstruct the run from its receipt and persisted records.",
+      "status": "specified",
+      "test_candidates": "test_capability_runtime.py",
+      "review": "scoped evidence",
+      "evidence": [
+        {
+          "test_id": "test_repository_full_interface (test_release_workflows.ReleaseWorkflowTests.test_repository_full_interface)",
+          "scope": "Approved registered expression follows complete ticket lifecycle; fixture receipt and recovery retained.",
+          "result": "pass (bounded evidence)"
+        }
+      ],
+      "remaining_limit": null
+    }
+  ]
+}

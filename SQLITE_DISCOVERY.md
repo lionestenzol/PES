@@ -1,0 +1,7 @@
+# PES 1.0 — SQLite schema discovery experiment
+
+Adds an opt-in typed capability to the existing runtime, preserving the previous expense adapter. Run:
+    
+    python demo_discovery.py new-output-directory
+
+The demonstration explicitly approves a synthetic separate SQLite snapshot, registers the capability, discovers a typed plan and routes it through the existing ticket engine. A second metadata scan reconciles the result against pinned bytes. The receipt and accepted output are stored in the working canonical database. Ordinary tables, columns (including generated/hidden flags), primary-key ordinal and declared foreign-key relationships are inventoried; implicit referenced columns are represented by empty strings. Views, virtual/shadow tables, indexes, row contents and arbitrary SQL are not covered. This is metadata inventory, not semantic inference or a persistent entity/edge knowledge-graph projection. Foreign keys are declarations, not proof of actual referential integrity of external data. Existing file grants authorize the pinned snapshot, not per-table scopes. A changed snapshot requires new approval. Existing 256 KiB standalone rollback-mode snapshot limits apply. The fixture deliberately mutates and restores the source for a negative test. No live databases, real personal data, natural-language intake mapping for this new goal, or hostile-file security audit. Python deserialize and SQLite 3.37+ required; Termux untested. Distributed pes.db remains the base registry; demo installs both adapters in its own working database.

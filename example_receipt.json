@@ -1,0 +1,741 @@
+{
+  "mode": "schema_test_demo_not_production_runtime",
+  "original_input": "Add 2 and 3, then verify the result.",
+  "run": {
+    "run_id": "DEMO",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "completed",
+    "created_at": "2026-12-09 04:38:28",
+    "finished_at": null
+  },
+  "intent": {
+    "intent_id": "I",
+    "run_id": "DEMO",
+    "parent_intent_id": null,
+    "source_message_id": "M",
+    "category_id": null,
+    "parsed_goal": "Add and verify two integers",
+    "status": "validated",
+    "revision_no": 1,
+    "supersedes_id": null
+  },
+  "knowledge": [
+    {
+      "fact_id": "F",
+      "subject_id": "I",
+      "predicate": "inputs",
+      "value_json": "[2,3]",
+      "source_ref": "M",
+      "epistemic_status": "asserted",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:28"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "RES",
+      "resource_type": "runtime",
+      "locator": "local",
+      "purpose": "integer arithmetic",
+      "availability": "available",
+      "authorization": "not_required",
+      "credential_ref": null,
+      "checked_at": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "PRE",
+      "run_id": "DEMO",
+      "description": "Python available",
+      "related_object_id": "RES",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "RES",
+      "resolution_ref": null
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "P",
+      "work_id": "W0",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Arithmetic report",
+      "description": "Arithmetic report"
+    },
+    {
+      "plan_id": "P",
+      "work_id": "W1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "Add",
+      "description": "Add"
+    },
+    {
+      "plan_id": "P",
+      "work_id": "W2",
+      "ordinal": 3,
+      "kind": "action",
+      "label": "Verify",
+      "description": "Verify"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "P",
+      "work_id": "W0",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Arithmetic report"
+    },
+    {
+      "plan_id": "P",
+      "work_id": "W1",
+      "parent_work_id": "W0",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "Add"
+    },
+    {
+      "plan_id": "P",
+      "work_id": "W2",
+      "parent_work_id": "W0",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Verify"
+    }
+  ],
+  "dependencies": [
+    {
+      "scope": "work",
+      "context_id": "P",
+      "predecessor_id": "W1",
+      "successor_id": "W2"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "DEMO",
+      "predecessor_id": "T1",
+      "successor_id": "T2"
+    }
+  ],
+  "graph": [
+    {
+      "from_id": "F",
+      "to_id": "RES",
+      "relation": "processed_by",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "W0",
+      "to_id": "W1",
+      "relation": "parent_of",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "W0",
+      "to_id": "W2",
+      "relation": "parent_of",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "W1",
+      "to_id": "W2",
+      "relation": "requires_work",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "T1",
+      "to_id": "T2",
+      "relation": "requires_ticket",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "N0",
+      "to_id": "N1",
+      "relation": "process_flow",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "N1",
+      "to_id": "N2",
+      "relation": "process_flow",
+      "context_run_id": "DEMO"
+    },
+    {
+      "from_id": "N2",
+      "to_id": "N3",
+      "relation": "process_flow",
+      "context_run_id": "DEMO"
+    }
+  ],
+  "process": [
+    {
+      "process_id": "PROC",
+      "flow_id": "0",
+      "from_node_id": "N0",
+      "from_name": "N0",
+      "to_node_id": "N1",
+      "to_name": "N1",
+      "condition_json": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "PROC",
+      "flow_id": "1",
+      "from_node_id": "N1",
+      "from_name": "N1",
+      "to_node_id": "N2",
+      "to_name": "N2",
+      "condition_json": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "PROC",
+      "flow_id": "2",
+      "from_node_id": "N2",
+      "from_name": "N2",
+      "to_node_id": "N3",
+      "to_name": "N3",
+      "condition_json": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "T1",
+      "run_id": "DEMO",
+      "plan_id": "P",
+      "process_node_id": "N1",
+      "work_id": "W1",
+      "operation_id": "OP1",
+      "input_json": "[2,3]",
+      "requirements_json": "{}",
+      "expected_output_json": "{}",
+      "destination_ref": "EX",
+      "idempotency_key": "DEMO:T1",
+      "current_state": "completed",
+      "created_at": "2026-12-09 04:38:28"
+    },
+    {
+      "ticket_id": "T2",
+      "run_id": "DEMO",
+      "plan_id": "P",
+      "process_node_id": "N2",
+      "work_id": "W2",
+      "operation_id": "OP2",
+      "input_json": "[2,3]",
+      "requirements_json": "{}",
+      "expected_output_json": "{}",
+      "destination_ref": "EX",
+      "idempotency_key": "DEMO:T2",
+      "current_state": "completed",
+      "created_at": "2026-12-09 04:38:28"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "A1",
+      "ticket_id": "T1",
+      "assignment_id": "AS1",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-09 04:38:28",
+      "finished_at": null,
+      "result_json": "5",
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "attempt_id": "A2",
+      "ticket_id": "T2",
+      "assignment_id": "AS2",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-09 04:38:28",
+      "finished_at": null,
+      "result_json": "true",
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    }
+  ],
+  "proof": [
+    {
+      "check_id": "C1",
+      "requirement_id": "PR1",
+      "attempt_id": "A1",
+      "evidence_id": "E1",
+      "result": "pass",
+      "validator_ref": "test_validator",
+      "details_json": "{\"verified\":true}",
+      "checked_at": "2026-12-09 04:38:28"
+    },
+    {
+      "check_id": "C2",
+      "requirement_id": "PR2",
+      "attempt_id": "A2",
+      "evidence_id": "E2",
+      "result": "pass",
+      "validator_ref": "test_validator",
+      "details_json": "{\"verified\":true}",
+      "checked_at": "2026-12-09 04:38:28"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 1,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"intake\",\"object\":\"DEMO\",\"to\":\"parsed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 2,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"parsed\",\"object\":\"DEMO\",\"to\":\"validated\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 3,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"validated\",\"object\":\"DEMO\",\"to\":\"planned\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 4,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"planned\",\"object\":\"DEMO\",\"to\":\"structured\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 5,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"structured\",\"object\":\"DEMO\",\"to\":\"ticketed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 6,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"ticketed\",\"object\":\"DEMO\",\"to\":\"ready\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 7,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"ready\",\"object\":\"DEMO\",\"to\":\"executing\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 8,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"created\",\"object\":\"T1\",\"to\":\"ready\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 9,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"ready\",\"object\":\"T1\",\"to\":\"sent\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 10,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"sent\",\"object\":\"T1\",\"to\":\"received\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 11,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"received\",\"object\":\"T1\",\"to\":\"executing\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 12,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"executing\",\"object\":\"T1\",\"to\":\"executed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 13,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"executed\",\"object\":\"T1\",\"to\":\"proof_submitted\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 14,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"proof_submitted\",\"object\":\"T1\",\"to\":\"proof_checked\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 15,
+      "run_id": "DEMO",
+      "object_id": "T1",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"proof_checked\",\"object\":\"T1\",\"to\":\"completed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 16,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"created\",\"object\":\"T2\",\"to\":\"ready\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 17,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"ready\",\"object\":\"T2\",\"to\":\"sent\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 18,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"sent\",\"object\":\"T2\",\"to\":\"received\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 19,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"received\",\"object\":\"T2\",\"to\":\"executing\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 20,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"executing\",\"object\":\"T2\",\"to\":\"executed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 21,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"executed\",\"object\":\"T2\",\"to\":\"proof_submitted\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 22,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"proof_submitted\",\"object\":\"T2\",\"to\":\"proof_checked\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 23,
+      "run_id": "DEMO",
+      "object_id": "T2",
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"proof_checked\",\"object\":\"T2\",\"to\":\"completed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 24,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"executing\",\"object\":\"DEMO\",\"to\":\"result\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 25,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"result\",\"object\":\"DEMO\",\"to\":\"proof_check\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    },
+    {
+      "event_id": 26,
+      "run_id": "DEMO",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "test_harness",
+      "data_json": "{\"from\":\"proof_check\",\"object\":\"DEMO\",\"to\":\"completed\"}",
+      "occurred_at": "2026-12-09 04:38:28"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 1,
+      "event_id": 1,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 2,
+      "event_id": 2,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 3,
+      "event_id": 3,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 4,
+      "event_id": 4,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 5,
+      "event_id": 5,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 6,
+      "event_id": 6,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 7,
+      "event_id": 7,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 8,
+      "event_id": 8,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 9,
+      "event_id": 9,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 10,
+      "event_id": 10,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 11,
+      "event_id": 11,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 12,
+      "event_id": 12,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 13,
+      "event_id": 13,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 14,
+      "event_id": 14,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 15,
+      "event_id": 15,
+      "machine": "ticket",
+      "object_ref": "T1",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 16,
+      "event_id": 16,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 17,
+      "event_id": 17,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 18,
+      "event_id": 18,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 19,
+      "event_id": 19,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 20,
+      "event_id": 20,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 21,
+      "event_id": 21,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 22,
+      "event_id": 22,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 23,
+      "event_id": 23,
+      "machine": "ticket",
+      "object_ref": "T2",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 24,
+      "event_id": 24,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "executing",
+      "to_state": "result"
+    },
+    {
+      "transition_id": 25,
+      "event_id": 25,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "result",
+      "to_state": "proof_check"
+    },
+    {
+      "transition_id": 26,
+      "event_id": 26,
+      "machine": "run",
+      "object_ref": "DEMO",
+      "from_state": "proof_check",
+      "to_state": "completed"
+    }
+  ],
+  "failures": [],
+  "output": {
+    "sum": 5,
+    "verified": true
+  }
+}

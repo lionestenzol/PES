@@ -1,0 +1,5402 @@
+{
+  "scan_id": "276f4c6dad1641ea8ac432aa9591d90c",
+  "root_label": "PES_V2_Runtime",
+  "file_count": 10,
+  "skipped_count": 0,
+  "errors": [],
+  "symbols": [
+    {
+      "symbol_id": "906d3e469c4ababf0f554e1cdcb3e6096623d1b3158ca1f7db276c62a7995527",
+      "relative_path": "build.py",
+      "qualified_name": "cid",
+      "kind": "function",
+      "line_no": 82,
+      "source_sha256": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "code"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "json",
+        "pathlib",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "266cc5d473f45de9594ac5d663b6f382a7897a01cbdeb7c93eefb1b23ba91758",
+      "relative_path": "build.py",
+      "qualified_name": "create",
+      "kind": "function",
+      "line_no": 83,
+      "source_sha256": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "c.executescript",
+        "sqlite3.connect"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "0111fe9ca1a5ed900acbdb8471a41da28799b1d268d1077537428022f2460935",
+      "relative_path": "build.py",
+      "qualified_name": "seed",
+      "kind": "function",
+      "line_no": 85,
+      "source_sha256": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "DATA.strip",
+        "c.commit",
+        "c.execute",
+        "cid",
+        "enumerate",
+        "line.split",
+        "secs.split",
+        "set",
+        "sorted",
+        "storage.split",
+        "str",
+        "zip"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "2a2ffc6c729953dfeadf9db9eb2aa80e1e325ec71f2fbd089e6a91b4bba978b1",
+      "relative_path": "capabilities.py",
+      "qualified_name": "validate",
+      "kind": "function",
+      "line_no": 26,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "value",
+          "schema",
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "ContractError",
+        "enumerate",
+        "isinstance",
+        "len",
+        "schema.get",
+        "set",
+        "type",
+        "validate",
+        "value.items"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "0dd175120517fe98ca4669b80ced00be05097d90354f91ac2c81794873c3356c",
+      "relative_path": "capabilities.py",
+      "qualified_name": "normalize",
+      "kind": "function",
+      "line_no": 50,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.parse"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "859b5170e30b994fb47f3714515ceaea04d0eb434e2adf04f391ab5a54777eb2",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_normalize",
+      "kind": "function",
+      "line_no": 51,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.verify_parse"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "41149ba95689265513288ea6eb7e940fc6de983d0034e21f821ee4535d71cac8",
+      "relative_path": "capabilities.py",
+      "qualified_name": "summarize",
+      "kind": "function",
+      "line_no": 52,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.total"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5f24f08c3e77b8ec7911a8b2464a7b15feb741df042e16980a6d6cfc4c2c97d9",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_summary",
+      "kind": "function",
+      "line_no": 53,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.verify_total"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "daf114b090ca77268d1f4bd50a4347b59d45f7ea72f75e55aeedb6e489401fd2",
+      "relative_path": "capabilities.py",
+      "qualified_name": "count",
+      "kind": "function",
+      "line_no": 54,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c5b8ae3e29b9483b29ac38aa64eb94fbce6043da903465fd4d234fca9cb08a83",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_count",
+      "kind": "function",
+      "line_no": 55,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "sum"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "632d84a4d83dd2c8ed5b7300e780609d881fc0fcd51ccbf57f95ac756c5819a5",
+      "relative_path": "capabilities.py",
+      "qualified_name": "net",
+      "kind": "function",
+      "line_no": 56,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "sum"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "cbe4d3b2016cf892d1a06065b719987601217f75e407bc041296518b351fc643",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_net",
+      "kind": "function",
+      "line_no": 57,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.total"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d950cf8ce8a4a8c456d4cca04ee6f9fecdd42b7821a78786c9c377241e8774ba",
+      "relative_path": "capabilities.py",
+      "qualified_name": "categories",
+      "kind": "function",
+      "line_no": 58,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "sorted"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "97e55ca563fc6482f1e45f6a7996d60903ef7bd345d8c3ab9711081acc3cafed",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_categories",
+      "kind": "function",
+      "line_no": 59,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Counter",
+        "sorted"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5805921faaf173fa5b6c8dba2b5a578647fa5a732b81a4797df936cea2e85921",
+      "relative_path": "capabilities.py",
+      "qualified_name": "report",
+      "kind": "function",
+      "line_no": 60,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.DataError",
+        "sorted"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "91b72e56398e704f1e318a57c02b03cccf0dc7b933abf425e5b6918eb676e41a",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_report",
+      "kind": "function",
+      "line_no": 65,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "r.splitlines",
+        "set",
+        "sum"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "29d5bcbaef4e0a4a598ffe523f2fff25298f7fc9946e2755bf273fec311ecd59",
+      "relative_path": "capabilities.py",
+      "qualified_name": "tokenize",
+      "kind": "function",
+      "line_no": 68,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "e25b85cc1e458866c0c7ecfbe9e4507f674beb8376b95d1db8eb36d342383efc",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_tokens",
+      "kind": "function",
+      "line_no": 69,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "re.findall"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1721a558c069dd2b8cb4b3452d3264fe3e94b4bd3035184b6e72279493cdfcea",
+      "relative_path": "capabilities.py",
+      "qualified_name": "frequency",
+      "kind": "function",
+      "line_no": 70,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Counter",
+        "dict"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "88981cb13b1e6a2a1e827b87a595f37250d22d5815e3a87544e7b08b28bccf40",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_frequency",
+      "kind": "function",
+      "line_no": 71,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "itertools.groupby",
+        "sorted",
+        "sum"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "31488f3065070fd017923020d324da584cbf03bc6392fe2694d91be0e63ec703",
+      "relative_path": "capabilities.py",
+      "qualified_name": "word_count",
+      "kind": "function",
+      "line_no": 74,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ae7304f222f94814d88f511358ff82889546ebfedcc9753e26eb84cb182d0c06",
+      "relative_path": "capabilities.py",
+      "qualified_name": "check_word_count",
+      "kind": "function",
+      "line_no": 75,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "a",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "sum"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "346143aae8f053d8eaa23ee9d5f13a6d33fc15f38e01ca7203e3970f4de44577",
+      "relative_path": "capabilities.py",
+      "qualified_name": "Capability.input_schema",
+      "kind": "function",
+      "line_no": 79,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.ports.items",
+        "sorted"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "cdb16fc868d812525640542b4180132d86c1bcbc113804c53d99c721b0c9fa29",
+      "relative_path": "capabilities.py",
+      "qualified_name": "Capability.fingerprint",
+      "kind": "function",
+      "line_no": 81,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "file.read_bytes",
+        "h.hexdigest",
+        "h.update",
+        "hashlib.sha256",
+        "self.id.encode"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5014ead72ac2c80c1688ba922940a0d84c27c9302e3a553091fdf87541ec7427",
+      "relative_path": "capabilities.py",
+      "qualified_name": "fixtures",
+      "kind": "function",
+      "line_no": 100,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "be8cb1b985606d1de0164ebedf55b54f0c1dd4ae330e45faeaa190400575ff02",
+      "relative_path": "capabilities.py",
+      "qualified_name": "install",
+      "kind": "function",
+      "line_no": 104,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "CAPS.values",
+        "ContractError",
+        "Path",
+        "TYPES.items",
+        "c.execute",
+        "cap.fingerprint",
+        "cap.handler",
+        "cap.input_schema",
+        "cap.ports.items",
+        "cap.verifier",
+        "fixtures",
+        "pes.json_text",
+        "resolve",
+        "statement.strip",
+        "validate"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "28e60d11fdb75d352a559a7fea549e6c51cfccd6cc77c909dff7b3c74db34b33",
+      "relative_path": "capabilities.py",
+      "qualified_name": "resolve",
+      "kind": "function",
+      "line_no": 127,
+      "source_sha256": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c",
+          "op"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "CAPS.get",
+        "ContractError",
+        "c.execute",
+        "cap.fingerprint",
+        "cap.input_schema",
+        "dict",
+        "pes.json_text",
+        "ports.values",
+        "set"
+      ],
+      "imports": [
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "pathlib",
+        "pes",
+        "re"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "b2d062264b604c7641893a9d73f402b2e46e6ec1e8a14aa534309d91821d8840",
+      "relative_path": "index_code.py",
+      "qualified_name": "function_signature",
+      "kind": "function",
+      "line_no": 9,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "n"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "sum"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "74bd13e875da1178cf4d66d3e215304c14c3515183ebdf630c964612e0be278b",
+      "relative_path": "index_code.py",
+      "qualified_name": "dotted",
+      "kind": "function",
+      "line_no": 13,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "n"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "dotted",
+        "isinstance"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ffd61e0eb3767610bb75311ab09474b9ac577838a0d1cd0aa31536520796dc48",
+      "relative_path": "index_code.py",
+      "qualified_name": "Visitor.__init__",
+      "kind": "function",
+      "line_no": 19,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "relative",
+          "sha",
+          "imports"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d0eb40487465af8b8ef6e5ccf328b2848da6995dca3cfe04a60ca7db8c32dbda",
+      "relative_path": "index_code.py",
+      "qualified_name": "Visitor.visit_ClassDef",
+      "kind": "function",
+      "line_no": 20,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "node"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.generic_visit",
+        "self.stack.append",
+        "self.stack.pop"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "8e34bd1a667f33bfc92c81a6d53ab541476be535e0985b6053d2ced99c634b98",
+      "relative_path": "index_code.py",
+      "qualified_name": "Visitor.visit_FunctionDef",
+      "kind": "function",
+      "line_no": 22,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "node"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "ast.walk",
+        "dotted",
+        "function_signature",
+        "hashlib.sha256",
+        "isinstance",
+        "self.generic_visit",
+        "self.rows.append",
+        "self.stack.append",
+        "self.stack.pop",
+        "sorted"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5c3be3b77299000b1247308d228bb8861fd32b1849dbc032e0408b83c693dc10",
+      "relative_path": "index_code.py",
+      "qualified_name": "scan",
+      "kind": "function",
+      "line_no": 28,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "root"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "ValueError",
+        "Visitor",
+        "ast.parse",
+        "ast.walk",
+        "d.startswith",
+        "f.read",
+        "file.endswith",
+        "file.startswith",
+        "hashlib.sha256",
+        "isinstance",
+        "len",
+        "os.walk",
+        "path.is_symlink",
+        "path.open",
+        "path.relative_to",
+        "root.is_dir",
+        "sorted",
+        "type",
+        "uuid.uuid4",
+        "v.visit"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "db9c5763d5bdc1821596d9ab1d4ec62d9ce2e45c1cc16afca504756484cb9c42",
+      "relative_path": "index_code.py",
+      "qualified_name": "store",
+      "kind": "function",
+      "line_no": 50,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c",
+          "result"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "c.commit",
+        "c.execute",
+        "c.rollback",
+        "len",
+        "pes.json_text",
+        "statement.strip"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "bf8cdb322895611c72f307f797b7700f5468b4966c9a0e69b9a4ac14b6ec921d",
+      "relative_path": "index_code.py",
+      "qualified_name": "main",
+      "kind": "function",
+      "line_no": 63,
+      "source_sha256": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "signature": {
+        "positional_only": [],
+        "positional": [],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "ValueError",
+        "argparse.ArgumentParser",
+        "c.close",
+        "json.dumps",
+        "p.add_argument",
+        "p.parse_args",
+        "path.is_file",
+        "path.samefile",
+        "pes.connect",
+        "print",
+        "scan",
+        "store",
+        "str"
+      ],
+      "imports": [
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys",
+        "uuid"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "891cccfa76bcc7ec1b7c47e7d242245531d59a2fdd99930febed8ccfcab69d82",
+      "relative_path": "pes.py",
+      "qualified_name": "json_text",
+      "kind": "function",
+      "line_no": 26,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "value"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json.dumps"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "55ac09a346ecf5bfe167d6868777975f82c640c3d9f43abd351d4493aa8f3f68",
+      "relative_path": "pes.py",
+      "qualified_name": "digest",
+      "kind": "function",
+      "line_no": 30,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "text"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "hashlib.sha256",
+        "text.encode"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "047f56d0ea734a1f9d4a728fba47df36e6a7f7f2c6135e4a730118d062b12060",
+      "relative_path": "pes.py",
+      "qualified_name": "read_data",
+      "kind": "function",
+      "line_no": 34,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "ValueError",
+        "handle.read",
+        "len",
+        "open",
+        "raw.decode"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1c19460ad1e5b2fd36427993f6e495be9045e5b139fce64e6650dccc8bb1ea91",
+      "relative_path": "pes.py",
+      "qualified_name": "parse",
+      "kind": "function",
+      "line_no": 44,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "text"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "DataError",
+        "category.strip",
+        "csv.DictReader",
+        "int",
+        "io.StringIO",
+        "re.fullmatch",
+        "rows.append"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c4722ecf734bd85172c48faf2880d945e2ab8b6ad8ff6e02e054869e744c120d",
+      "relative_path": "pes.py",
+      "qualified_name": "verify_parse",
+      "kind": "function",
+      "line_no": 60,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "text",
+          "rows"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "all",
+        "csv.reader",
+        "int",
+        "io.StringIO",
+        "len",
+        "zip"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "7b52898cbe74698d6841ede7fd4db73c8871c2f765fd00d4565f8fc3950a71c2",
+      "relative_path": "pes.py",
+      "qualified_name": "total",
+      "kind": "function",
+      "line_no": 67,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "rows"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Counter",
+        "counts.values",
+        "dict",
+        "len",
+        "sum"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "4aa6367a43138ec66979b1176805bfcea07da45c7fef5514b5461570cfb142f3",
+      "relative_path": "pes.py",
+      "qualified_name": "verify_total",
+      "kind": "function",
+      "line_no": 74,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "rows",
+          "result"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "itertools.groupby",
+        "len",
+        "sorted",
+        "sum"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a8be6e53bca1d6533d123a2792e7b190582e1e16280e10b7eb1e65eab7e94972",
+      "relative_path": "pes.py",
+      "qualified_name": "connect",
+      "kind": "function",
+      "line_no": 87,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "sqlite3.connect"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d5129a6a5b9d30f22d77a78f9c6761e928baad725db74d0f3ce83f0c7ed9caac",
+      "relative_path": "pes.py",
+      "qualified_name": "initialize",
+      "kind": "function",
+      "line_no": 95,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "BASELINE.resolve",
+        "Path",
+        "closing",
+        "sqlite3.connect",
+        "src.backup"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "6338ab2958a8d5bf3f9718c37b34ab17a20224ba9cce71fdd6ec86fd8caef38d",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.__init__",
+      "kind": "function",
+      "line_no": 108,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "c",
+          "run_id"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "6354ecb5dd1a09ea02798e6422267d7c6d4a73c9fe4b33ccdb38902db3faaf3c",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.ref",
+      "kind": "function",
+      "line_no": 111,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "code"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1690672b7c2ed1b0249c606a522ef1541782b6805a1f3d38699f83091b2bd8b3",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.execute",
+      "kind": "function",
+      "line_no": 114,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "sql"
+        ],
+        "keyword_only": [],
+        "vararg": "args",
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.c.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "de6746184c1153688ec3bbf38e0f89a8d2537cad48c817f8349491e5d0d0aa89",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.rows",
+      "kind": "function",
+      "line_no": 117,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "sql"
+        ],
+        "keyword_only": [],
+        "vararg": "args",
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "dict",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "874a12b81d8cca5ac59735c891c895c0b7e0597611e9b0ad27559409a4d68a42",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.obj",
+      "kind": "function",
+      "line_no": 120,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "code",
+          "kind",
+          "label"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.execute",
+        "self.ref"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "3550aa3eb7c24dcc89c8428382cf3ae24349966e68abfe353a1dcc2807c76ac0",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.link",
+      "kind": "function",
+      "line_no": 125,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "a",
+          "b",
+          "relation"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "34c194c02558f110f831e1a28f4f6389ffb6c3bf9d537d24250437e90ad00173",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.event",
+      "kind": "function",
+      "line_no": 128,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "kind",
+          "uid"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": "data",
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json_text",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "20f04adbf72fbff76086c36d0f4d9dea7a0339cc1f9196461340845e1abc4274",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.transition",
+      "kind": "function",
+      "line_no": 132,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "to",
+          "ticket"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.event",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "9fb949ab67eff4b0ef29a5ca88ca5e6aa43f098d2b19a97e55b57c51363daa3d",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.start",
+      "kind": "function",
+      "line_no": 140,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "raw",
+          "data",
+          "fingerprint"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "bool",
+        "digest",
+        "json_text",
+        "raw.lower",
+        "self.event",
+        "self.execute",
+        "self.obj",
+        "self.receipt",
+        "self.ref",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "7914264af6f44e33dc0f973a85f9de190379844127b04da196fd0d2f408c3791",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.plan",
+      "kind": "function",
+      "line_no": 169,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "data"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "digest",
+        "enumerate",
+        "json_text",
+        "nodes.append",
+        "self.execute",
+        "self.link",
+        "self.obj",
+        "self.ref",
+        "self.transition",
+        "zip"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "e47f4bd79ae987c0a439eed3a3f772fd9afbc7135043742c57f26ed519e1eaf2",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.route",
+      "kind": "function",
+      "line_no": 227,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "any",
+        "len",
+        "ordered.append",
+        "outgoing.get",
+        "seen.add",
+        "self.rows",
+        "set"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "f12894f1ea5938c877ae12f067bc7c8eb6b7444254e5cf258de58d66e999c51b",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.ticket_input",
+      "kind": "function",
+      "line_no": 253,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "ticket"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "digest",
+        "json.loads",
+        "self.execute",
+        "set"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "625836b8c4237460ea06c883df74cf553ad79dfcaf45adca29a9e33e8269b1f3",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.perform",
+      "kind": "function",
+      "line_no": 269,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "ticket",
+          "value"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "attempt_end",
+        "handler",
+        "json_text",
+        "self.event",
+        "self.execute",
+        "self.failure",
+        "self.obj",
+        "self.transition",
+        "str",
+        "ticket.split",
+        "verifier"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "040f6091d5676d001fc2fd0ab3bef1fc42cb6534863852582bd57195ad3585c1",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.perform.attempt_end",
+      "kind": "function",
+      "line_no": 286,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "status",
+          "result",
+          "code"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 2,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json_text",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "e1ca9e25d81fe4b156a4da40f63ad260c04882c2fa75c2fd92652c98943cb80f",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.failure",
+      "kind": "function",
+      "line_no": 314,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "ticket",
+          "attempt",
+          "code",
+          "message",
+          "evidence"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.event",
+        "self.execute",
+        "self.obj",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c7c6c6119e243df1f9db3d8c2a25b1ee73792d32923f85bdd3fa57dc75bbdae2",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.receipt",
+      "kind": "function",
+      "line_no": 323,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "output",
+          "reason"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "digest",
+        "getattr",
+        "hasattr",
+        "json.loads",
+        "json_text",
+        "k.endswith",
+        "row.items",
+        "sections.items",
+        "self.execute",
+        "self.extend_receipt",
+        "self.obj",
+        "self.rows",
+        "sql.count"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1b182037444ca6d563ada743a169d7334af52a5932bae349f034d3bd51dbada9",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.show",
+      "kind": "function",
+      "line_no": 367,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "ValueError",
+        "digest",
+        "json.loads",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d6543fb74fc8d321f0f99e83e14bfe363e56f8ad3b49eb0328648ce00d80caae",
+      "relative_path": "pes.py",
+      "qualified_name": "Run.run",
+      "kind": "function",
+      "line_no": 376,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "raw",
+          "data"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "ValueError",
+        "digest",
+        "enumerate",
+        "json.loads",
+        "json_text",
+        "self.c.commit",
+        "self.c.execute",
+        "self.c.rollback",
+        "self.execute",
+        "self.perform",
+        "self.plan",
+        "self.receipt",
+        "self.route",
+        "self.show",
+        "self.start",
+        "self.ticket_input",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a4ecafccd63454c28079ce0af65b07c82f9f00bb0ab39311cea1238d22eaadae",
+      "relative_path": "pes.py",
+      "qualified_name": "main",
+      "kind": "function",
+      "line_no": 407,
+      "source_sha256": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "argv"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "Run",
+        "ValueError",
+        "argparse.ArgumentParser",
+        "c.close",
+        "cli.add_argument",
+        "cli.add_subparsers",
+        "cli.parse_args",
+        "connect",
+        "engine.run",
+        "engine.show",
+        "initialize",
+        "json.dumps",
+        "path.is_file",
+        "path.samefile",
+        "print",
+        "re.fullmatch",
+        "read_data",
+        "run.add_argument",
+        "show.add_argument",
+        "str",
+        "sub.add_parser"
+      ],
+      "imports": [
+        "argparse",
+        "collections",
+        "contextlib",
+        "csv",
+        "hashlib",
+        "io",
+        "itertools",
+        "json",
+        "pathlib",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "4f1ad08d47f5c84f7e2ae2fd9cbfb2ee7c66a887087465e6af62b9e6e6eeb718",
+      "relative_path": "pes_next.py",
+      "qualified_name": "name",
+      "kind": "function",
+      "line_no": 12,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "s"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "isinstance",
+        "re.fullmatch",
+        "str"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "63bd226c5c82f3d79bb70ed7b6bea7557676768de8b85075c1a5cf6e1d73c5af",
+      "relative_path": "pes_next.py",
+      "qualified_name": "exact",
+      "kind": "function",
+      "line_no": 16,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "obj",
+          "keys"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "isinstance",
+        "set"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "79090675a58a6a5c9e1f3e7b69adbac936f02fca8a8218e058e4054215d2491b",
+      "relative_path": "pes_next.py",
+      "qualified_name": "load_json",
+      "kind": "function",
+      "line_no": 19,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "f.read",
+        "json.loads",
+        "len",
+        "open"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "069bb61531de134824cd9513da92ad1f79dfe1938236aa0c28118b48f8944dd7",
+      "relative_path": "pes_next.py",
+      "qualified_name": "load_json.pairs",
+      "kind": "function",
+      "line_no": 22,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "p"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "78d0e3db1b897d5d625ae83ea32d46fed59e8396b7fa63823a52ebe1170021e1",
+      "relative_path": "pes_next.py",
+      "qualified_name": "inventory",
+      "kind": "function",
+      "line_no": 30,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "cap.resolve",
+        "result.append"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "3596013106accfaf48e2653bb5bdcdc4a8204466b8ab72d8553a7ad3044fa9e5",
+      "relative_path": "pes_next.py",
+      "qualified_name": "check_plan",
+      "kind": "function",
+      "line_no": 38,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c",
+          "p"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "cap.ContractError",
+        "cap.resolve",
+        "cap.validate",
+        "exact",
+        "isinstance",
+        "json.loads",
+        "len",
+        "list",
+        "name",
+        "op.ports.keys",
+        "ordered.extend",
+        "pes.json_text",
+        "set",
+        "steps.items",
+        "todo.append",
+        "todo.pop",
+        "used.add"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d945b4e07f79d81d86582e330111e87098d02d6f278ac3f342c9604cf2d5634c",
+      "relative_path": "pes_next.py",
+      "qualified_name": "discover",
+      "kind": "function",
+      "line_no": 80,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "c",
+          "intent",
+          "inputs",
+          "goal"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "all",
+        "cap.ContractError",
+        "cap.validate",
+        "check_plan",
+        "copy.deepcopy",
+        "exact",
+        "inputs.items",
+        "inventory",
+        "isinstance",
+        "keep.add",
+        "known.setdefault",
+        "len",
+        "name",
+        "range",
+        "set",
+        "steps.append",
+        "str",
+        "todo.extend",
+        "todo.pop"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a4e791eef894cab8f5a34bca3c0cf33998a138e28024662a3ada13e609a67236",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.event",
+      "kind": "function",
+      "line_no": 114,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "kind",
+          "uid"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": "data",
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.json_text",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "dfb185bc811f10db547794fe8a0c27acd18756a1181ce2afd7e2f348bfc580ca",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.extend_receipt",
+      "kind": "function",
+      "line_no": 116,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "payload"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json.loads",
+        "key.endswith",
+        "queries.items",
+        "row.items",
+        "self.rows"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "6a267a0a05e800348493d816889fdfc7e0d2589a2036a99ecb3f2a831a2f70d6",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.begin",
+      "kind": "function",
+      "line_no": 132,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "p",
+          "raw",
+          "fingerprint"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "pes.json_text",
+        "self.event",
+        "self.execute",
+        "self.obj",
+        "self.ref",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5033266ba9a22e3322d0cf8c7cf0263b235dd9610a9dd9d80973781ac201a9f1",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.validate_intent",
+      "kind": "function",
+      "line_no": 140,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "p",
+          "reason"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "isinstance",
+        "p.get",
+        "pes.digest",
+        "pes.json_text",
+        "self.event",
+        "self.execute",
+        "self.ref",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "2fd77c0c83a3466f8eb60a3479ca2ad57e97bdf2def52b89a20d70adf555e176",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.materialize",
+      "kind": "function",
+      "line_no": 151,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "p",
+          "checked"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "any",
+        "deps.values",
+        "edges.append",
+        "enumerate",
+        "op.fingerprint",
+        "pes.digest",
+        "pes.json_text",
+        "self.execute",
+        "self.link",
+        "self.obj",
+        "self.ref",
+        "self.transition",
+        "sorted",
+        "str"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a6f0d869a36b20183e845b399a42e1e74e666bbe260d369bd6f1c6f3b1405e58",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.accepted",
+      "kind": "function",
+      "line_no": 191,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "ticket"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "json.loads",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "245dc67591a9923621f7c6caab73946b385dfc8a69ecff1de370a723673b463d",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.input_values",
+      "kind": "function",
+      "line_no": 195,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "t"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "json.loads",
+        "pes.digest",
+        "self.accepted",
+        "self.execute"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "82cb7c1b896011802aff737f500cb3a185c1b36435ce57ae3b5db0b981100f26",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.execute_ticket",
+      "kind": "function",
+      "line_no": 206,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "t"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "cap.resolve",
+        "cap.validate",
+        "copy.deepcopy",
+        "isinstance",
+        "json.loads",
+        "op.fingerprint",
+        "op.handler",
+        "op.input_schema",
+        "op.verifier",
+        "pes.json_text",
+        "self.event",
+        "self.execute",
+        "self.failure",
+        "self.input_values",
+        "self.obj",
+        "self.transition",
+        "str",
+        "type",
+        "uid.split"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "14ddaf25543b4e58b6091dba686d917856c79b69fc292c82bd6b48e45d31ce7d",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.cancel_pending",
+      "kind": "function",
+      "line_no": 228,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.rows",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d06de9fc11279c17c1462bc0344b4ac6a93e70562abbdd1e6957e00b0f2413f0",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.orchestrate",
+      "kind": "function",
+      "line_no": 231,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "p"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "cap.ContractError",
+        "check_plan",
+        "isinstance",
+        "json.loads",
+        "p.get",
+        "pes.digest",
+        "pes.json_text",
+        "self.accepted",
+        "self.begin",
+        "self.c.commit",
+        "self.c.execute",
+        "self.c.rollback",
+        "self.cancel_pending",
+        "self.execute",
+        "self.execute_ticket",
+        "self.materialize",
+        "self.receipt",
+        "self.record_internal_failure",
+        "self.rows",
+        "self.show",
+        "self.transition",
+        "self.validate_intent",
+        "str"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d4d2bb9924f0f3aa98e2c0d3646f0bda591d97d968f8c3d73a4d23f2ae97f021",
+      "relative_path": "pes_next.py",
+      "qualified_name": "Engine.record_internal_failure",
+      "kind": "function",
+      "line_no": 265,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "reason",
+          "ticket"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.event",
+        "self.execute",
+        "self.obj",
+        "self.transition"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c0a11078f55aad225cc73d5dcaf253187ddeaae46f7e09bf6f2f22afcb4fc196",
+      "relative_path": "pes_next.py",
+      "qualified_name": "migrate",
+      "kind": "function",
+      "line_no": 271,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "path"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.close",
+        "c.commit",
+        "c.execute",
+        "c.rollback",
+        "cap.install",
+        "pes.connect"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "325e6274b3c862bb41ccee48cdd9f3d78af1b9d40425fa8183b103c36cc8584c",
+      "relative_path": "pes_next.py",
+      "qualified_name": "main",
+      "kind": "function",
+      "line_no": 278,
+      "source_sha256": "58a25b787d2d8e22740ede9fdc70251d2b7c409147ae78db110c47c0ed8ab56a",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "argv"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Engine",
+        "Path",
+        "argparse.ArgumentParser",
+        "c.close",
+        "cap.ContractError",
+        "discover",
+        "engine.orchestrate",
+        "engine.show",
+        "g.add_argument",
+        "inventory",
+        "json.dumps",
+        "load_json",
+        "migrate",
+        "p.add_argument",
+        "p.add_mutually_exclusive_group",
+        "parser.add_argument",
+        "parser.add_subparsers",
+        "parser.parse_args",
+        "path.is_file",
+        "path.samefile",
+        "pes.connect",
+        "pes.initialize",
+        "pes.read_data",
+        "print",
+        "re.fullmatch",
+        "str",
+        "sub.add_parser"
+      ],
+      "imports": [
+        "argparse",
+        "capabilities",
+        "collections",
+        "copy",
+        "json",
+        "pathlib",
+        "pes",
+        "re",
+        "sqlite3",
+        "sys"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "92cbc8c42fecffe966ac77f4bc04340538136d84614fef74bba5689251f3b34c",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.setUp",
+      "kind": "function",
+      "line_no": 8,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "pes.connect",
+        "pes.initialize",
+        "self.addCleanup",
+        "tempfile.TemporaryDirectory"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a25b1ad28b38c48192233a1b8acc69a47f6fadb28c30171e84ad82016c092de8",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.plan",
+      "kind": "function",
+      "line_no": 11,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "goal",
+          "inputs"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 2,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "nxt.discover"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "7b041430806fd3d34f171f0b3e53743d314c9d2d33abd513d97583b03ffb7334",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.run_plan",
+      "kind": "function",
+      "line_no": 12,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "p",
+          "id"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "nxt.Engine"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "f3524a7760df4c064522c8e6c55d3774a6af1da8567c92b8ff7b00c8808da0d8",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.assert_stopped",
+      "kind": "function",
+      "line_no": 13,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self",
+          "r"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assertIsNone"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ebccfed176e3fad70391ca72a1ab0493afd6977def6f978c09f87005e418211d",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_registry_exists_before_runs",
+      "kind": "function",
+      "line_no": 14,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "nxt.inventory",
+        "self.assertEqual",
+        "self.c.execute"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "9ccc434499b2316b9979af12b57c97b6e81fec639ca45b1dd3fdaa68628b4e7e",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_four_discovered_plans_same_engine",
+      "kind": "function",
+      "line_no": 17,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "all",
+        "enumerate",
+        "len",
+        "self.assertEqual",
+        "self.assertTrue",
+        "self.plan",
+        "self.run_plan",
+        "self.subTest",
+        "str"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1196a4c7433a1e6ee28477a3f447094bf6b80b9c8e54fd8397c2715ff7cfb02b",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_dag_join_and_out_of_order_proposal",
+      "kind": "function",
+      "line_no": 22,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "next",
+        "self.assertEqual",
+        "self.assertLess",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ccc0088c518b35902e99599402f0975899e4861261c7506bb4f0ff84864fd289",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_multi_output_plan",
+      "kind": "function",
+      "line_no": 27,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "next",
+        "self.assertEqual",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5fee86517f7a6b7d69e7038b7931d5d4a3512822a7ab0be842a9f7f457bd3723",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_new_data_not_canned",
+      "kind": "function",
+      "line_no": 29,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "7fb10be87dbb37622fa8e84dabb3ccf5f52c41dc4aa7252381280655c7990e4e",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_unknown_operation_rejected_before_dispatch",
+      "kind": "function",
+      "line_no": 31,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "963d247ae2271917110f7a548c3f480979151c10be55020f13de923fd626239f",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_incompatible_binding_rejected",
+      "kind": "function",
+      "line_no": 33,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "next",
+        "self.assertEqual",
+        "self.assertIn",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c42e90b3e9a9d0e3520bfa65eba83b387840fcdd3e80031d9b9a67d3320d9eb1",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_missing_binding_rejected",
+      "kind": "function",
+      "line_no": 35,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "99f6f041059a9477700df97d589905e2f328f6d8b795e84ae709aa1ce61fb9e3",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_input_schema_rejected",
+      "kind": "function",
+      "line_no": 37,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertIn",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "35d23db419a36062dc46d20fa49f626b279d85b78bc42af3af45705d64d9391b",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_unrelated_work_rejected",
+      "kind": "function",
+      "line_no": 39,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertIn",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "71710c8e126318c0990ea06f3c1a7f5cbfb13d43d80ba86e225792dc65c0ed5c",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_disabled_registry_executor_blocks",
+      "kind": "function",
+      "line_no": 41,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.c.execute",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ce0067a4c7e0dd756a1484518315044446a76a8083dac34e41d4257c028f0c7f",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_tampered_handler_ref_blocks",
+      "kind": "function",
+      "line_no": 43,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertIn",
+        "self.assert_stopped",
+        "self.c.execute",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a47f9ba53e3427c3f7b2d80d416fd4851987ee2e173be9cf0d4efd75db3af827",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_bad_csv_stops_downstream",
+      "kind": "function",
+      "line_no": 45,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "2d039d32f74994ed98ef637719b8d10665179d5733912fd424d2d32bd3c200d7",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_unexpected_handler_exception_persists",
+      "kind": "function",
+      "line_no": 47,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "nxt.Engine",
+        "patch.object",
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a5446611f1103fa683967eac428a34eafa06d1e65eaa5b523f803d709945f021",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_wrong_output_type_fails",
+      "kind": "function",
+      "line_no": 51,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "patch.object",
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "56da8932744441cf468cb52032afefd1b5287f7e12f5d40a5c4640ba8d0a7151",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_proof_rejection",
+      "kind": "function",
+      "line_no": 55,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "len",
+        "patch.object",
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "55219f1c41758d7872b12772f81e0e308bb1d780355fa507b83251a907bac8dd",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_validator_exception",
+      "kind": "function",
+      "line_no": 59,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "patch.object",
+        "self.assertEqual",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ce06ea810a37f26cebb079719e9c48e42da149077e4c94e1ce6da48032280ef0",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_orchestration_exception_keeps_history",
+      "kind": "function",
+      "line_no": 63,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "RuntimeError",
+        "all",
+        "patch.object",
+        "self.assertEqual",
+        "self.assertTrue",
+        "self.assert_stopped",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "21528feb71d161c442a590c264492ab4944c880006bf4ef6b6efc325edfe606d",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_replay_idempotency_and_input_conflict",
+      "kind": "function",
+      "line_no": 67,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assertRaises",
+        "self.c.execute",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "61a31a5a01b2b58095ae8371e149002284da69007a2ea68358b80cbb8fe12e35",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_receipt_tamper_rejected",
+      "kind": "function",
+      "line_no": 69,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "nxt.Engine",
+        "self.assertRaises",
+        "self.c.execute",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "f2567cc11dc283c2aade2bbe5ad80e86bc3c52939a3a565950a272cc642849fa",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_receipt_and_integrity",
+      "kind": "function",
+      "line_no": 71,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.assertTrue",
+        "self.c.execute",
+        "self.plan",
+        "self.run_plan"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "28b8e7bf93bdf5046d8ccba9f35c5e159483bc7e018f216f1070cb8169618711",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_unreachable_goal",
+      "kind": "function",
+      "line_no": 73,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertRaises"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ffddd589dc6382233feb64024d0983645f38260ec72472cbd39bb51a5ad27851",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_migration_preserves_legacy_run",
+      "kind": "function",
+      "line_no": 75,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "build.create",
+        "build.seed",
+        "c.close",
+        "c.execute",
+        "len",
+        "nxt.inventory",
+        "nxt.migrate",
+        "pes.Run",
+        "pes.connect",
+        "self.assertEqual",
+        "self.db.with_name"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "1f0b9a4a8a28b56ddf8720576c74285608dfb2fc1f6dc00e57a483d4e543e985",
+      "relative_path": "test_capability_runtime.py",
+      "qualified_name": "GenericRuntimeTests.test_code_index_never_imports_and_never_authorizes",
+      "kind": "function",
+      "line_no": 80,
+      "source_sha256": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "index_code.scan",
+        "index_code.store",
+        "len",
+        "nxt.inventory",
+        "root.mkdir",
+        "self.assertEqual",
+        "self.assertIn",
+        "self.c.execute"
+      ],
+      "imports": [
+        "build",
+        "capabilities",
+        "copy",
+        "index_code",
+        "json",
+        "pathlib",
+        "pes",
+        "pes_next",
+        "sqlite3",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5c66e190fdb1cd6c90e42d8e98c58ac9a17d9794982ace7b5cb9ffafe8d5ca39",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.setUp",
+      "kind": "function",
+      "line_no": 15,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "TemporaryDirectory",
+        "self.addCleanup",
+        "self.cli"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "bcc2dc0821ddbe4961f6e754cb3d5179a03dd1e56043e34889211cc810afd829",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.cli",
+      "kind": "function",
+      "line_no": 21,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [
+          "code"
+        ],
+        "vararg": "args",
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "str",
+        "subprocess.run"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "4153c164a674f01e892889f3e3dba42b6ca0f6765e5cf33287678c84846ed257",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.run_case",
+      "kind": "function",
+      "line_no": 27,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [
+          "run_id",
+          "intent",
+          "code"
+        ],
+        "vararg": "extra",
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 3,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.cli"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "423837f551b7314fd52287c5eb9b395aee44d98ed66c47cc41c34398fc707ae8",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_verified_end_to_end",
+      "kind": "function",
+      "line_no": 30,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "json.loads",
+        "len",
+        "next",
+        "self.assertEqual",
+        "self.assertLess",
+        "self.cli",
+        "self.run_case",
+        "sqlite3.connect"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "cc8f78379ca2e694db3ca65edee7d25cdadecd6f214d78838f95224e3c0f3028",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_missing_resource_stops_at_intake",
+      "kind": "function",
+      "line_no": 47,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json.loads",
+        "self.assertEqual",
+        "self.assertIsNone",
+        "self.run_case"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "79ba7f9a4ffe3f2af35aa67ad00348597bf90c404897f75e8f3d217849d3379f",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_unsupported_intent_does_not_execute",
+      "kind": "function",
+      "line_no": 54,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json.loads",
+        "self.assertEqual",
+        "self.run_case"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5a0a7a27c709f1175e56ccb6d852994d5d7a34aeca6b41494bc73fbe8ec0c024",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_invalid_csv_records_failure_and_never_runs_successor",
+      "kind": "function",
+      "line_no": 59,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "Path",
+        "json.loads",
+        "len",
+        "self.assertEqual",
+        "self.run_case",
+        "source.write_text",
+        "str"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "a5b43814569390cad9b7003d472bc784453d5843d2b1b2eb4f1ed94693d69112",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_proof_rejection_does_not_unlock_or_publish",
+      "kind": "function",
+      "line_no": 69,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "list",
+        "patch.object",
+        "pes.Run",
+        "pes.connect",
+        "pes.read_data",
+        "self.addCleanup",
+        "self.assertEqual",
+        "self.assertIsNone",
+        "tuple"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "9d4fff2c501c8b168e21340ed4be2b612401b5b729d4177febebda37456ad391",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_same_run_replays_without_more_attempts",
+      "kind": "function",
+      "line_no": 84,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "self.assertEqual",
+        "self.run_case",
+        "sqlite3.connect"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "d49444035e60841030ba1cab01702f5eebba95a0b94126a2afc798c14754878f",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_same_run_cannot_be_reused_for_different_request",
+      "kind": "function",
+      "line_no": 91,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertIn",
+        "self.run_case"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "f932b76aca4ed1d6c3129f4e567403af1faa0c120196a42d7d0f58e972f8b6e7",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_init_refuses_to_replace_database",
+      "kind": "function",
+      "line_no": 95,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "self.assertEqual",
+        "self.cli",
+        "self.db.read_bytes"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "ee01059e9d1eda6c2344740d6c3c31c09ff9cd0300674c6d7db4eb72efaf9216",
+      "relative_path": "test_runtime.py",
+      "qualified_name": "RuntimeTests.test_corrupt_receipt_is_not_returned",
+      "kind": "function",
+      "line_no": 100,
+      "source_sha256": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "self"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "self.assertIn",
+        "self.cli",
+        "self.run_case",
+        "sqlite3.connect"
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "pes",
+        "sqlite3",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "12ca5ccf1e410df7c22d9350bf30836f4c32b1e65a567d4f88de1d5f804c20dc",
+      "relative_path": "test_schema.py",
+      "qualified_name": "ok",
+      "kind": "function",
+      "line_no": 6,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "name",
+          "condition"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "checks.append"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "e31f31a1f8958a02e0199bcea3b0038524e08091d3ee98c521636f60d773c5b0",
+      "relative_path": "test_schema.py",
+      "qualified_name": "rejects",
+      "kind": "function",
+      "line_no": 9,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "name",
+          "sql",
+          "args"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "AssertionError",
+        "c.execute",
+        "checks.append",
+        "str"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "c3d2b6da59deb1567657864277cdb4d7da4003e7ce8a65e363efb89d512c8c48",
+      "relative_path": "test_schema.py",
+      "qualified_name": "obj",
+      "kind": "function",
+      "line_no": 13,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "id",
+          "kind",
+          "label"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 1,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "659707882fb1724384958374221ddb09d8cd83e87083741d4e3338579e493a91",
+      "relative_path": "test_schema.py",
+      "qualified_name": "j",
+      "kind": "function",
+      "line_no": 14,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "v"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "json.dumps"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "90a22dc4fc36af2b74013076c86e7d60174c6c565c22da5402d521f347801920",
+      "relative_path": "test_schema.py",
+      "qualified_name": "event",
+      "kind": "function",
+      "line_no": 15,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "kind",
+          "id",
+          "data"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "j"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    },
+    {
+      "symbol_id": "5338458dd439adc5b14aa7db69f48f6b97c34c43a576b60f54b44562545b367d",
+      "relative_path": "test_schema.py",
+      "qualified_name": "transition",
+      "kind": "function",
+      "line_no": 16,
+      "source_sha256": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861",
+      "signature": {
+        "positional_only": [],
+        "positional": [
+          "machine",
+          "id",
+          "to"
+        ],
+        "keyword_only": [],
+        "vararg": null,
+        "kwarg": null,
+        "default_count": 0,
+        "keyword_default_count": 0,
+        "annotated_args": [],
+        "return_annotated": false
+      },
+      "calls": [
+        "c.execute",
+        "event"
+      ],
+      "imports": [
+        "build",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sqlite3"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,80 @@
+{
+  "release": "PES V2 verified local foundation",
+  "local_release_gate": "passed",
+  "full_original_spec_acceptance": "not established",
+  "regression": {
+    "passed": 227,
+    "failed": 0,
+    "schema_checks_passed": 15
+  },
+  "requirements": {
+    "initial": 138,
+    "with_scoped_evidence": 138,
+    "without_evidence": 0,
+    "explicit_breadth_limits": 11,
+    "note": "Evidence is bounded. This is not exhaustive original specification coverage."
+  },
+  "clean_database": {
+    "tables": 84,
+    "components": 69,
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "index": "pass"
+  },
+  "experiment": {
+    "status": "passed",
+    "result": 42,
+    "recovery_result": 42,
+    "restart": "pass",
+    "receipt_reconciliation": "pass",
+    "integrity": "ok",
+    "foreign_key_violations": 0,
+    "scope": "restricted integer expression, explicit typed goal and fixture approvals"
+  },
+  "open_limits": [
+    {
+      "id": "REQ-0-02",
+      "limit": "Controls run in intake and can be invoked with a ticket reference. Cross-stage runtime invocation is not established."
+    },
+    {
+      "id": "REQ-0.11-02",
+      "limit": "Gate rejects false/unknown rule checks, but is not a general independent policy evaluator."
+    },
+    {
+      "id": "REQ-0.13-02",
+      "limit": "Failure is routed to a recovery component; automatic prompt troubleshooting is not established."
+    },
+    {
+      "id": "REQ-0.14-01",
+      "limit": "Only initial component index; complete clause-level A-to-Z prompt coverage is open."
+    },
+    {
+      "id": "REQ-0.14-02",
+      "limit": "Only initial component index; complete clause-level A-to-Z prompt coverage is open."
+    },
+    {
+      "id": "REQ-1.2-01",
+      "limit": "Explicit structured field input, not unrestricted natural-language extraction."
+    },
+    {
+      "id": "REQ-1.3-01",
+      "limit": "Explicit separated sessions, not autonomous splitting of unrelated goals."
+    },
+    {
+      "id": "REQ-2.5-02",
+      "limit": "Unknown typed binding stops; no general resource dependency discovery."
+    },
+    {
+      "id": "REQ-3.5-02",
+      "limit": "Unknown typed binding stops; unresolved arbitrary graph edges not modeled."
+    },
+    {
+      "id": "REQ-3.6-01",
+      "limit": "Exclusive boolean gateway and DAG only; not full BPMN."
+    },
+    {
+      "id": "REQ-3.6-02",
+      "limit": "Condition fixed and reviewed before execution; not runtime evaluation of arbitrary gateways."
+    }
+  ]
+}

@@ -1,0 +1,1457 @@
+{
+  "format": "pes/terminal-receipt/v2",
+  "workflow": "capability-plan/v1",
+  "run": {
+    "run_id": "text",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "completed",
+    "created_at": "2026-12-03 20:49:52",
+    "finished_at": "2026-12-03 20:49:52"
+  },
+  "output": {
+    "result": {
+      "alpha": 3,
+      "beta": 2,
+      "gamma": 1
+    }
+  },
+  "stop_reason": null,
+  "intake": [
+    {
+      "message_id": "text:message",
+      "run_id": "text",
+      "ordinal": 1,
+      "role": "human",
+      "content": "Produce verified text.frequency/v1",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "intent": [
+    {
+      "intent_id": "text:intent",
+      "run_id": "text",
+      "parent_intent_id": null,
+      "source_message_id": "text:message",
+      "category_id": null,
+      "parsed_goal": "Produce verified text.frequency/v1",
+      "status": "validated",
+      "revision_no": 1,
+      "supersedes_id": null
+    }
+  ],
+  "requirements": [
+    {
+      "item_id": "text:goal",
+      "intent_id": "text:intent",
+      "kind": "want",
+      "description": "Declared plan outputs",
+      "value": {
+        "result": {
+          "step": "s3"
+        }
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "text:message"
+    },
+    {
+      "item_id": "text:has:source",
+      "intent_id": "text:intent",
+      "kind": "has",
+      "description": "source",
+      "value": {
+        "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+        "type": "text.raw/v1"
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "text:message"
+    }
+  ],
+  "validation": [
+    {
+      "validation_id": "text:validation",
+      "intent_id": "text:intent",
+      "gate": "intake",
+      "check_name": "gate_decision",
+      "result": "pass",
+      "evidence": {
+        "reason": null
+      },
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "context": [
+    {
+      "context_id": "text:ctx:source",
+      "run_id": "text",
+      "object_id": "text:resource:source",
+      "snapshot": {
+        "authorization": "supplied for run",
+        "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+        "type": "text.raw/v1"
+      },
+      "captured_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "text:fact:source",
+      "subject_id": "text:resource:source",
+      "predicate": "sha256",
+      "value": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+      "source_ref": "text:input:source",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "text:resource:source",
+      "resource_type": "data",
+      "locator": "text:input:source",
+      "purpose": "text.raw/v1",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "text:pre:source",
+      "run_id": "text",
+      "description": "Supplied typed input",
+      "related_object_id": "text:resource:source",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "text:input:source",
+      "resolution_ref": null
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "text:plan",
+      "run_id": "text",
+      "intent_id": "text:intent",
+      "revision_no": 1,
+      "supersedes_id": null,
+      "status": "approved"
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:work",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Produce verified text.frequency/v1",
+      "description": "Produce verified text.frequency/v1"
+    },
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:w:s1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "Tokenize text",
+      "description": "Tokenize text"
+    },
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:w:s3",
+      "ordinal": 3,
+      "kind": "action",
+      "label": "Calculate word frequencies",
+      "description": "Calculate word frequencies"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:work",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Produce verified text.frequency/v1"
+    },
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:w:s1",
+      "parent_work_id": "text:work",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "Tokenize text"
+    },
+    {
+      "plan_id": "text:plan",
+      "work_id": "text:w:s3",
+      "parent_work_id": "text:work",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Calculate word frequencies"
+    }
+  ],
+  "dependencies": [
+    {
+      "scope": "work",
+      "context_id": "text:plan",
+      "predecessor_id": "text:w:s1",
+      "successor_id": "text:w:s3"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "text",
+      "predecessor_id": "text:t:s1",
+      "successor_id": "text:t:s3"
+    }
+  ],
+  "graph": [
+    {
+      "from_id": "text:fact:source",
+      "to_id": "text:resource:source",
+      "relation": "describes",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:resource:source",
+      "to_id": "text:input:source",
+      "relation": "contains",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:w:s1",
+      "to_id": "text:resource:source",
+      "relation": "uses",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:w:s1",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:w:s3",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:t:s1",
+      "to_id": "text:w:s1",
+      "relation": "implements",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:t:s1",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:t:s3",
+      "to_id": "text:w:s3",
+      "relation": "implements",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:t:s3",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:work",
+      "to_id": "text:w:s1",
+      "relation": "parent_of",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:work",
+      "to_id": "text:w:s3",
+      "relation": "parent_of",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:w:s1",
+      "to_id": "text:w:s3",
+      "relation": "requires_work",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:t:s1",
+      "to_id": "text:t:s3",
+      "relation": "requires_ticket",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:start",
+      "to_id": "text:n:s1",
+      "relation": "process_flow",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:n:s1",
+      "to_id": "text:n:s3",
+      "relation": "process_flow",
+      "context_run_id": "text"
+    },
+    {
+      "from_id": "text:n:s3",
+      "to_id": "text:end",
+      "relation": "process_flow",
+      "context_run_id": "text"
+    }
+  ],
+  "routing": [
+    {
+      "process_id": "text:process",
+      "flow_id": "text:flow:0",
+      "from_node_id": "text:start",
+      "from_name": "Start",
+      "to_node_id": "text:n:s1",
+      "to_name": "Tokenize text",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "text:process",
+      "flow_id": "text:flow:1",
+      "from_node_id": "text:n:s1",
+      "from_name": "Tokenize text",
+      "to_node_id": "text:n:s3",
+      "to_name": "Calculate word frequencies",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "text:process",
+      "flow_id": "text:flow:2",
+      "from_node_id": "text:n:s3",
+      "from_name": "Calculate word frequencies",
+      "to_node_id": "text:end",
+      "to_name": "End",
+      "condition": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "text:t:s1",
+      "run_id": "text",
+      "plan_id": "text:plan",
+      "process_node_id": "text:n:s1",
+      "work_id": "text:w:s1",
+      "operation_id": "text.tokenize/v1",
+      "input": {
+        "text": {
+          "artifact": "text:input:source"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+        "pure_local": true
+      },
+      "expected_output": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "text:t:s1",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "ticket_id": "text:t:s3",
+      "run_id": "text",
+      "plan_id": "text:plan",
+      "process_node_id": "text:n:s3",
+      "work_id": "text:w:s3",
+      "operation_id": "words.frequency/v1",
+      "input": {
+        "words": {
+          "ticket": "text:t:s1"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+        "pure_local": true
+      },
+      "expected_output": {
+        "additionalProperties": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "text:t:s3",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "text:t:s1:assignment",
+      "ticket_id": "text:t:s1",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    },
+    {
+      "assignment_id": "text:t:s3:assignment",
+      "ticket_id": "text:t:s3",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "text:attempt:s1",
+      "ticket_id": "text:t:s1",
+      "assignment_id": "text:t:s1:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": [
+        "alpha",
+        "beta",
+        "alpha",
+        "gamma",
+        "beta",
+        "alpha"
+      ],
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "attempt_id": "text:attempt:s3",
+      "ticket_id": "text:t:s3",
+      "assignment_id": "text:t:s3:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": {
+        "alpha": 3,
+        "beta": 2,
+        "gamma": 1
+      },
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    }
+  ],
+  "proof_requirements": [
+    {
+      "requirement_id": "text:t:s1:proof",
+      "ticket_id": "text:t:s1",
+      "description": "Reconcile casefolded whitespace-delimited tokens",
+      "validator_ref": "check_tokens",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    },
+    {
+      "requirement_id": "text:t:s3:proof",
+      "ticket_id": "text:t:s3",
+      "description": "Independently count each unique token",
+      "validator_ref": "check_frequency",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    }
+  ],
+  "proof": [
+    {
+      "check_id": "text:t:s1:check",
+      "requirement_id": "text:t:s1:proof",
+      "attempt_id": "text:attempt:s1",
+      "evidence_id": "text:evidence:s1",
+      "result": "pass",
+      "validator_ref": "check_tokens",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    },
+    {
+      "check_id": "text:t:s3:check",
+      "requirement_id": "text:t:s3:proof",
+      "attempt_id": "text:attempt:s3",
+      "evidence_id": "text:evidence:s3",
+      "result": "pass",
+      "validator_ref": "check_frequency",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "text:evidence:s1",
+      "attempt_id": "text:attempt:s1",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": [
+        "alpha",
+        "beta",
+        "alpha",
+        "gamma",
+        "beta",
+        "alpha"
+      ],
+      "captured_at": "2026-12-03 20:49:52"
+    },
+    {
+      "evidence_id": "text:evidence:s3",
+      "attempt_id": "text:attempt:s3",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": {
+        "alpha": 3,
+        "beta": 2,
+        "gamma": 1
+      },
+      "captured_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 106,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "intake_received",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "fingerprint": "bb97f0a50dbdaf8b17836ca7563d94f192926f81f09dcaa787ef5ec6b4f92e6f",
+        "workflow": "capability-plan/v1"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 107,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "intake",
+        "subject": "text",
+        "to_state": "parsed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 108,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "parsed",
+        "subject": "text",
+        "to_state": "validated"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 109,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "validated",
+        "subject": "text",
+        "to_state": "planned"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 110,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "planned",
+        "subject": "text",
+        "to_state": "structured"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 111,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "structured",
+        "subject": "text",
+        "to_state": "ticketed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 112,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ticketed",
+        "subject": "text",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 113,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "text",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 114,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "text:t:s1",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 115,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "text:t:s1",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 116,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "text:t:s1",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 117,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "text:t:s1",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 118,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "text:t:s1",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 119,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "text:t:s1",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 120,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "text:t:s1",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 121,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "text:t:s1",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 122,
+      "run_id": "text",
+      "object_id": "text:t:s1",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "text:evidence:s1"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 123,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "text:t:s3",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 124,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "text:t:s3",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 125,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "text:t:s3",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 126,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "text:t:s3",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 127,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "text:t:s3",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 128,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "text:t:s3",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 129,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "text:t:s3",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 130,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "text:t:s3",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 131,
+      "run_id": "text",
+      "object_id": "text:t:s3",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "text:evidence:s3"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 132,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "text",
+        "to_state": "result"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 133,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "result",
+        "subject": "text",
+        "to_state": "proof_check"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 134,
+      "run_id": "text",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_check",
+        "subject": "text",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 95,
+      "event_id": 107,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 96,
+      "event_id": 108,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 97,
+      "event_id": 109,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 98,
+      "event_id": 110,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 99,
+      "event_id": 111,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 100,
+      "event_id": 112,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 101,
+      "event_id": 113,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 102,
+      "event_id": 114,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 103,
+      "event_id": 115,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 104,
+      "event_id": 116,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 105,
+      "event_id": 117,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 106,
+      "event_id": 118,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 107,
+      "event_id": 119,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 108,
+      "event_id": 120,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 109,
+      "event_id": 121,
+      "machine": "ticket",
+      "object_ref": "text:t:s1",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 110,
+      "event_id": 123,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 111,
+      "event_id": 124,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 112,
+      "event_id": 125,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 113,
+      "event_id": 126,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 114,
+      "event_id": 127,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 115,
+      "event_id": 128,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 116,
+      "event_id": 129,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 117,
+      "event_id": 130,
+      "machine": "ticket",
+      "object_ref": "text:t:s3",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 118,
+      "event_id": 132,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "executing",
+      "to_state": "result"
+    },
+    {
+      "transition_id": 119,
+      "event_id": 133,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "result",
+      "to_state": "proof_check"
+    },
+    {
+      "transition_id": 120,
+      "event_id": 134,
+      "machine": "run",
+      "object_ref": "text",
+      "from_state": "proof_check",
+      "to_state": "completed"
+    }
+  ],
+  "state_updates": [
+    {
+      "update_id": "text:t:s1:state",
+      "event_id": 122,
+      "target_id": "text:t:s1",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": [
+        "alpha",
+        "beta",
+        "alpha",
+        "gamma",
+        "beta",
+        "alpha"
+      ],
+      "applied_at": "2026-12-03 20:49:52"
+    },
+    {
+      "update_id": "text:t:s3:state",
+      "event_id": 131,
+      "target_id": "text:t:s3",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": {
+        "alpha": 3,
+        "beta": 2,
+        "gamma": 1
+      },
+      "applied_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "failures": [],
+  "proposal": [
+    {
+      "run_id": "text",
+      "proposal": {
+        "format": "pes/plan/v1",
+        "inputs": {
+          "source": {
+            "type": "text.raw/v1",
+            "value": "Alpha beta ALPHA gamma beta alpha"
+          }
+        },
+        "intent": "Produce verified text.frequency/v1",
+        "outputs": {
+          "result": {
+            "step": "s3"
+          }
+        },
+        "steps": [
+          {
+            "bindings": {
+              "text": {
+                "input": "source"
+              }
+            },
+            "id": "s1",
+            "operation": "text.tokenize/v1"
+          },
+          {
+            "bindings": {
+              "words": {
+                "step": "s1"
+              }
+            },
+            "id": "s3",
+            "operation": "words.frequency/v1"
+          }
+        ]
+      },
+      "fingerprint": "bb97f0a50dbdaf8b17836ca7563d94f192926f81f09dcaa787ef5ec6b4f92e6f"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "text:attempt:s1",
+      "object_type": "attempt",
+      "run_id": "text",
+      "label": "Tokenize text",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:attempt:s3",
+      "object_type": "attempt",
+      "run_id": "text",
+      "label": "Calculate word frequencies",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:end",
+      "object_type": "process_node",
+      "run_id": "text",
+      "label": "End",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:evidence:s1",
+      "object_type": "evidence",
+      "run_id": "text",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:evidence:s3",
+      "object_type": "evidence",
+      "run_id": "text",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:fact:source",
+      "object_type": "fact",
+      "run_id": "text",
+      "label": "source fingerprint",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:input:source",
+      "object_type": "artifact",
+      "run_id": "text",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:intent",
+      "object_type": "intent",
+      "run_id": "text",
+      "label": "Produce verified text.frequency/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:n:s1",
+      "object_type": "process_node",
+      "run_id": "text",
+      "label": "Tokenize text",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:n:s3",
+      "object_type": "process_node",
+      "run_id": "text",
+      "label": "Calculate word frequencies",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:plan",
+      "object_type": "plan",
+      "run_id": "text",
+      "label": "Produce verified text.frequency/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:process",
+      "object_type": "process",
+      "run_id": "text",
+      "label": "Dependency DAG projection",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:resource:source",
+      "object_type": "resource",
+      "run_id": "text",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:start",
+      "object_type": "process_node",
+      "run_id": "text",
+      "label": "Start",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:t:s1",
+      "object_type": "ticket",
+      "run_id": "text",
+      "label": "Tokenize text",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:t:s3",
+      "object_type": "ticket",
+      "run_id": "text",
+      "label": "Calculate word frequencies",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:w:s1",
+      "object_type": "work_item",
+      "run_id": "text",
+      "label": "Tokenize text",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:w:s3",
+      "object_type": "work_item",
+      "run_id": "text",
+      "label": "Calculate word frequencies",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "text:work",
+      "object_type": "work_item",
+      "run_id": "text",
+      "label": "Produce verified text.frequency/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "text:input:source",
+      "media_type": "application/json",
+      "locator": null,
+      "content": "Alpha beta ALPHA gamma beta alpha",
+      "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "text:comparison:source",
+      "intent_id": "text:intent",
+      "want_item_id": "text:goal",
+      "has_item_id": "text:has:source",
+      "outcome": "partial",
+      "explanation": "Supplied input contributes to type-checked execution path"
+    }
+  ],
+  "resolutions": [],
+  "operations": [
+    {
+      "operation_id": "text.tokenize/v1",
+      "name": "Tokenize text",
+      "handler_ref": "local:tokenize",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "text.words/v1",
+      "validator_ref": "check_tokens",
+      "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+      "verification_status": "verified"
+    },
+    {
+      "operation_id": "words.frequency/v1",
+      "name": "Calculate word frequencies",
+      "handler_ref": "local:frequency",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "words": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "words"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "text.frequency/v1",
+      "validator_ref": "check_frequency",
+      "implementation_sha256": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+      "verification_status": "verified"
+    }
+  ],
+  "capability_ports": [
+    {
+      "operation_id": "text.tokenize/v1",
+      "port_name": "text",
+      "type_id": "text.raw/v1"
+    },
+    {
+      "operation_id": "words.frequency/v1",
+      "port_name": "words",
+      "type_id": "text.words/v1"
+    }
+  ],
+  "outputs": [
+    {
+      "run_id": "text",
+      "output_name": "result",
+      "ticket_id": "text:t:s3"
+    }
+  ],
+  "event_high_water": 134,
+  "scope": "local typed DAG; sequential scheduler; no external side effects"
+}

@@ -1,0 +1,35 @@
+{
+  "format": "pes/plan/v1",
+  "intent": "Produce verified text.frequency/v1",
+  "inputs": {
+    "source": {
+      "type": "text.raw/v1",
+      "value": "Alpha beta ALPHA gamma beta alpha"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "operation": "text.tokenize/v1",
+      "bindings": {
+        "text": {
+          "input": "source"
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "operation": "words.frequency/v1",
+      "bindings": {
+        "words": {
+          "step": "s1"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "result": {
+      "step": "s3"
+    }
+  }
+}

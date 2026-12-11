@@ -1,0 +1,35 @@
+{
+  "format": "pes/plan/v1",
+  "intent": "Produce verified expense.net/v1",
+  "inputs": {
+    "source": {
+      "type": "expense.csv/v1",
+      "value": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n"
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "operation": "csv.normalize/v1",
+      "bindings": {
+        "csv": {
+          "input": "source"
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "operation": "rows.net/v1",
+      "bindings": {
+        "rows": {
+          "step": "s1"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "result": {
+      "step": "s4"
+    }
+  }
+}

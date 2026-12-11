@@ -1,0 +1,38 @@
+# PES V2 — Local foundation release
+## Purpose
+Use PES to turn a supported intention and approved inputs into verified, recorded work. SQLite is authoritative. JSON carries plans, requests, and receipts. The local operator approves exact plans before execution.
+## Start
+Requirements: Python 3 with SQLite JSON support, POSIX file locking (Linux, macOS, or Termux). No third-party packages or model key are required for local workflows.
+Extract this ZIP. Open a terminal in PES_V2_Runtime. Run:
+```sh
+python pes_release.py --db workspace.db init
+python pes_release.py --db workspace.db health
+python pes_release.py --db workspace.db serve --port 8081
+```
+Open http://127.0.0.1:8081 on the same device. Enter the printed token. Stop the server with Ctrl+C. Use a separate working database; do not edit pes.db (the distributed baseline).
+## First workflows
+1. Open Intake. Create a session with "Count the words". Attach text. Select Interpret and plan. Review, approve, and queue the plan. Open Queue. Process the job. Inspect the receipt.
+2. Repeat with "Prepare an expense report" and the demo.csv file contents. The workspace supports explicit output and source selection when wording is ambiguous.
+3. Open Capabilities. Select Enable ingestion. Open Resources. Grant a SQLite snapshot or Python ZIP repository using its absolute local path. Copy the returned typed grant to Intake as JSON typed source. Explicitly select sqlite.schema/v1 or python.repository/v1 as the goal. Review, approve, queue, and execute. The source remains read-only.
+4. For a repository receipt, open Capabilities and map the completed run. Inspect the candidate. Supply the verification contract with expected cases. Approve registration only after it passes. Example for a function double(x: int) -> int returning x*2:
+```json
+{"inputs":{"x":{"type":"integer"}},"output":{"type":"integer"},"cases":[{"inputs":{"x":2},"expected":4},{"inputs":{"x":-3},"expected":-6}],"approved_by":"operator","permission":"verification_only"}
+```
+5. Create a new session. Attach a typed integer using the registered operation's input type from the catalog. Select the operation's exact output type, review, approve and execute. Registration never executes the source module. The supported profile interprets only bounded integer expressions.
+6. For a failed supported case, open Recovery. Diagnose the run. Supply corrected input if required. Review, approve and queue recovery. The original receipt remains historical.
+7. Open Experience to refresh observed patterns. Open Health to inspect database integrity and component index coverage.
+## CLI
+`python pes_release.py --db workspace.db catalog` lists available operations.
+`python pes_release.py --db workspace.db request request.json` takes the same allowlisted JSON action objects as the workspace. Example: {"action":"overview"}. See workspace.py and test_release_workflows.py for complete executable examples. Do not use the CLI concurrently with the browser worker.
+## Verify and preserve
+Run `python -m unittest discover -v` to test the installation. Run `python foundation_acceptance.py new-experiment-directory` to reproduce ingestion, execution, proof, recovery and restart from scratch. Use a new directory. Keep the working database, source files and application version together. Stop all workers before copying the working database. Source grants pin absolute locators and content hashes; moving a source requires a new grant and new verification.
+## Boundaries
+The release is a single-operator local platform, not a universal autonomous agent. General model integration is optional and requires explicit provider setup and disclosure approval (intelligence.py). No arbitrary Python execution, unrestricted natural-language planning, arbitrary SQL, automated external writes, full BPMN semantics, or complete macro/micro prompt implementation. The component index is an initial coverage framework. The runtime executes supported contracts; it stops or requests clarification outside them. Browser HTML/JS is tested through HTTP and syntax checks, not a real-device browser click-through. Termux itself has not been tested. Local operator labels are not authenticated individual identity.
+
+## Acceptance extensions
+The CLI request interface also supports:
+- `prepare-intents`: supply `batch`, `raw` and `items`. Each item has `goal`, `target`, `parameters`, `constraints` and `sources`. Each constraint is an exact equality on a named, supplied parameter. Each source is a typed value. The action returns separate intake session IDs and explicit gaps. Use a normal review and approval to execute a ready session.
+- `review-conditional`: supply `spec` with `intent`, boolean `condition`, `true_plan`, and `false_plan`. Each branch is a valid typed plan for the same intent.
+- `execute-conditional`: use the same specification, approved hash and actor. See workspace.py and test_acceptance_gaps.py for the exact contract and tested examples.
+
+Prompt controls persist versioned input/output schemas, rule checks and transition destinations. The intake proposer uses a macro control. Ticket-scoped invocation is a programmatic interface, not a grant of execution authority. The receipt records declared source values as asserted and their computed hashes as verified. The runtime only marks a declared output available after its proof passes.

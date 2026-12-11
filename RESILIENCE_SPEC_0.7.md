@@ -1,0 +1,27 @@
+# PES V2 Runtime 0.7 — Resilience
+
+## Purpose and scope
+Implements the original PES V2 failure → evidence → troubleshooting → resolution → return-to-process relationship for a bounded subset of local execution. The existing 0.6 execution, capability, intelligence, connectivity and experience layers are retained. The canonical architecture remains 69 components. This release introduces an explicit operator-driven recovery interface; no arbitrary repair, external retry or automatic code alteration is permitted.
+
+## Recovery contract
+1. A failed typed execution already has a committed terminal receipt. `diagnose` checks its integrity, matches the current failure and plan with the receipt, confirms an open failure and checks lineage. Unsupported failures are escalated, not retried.
+2. The approved policy `csv-input-repair/v1` applies only to `invalid_input` from `csv.normalize/v1` with a direct source input in a pure local registered plan. Every operation must still resolve against its recorded implementation revision. External connector plans are excluded.
+3. `propose` may remove a leading BOM and whitespace around recognized CSV headers and integer-cent amounts, preserving category and numeric content. Empty/missing, fractional, malformed or otherwise ambiguous values require an explicitly supplied corrected source. Parse and verification preflight must succeed. The proposal changes only the failing source input, not the plan topology or original intent. Operator-supplied corrections can change values and require operator review. No monetary unit inference is performed.
+4. The case persists diagnosis, failure identity, original receipt hash, root and parent identity, bounded depth, proposed plan, operation fingerprints and a review hash. The exact case hash must be approved by a named operator. The operator label is recorded but is not an authenticated identity. A case may not be edited after creation; each failed run permits one case, with at most two child runs along its lineage. There is no cancel-and-replace-review interface in this release.
+5. `execute` invokes a subclass of the existing generic engine. Approval, parent receipt, plan, lineage and revisions are checked again inside the engine's write transaction. A child run links to the failed parent, re-enters the standard planning/materialization pipeline, produces ordinary executable tickets and must pass ordinary proof requirements. All work is replayed in the new run, including any previously successful pure local work; no in-place ticket resume or output checkpoint reuse is implemented. The reparsed source ticket is the linked troubleshooting ticket. The recovery proposal is a persistent recovery work object, not a separately executed diagnostic ticket.
+6. Only successful completion of the whole child run writes a resolution and marks its immediate parent's failure resolved in current database state. The parent run remains failed, and its original terminal receipt is unchanged, preserving what happened at that time. A failed child does not resolve the parent. Ancestor failures are not automatically propagated to resolved status. The child receipt contains recovery links, diagnosis, approval, and outcome, and the resolution is stored in the database. The prior receipt is an immutable-by-convention snapshot with a checksum, not tamper-proof storage.
+7. Repeating an executed case returns the verified stored child receipt; a preexisting unrelated child run ID is rejected. Existing experience indexing can record the failed and successful runs separately; there is no dedicated learned recovery-policy ranker.
+
+## Database migration 007
+| Table | Purpose |
+|---|---|
+| recovery_cases | Append-only repair proposal, evidence references, plan, lineage and review hash |
+| recovery_approvals | Append-only approval of the exact case |
+| recovery_outcomes | Append-only child result and resolution reference |
+
+Foreign keys, unique parent/case/child identities, bounded depth and append-only triggers supplement application checks. The child run, resolution, outcome and receipt are committed together using the inherited engine transaction. These are additive changes; no old operational records are discarded.
+
+## Verification and constraints
+Tests cover safe formatting repair, operator-supplied correction, ambiguous input rejection, approval and fingerprint mismatch, stale revision, corrupt parent receipt, immutable proposal, idempotent replay, unrelated child collision, proof rejection, failed recovery, depth budget, historical receipt preservation, lineage, migration and experience indexing. Two actual synthetic conversational demonstrations cover formatting repair and explicitly corrected input. Fault-injection tests simulate failures to exercise the guardrails.
+
+Remaining gaps: general failure classification, automatic dispatch of recovery work, model-assisted repair planning, separate troubleshooting ticket generation, ticket-level resume, authenticated approvals, recovery of external operations, crash-safe execution, security hardening, cancellation/revision of pending recovery reviews, recovery-pattern learning, and governed recursive development. The current local policy is deliberately narrow; this is not a general self-healing system. The recovery module is a separate CLI/API entry point, not an automatic extension of every normal intake invocation. SQLite write permissions must remain controlled.

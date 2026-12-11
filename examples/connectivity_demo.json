@@ -1,0 +1,3977 @@
+{
+  "file": {
+    "review": {
+      "review_id": 1,
+      "decision": {
+        "format": "pes/intake-decision/v1",
+        "status": "proposed",
+        "goal": "text.frequency/v1",
+        "sources": [
+          "source"
+        ],
+        "question": null,
+        "reason": "Catalog-compatible goal and sources; semantic approval required"
+      },
+      "plan": {
+        "format": "pes/plan/v1",
+        "intent": "Count word frequency",
+        "inputs": {
+          "source": {
+            "type": "connector.file.grant/v1",
+            "value": {
+              "grant_id": "local_sample",
+              "revision": "4990f5fdb7624a45790fdefe0f5f022f7aec3b4681c44815ab44b8213a9f1827"
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "operation": "connector.file.read/v1",
+            "bindings": {
+              "source": {
+                "input": "source"
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "operation": "text.tokenize/v1",
+            "bindings": {
+              "text": {
+                "step": "s1"
+              }
+            }
+          },
+          {
+            "id": "s4",
+            "operation": "words.frequency/v1",
+            "bindings": {
+              "words": {
+                "step": "s2"
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "step": "s4"
+          }
+        }
+      },
+      "plan_sha256": "173f0bae6fda4f9ba64347bcc01fef5e761d66ebe67178fc8917caa49a255371",
+      "requires_approval": true
+    },
+    "approval": {
+      "approved_review": 1,
+      "plan_sha256": "173f0bae6fda4f9ba64347bcc01fef5e761d66ebe67178fc8917caa49a255371"
+    },
+    "receipt": {
+      "format": "pes/terminal-receipt/v2",
+      "workflow": "capability-plan/v1",
+      "run": {
+        "run_id": "intake04-1",
+        "version_id": "PES-V2-DRAFT-01",
+        "parent_run_id": null,
+        "status": "completed",
+        "created_at": "2026-12-03 21:13:18",
+        "finished_at": "2026-12-03 21:13:18"
+      },
+      "output": {
+        "result": {
+          "apple": 1,
+          "pear": 2,
+          "plum": 1
+        }
+      },
+      "stop_reason": null,
+      "intake": [
+        {
+          "message_id": "intake04-1:message",
+          "run_id": "intake04-1",
+          "ordinal": 1,
+          "role": "human",
+          "content": "Count word frequency",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "intent": [
+        {
+          "intent_id": "intake04-1:intent",
+          "run_id": "intake04-1",
+          "parent_intent_id": null,
+          "source_message_id": "intake04-1:message",
+          "category_id": null,
+          "parsed_goal": "Count word frequency",
+          "status": "validated",
+          "revision_no": 1,
+          "supersedes_id": null
+        }
+      ],
+      "requirements": [
+        {
+          "item_id": "intake04-1:goal",
+          "intent_id": "intake04-1:intent",
+          "kind": "want",
+          "description": "Declared plan outputs",
+          "value": {
+            "result": {
+              "step": "s4"
+            }
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "intake04-1:message"
+        },
+        {
+          "item_id": "intake04-1:has:source",
+          "intent_id": "intake04-1:intent",
+          "kind": "has",
+          "description": "source",
+          "value": {
+            "sha256": "a73f92af26dcee7d02156630a922470adb53d25900b07db6d0fcc924647dcf42",
+            "type": "connector.file.grant/v1"
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "intake04-1:message"
+        }
+      ],
+      "validation": [
+        {
+          "validation_id": "intake04-1:validation",
+          "intent_id": "intake04-1:intent",
+          "gate": "intake",
+          "check_name": "gate_decision",
+          "result": "pass",
+          "evidence": {
+            "reason": null
+          },
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "context": [
+        {
+          "context_id": "intake04-1:ctx:source",
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:resource:source",
+          "snapshot": {
+            "authorization": "supplied for run",
+            "sha256": "a73f92af26dcee7d02156630a922470adb53d25900b07db6d0fcc924647dcf42",
+            "type": "connector.file.grant/v1"
+          },
+          "captured_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact_id": "intake04-1:fact:source",
+          "subject_id": "intake04-1:resource:source",
+          "predicate": "sha256",
+          "value": "a73f92af26dcee7d02156630a922470adb53d25900b07db6d0fcc924647dcf42",
+          "source_ref": "intake04-1:input:source",
+          "epistemic_status": "verified",
+          "supersedes_id": null,
+          "observed_at": null,
+          "recorded_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "intake04-1:resource:source",
+          "resource_type": "data",
+          "locator": "intake04-1:input:source",
+          "purpose": "connector.file.grant/v1",
+          "availability": "available",
+          "authorization": "authorized",
+          "credential_ref": null,
+          "checked_at": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "prerequisite_id": "intake04-1:pre:source",
+          "run_id": "intake04-1",
+          "description": "Supplied typed input",
+          "related_object_id": "intake04-1:resource:source",
+          "required": 1,
+          "status": "satisfied",
+          "source_ref": "intake04-1:input:source",
+          "resolution_ref": null
+        }
+      ],
+      "plans": [
+        {
+          "plan_id": "intake04-1:plan",
+          "run_id": "intake04-1",
+          "intent_id": "intake04-1:intent",
+          "revision_no": 1,
+          "supersedes_id": null,
+          "status": "approved"
+        }
+      ],
+      "list": [
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:work",
+          "ordinal": 1,
+          "kind": "group",
+          "label": "Count word frequency",
+          "description": "Count word frequency"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s1",
+          "ordinal": 2,
+          "kind": "action",
+          "label": "Read approved file text",
+          "description": "Read approved file text"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s2",
+          "ordinal": 3,
+          "kind": "action",
+          "label": "Tokenize text",
+          "description": "Tokenize text"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s4",
+          "ordinal": 4,
+          "kind": "action",
+          "label": "Calculate word frequencies",
+          "description": "Calculate word frequencies"
+        }
+      ],
+      "tree": [
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:work",
+          "parent_work_id": null,
+          "depth": 0,
+          "path": "00000001",
+          "label": "Count word frequency"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s1",
+          "parent_work_id": "intake04-1:work",
+          "depth": 1,
+          "path": "00000001/00000002",
+          "label": "Read approved file text"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s2",
+          "parent_work_id": "intake04-1:work",
+          "depth": 1,
+          "path": "00000001/00000003",
+          "label": "Tokenize text"
+        },
+        {
+          "plan_id": "intake04-1:plan",
+          "work_id": "intake04-1:w:s4",
+          "parent_work_id": "intake04-1:work",
+          "depth": 1,
+          "path": "00000001/00000004",
+          "label": "Calculate word frequencies"
+        }
+      ],
+      "dependencies": [
+        {
+          "scope": "work",
+          "context_id": "intake04-1:plan",
+          "predecessor_id": "intake04-1:w:s1",
+          "successor_id": "intake04-1:w:s2"
+        },
+        {
+          "scope": "work",
+          "context_id": "intake04-1:plan",
+          "predecessor_id": "intake04-1:w:s2",
+          "successor_id": "intake04-1:w:s4"
+        },
+        {
+          "scope": "ticket",
+          "context_id": "intake04-1",
+          "predecessor_id": "intake04-1:t:s1",
+          "successor_id": "intake04-1:t:s2"
+        },
+        {
+          "scope": "ticket",
+          "context_id": "intake04-1",
+          "predecessor_id": "intake04-1:t:s2",
+          "successor_id": "intake04-1:t:s4"
+        }
+      ],
+      "graph": [
+        {
+          "from_id": "intake04-1:fact:source",
+          "to_id": "intake04-1:resource:source",
+          "relation": "describes",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:resource:source",
+          "to_id": "intake04-1:input:source",
+          "relation": "contains",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s1",
+          "to_id": "intake04-1:resource:source",
+          "relation": "uses",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s1",
+          "to_id": "external:file/v1",
+          "relation": "runs_on",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s2",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s4",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s1",
+          "to_id": "intake04-1:w:s1",
+          "relation": "implements",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s1",
+          "to_id": "external:file/v1",
+          "relation": "routed_to",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s2",
+          "to_id": "intake04-1:w:s2",
+          "relation": "implements",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s2",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s4",
+          "to_id": "intake04-1:w:s4",
+          "relation": "implements",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s4",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:work",
+          "to_id": "intake04-1:w:s1",
+          "relation": "parent_of",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:work",
+          "to_id": "intake04-1:w:s2",
+          "relation": "parent_of",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:work",
+          "to_id": "intake04-1:w:s4",
+          "relation": "parent_of",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s1",
+          "to_id": "intake04-1:w:s2",
+          "relation": "requires_work",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:w:s2",
+          "to_id": "intake04-1:w:s4",
+          "relation": "requires_work",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s1",
+          "to_id": "intake04-1:t:s2",
+          "relation": "requires_ticket",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:t:s2",
+          "to_id": "intake04-1:t:s4",
+          "relation": "requires_ticket",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:start",
+          "to_id": "intake04-1:n:s1",
+          "relation": "process_flow",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:n:s1",
+          "to_id": "intake04-1:n:s2",
+          "relation": "process_flow",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:n:s2",
+          "to_id": "intake04-1:n:s4",
+          "relation": "process_flow",
+          "context_run_id": "intake04-1"
+        },
+        {
+          "from_id": "intake04-1:n:s4",
+          "to_id": "intake04-1:end",
+          "relation": "process_flow",
+          "context_run_id": "intake04-1"
+        }
+      ],
+      "routing": [
+        {
+          "process_id": "intake04-1:process",
+          "flow_id": "intake04-1:flow:0",
+          "from_node_id": "intake04-1:start",
+          "from_name": "Start",
+          "to_node_id": "intake04-1:n:s1",
+          "to_name": "Read approved file text",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-1:process",
+          "flow_id": "intake04-1:flow:1",
+          "from_node_id": "intake04-1:n:s1",
+          "from_name": "Read approved file text",
+          "to_node_id": "intake04-1:n:s2",
+          "to_name": "Tokenize text",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-1:process",
+          "flow_id": "intake04-1:flow:2",
+          "from_node_id": "intake04-1:n:s2",
+          "from_name": "Tokenize text",
+          "to_node_id": "intake04-1:n:s4",
+          "to_name": "Calculate word frequencies",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-1:process",
+          "flow_id": "intake04-1:flow:3",
+          "from_node_id": "intake04-1:n:s4",
+          "from_name": "Calculate word frequencies",
+          "to_node_id": "intake04-1:end",
+          "to_name": "End",
+          "condition": null,
+          "is_default": 0
+        }
+      ],
+      "tickets": [
+        {
+          "ticket_id": "intake04-1:t:s1",
+          "run_id": "intake04-1",
+          "plan_id": "intake04-1:plan",
+          "process_node_id": "intake04-1:n:s1",
+          "work_id": "intake04-1:w:s1",
+          "operation_id": "connector.file.read/v1",
+          "input": {
+            "source": {
+              "artifact": "intake04-1:input:source"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "1f011eedfd106098cbf877b3e902fc31ca5bb49e1e5396f65df82e0a97015dd9",
+            "pure_local": false
+          },
+          "expected_output": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "destination_ref": "external:file/v1",
+          "idempotency_key": "intake04-1:t:s1",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "ticket_id": "intake04-1:t:s2",
+          "run_id": "intake04-1",
+          "plan_id": "intake04-1:plan",
+          "process_node_id": "intake04-1:n:s2",
+          "work_id": "intake04-1:w:s2",
+          "operation_id": "text.tokenize/v1",
+          "input": {
+            "text": {
+              "ticket": "intake04-1:t:s1"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+            "pure_local": true
+          },
+          "expected_output": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "intake04-1:t:s2",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "ticket_id": "intake04-1:t:s4",
+          "run_id": "intake04-1",
+          "plan_id": "intake04-1:plan",
+          "process_node_id": "intake04-1:n:s4",
+          "work_id": "intake04-1:w:s4",
+          "operation_id": "words.frequency/v1",
+          "input": {
+            "words": {
+              "ticket": "intake04-1:t:s2"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+            "pure_local": true
+          },
+          "expected_output": {
+            "additionalProperties": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "intake04-1:t:s4",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "assignments": [
+        {
+          "assignment_id": "intake04-1:t:s1:assignment",
+          "ticket_id": "intake04-1:t:s1",
+          "executor_id": "external:file/v1",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        },
+        {
+          "assignment_id": "intake04-1:t:s2:assignment",
+          "ticket_id": "intake04-1:t:s2",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        },
+        {
+          "assignment_id": "intake04-1:t:s4:assignment",
+          "ticket_id": "intake04-1:t:s4",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "intake04-1:attempt:s1",
+          "ticket_id": "intake04-1:t:s1",
+          "assignment_id": "intake04-1:t:s1:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": "pear apple pear plum",
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        },
+        {
+          "attempt_id": "intake04-1:attempt:s2",
+          "ticket_id": "intake04-1:t:s2",
+          "assignment_id": "intake04-1:t:s2:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": [
+            "pear",
+            "apple",
+            "pear",
+            "plum"
+          ],
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        },
+        {
+          "attempt_id": "intake04-1:attempt:s4",
+          "ticket_id": "intake04-1:t:s4",
+          "assignment_id": "intake04-1:t:s4:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": {
+            "apple": 1,
+            "pear": 2,
+            "plum": 1
+          },
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        }
+      ],
+      "proof_requirements": [
+        {
+          "requirement_id": "intake04-1:t:s1:proof",
+          "ticket_id": "intake04-1:t:s1",
+          "description": "Reconcile observed UTF-8 bytes, grant revision, content hash and read policy; not semantic truth",
+          "validator_ref": "verifier",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        },
+        {
+          "requirement_id": "intake04-1:t:s2:proof",
+          "ticket_id": "intake04-1:t:s2",
+          "description": "Reconcile casefolded whitespace-delimited tokens",
+          "validator_ref": "check_tokens",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        },
+        {
+          "requirement_id": "intake04-1:t:s4:proof",
+          "ticket_id": "intake04-1:t:s4",
+          "description": "Independently count each unique token",
+          "validator_ref": "check_frequency",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        }
+      ],
+      "proof": [
+        {
+          "check_id": "intake04-1:t:s1:check",
+          "requirement_id": "intake04-1:t:s1:proof",
+          "attempt_id": "intake04-1:attempt:s1",
+          "evidence_id": "intake04-1:evidence:s1",
+          "result": "pass",
+          "validator_ref": "verifier",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        },
+        {
+          "check_id": "intake04-1:t:s2:check",
+          "requirement_id": "intake04-1:t:s2:proof",
+          "attempt_id": "intake04-1:attempt:s2",
+          "evidence_id": "intake04-1:evidence:s2",
+          "result": "pass",
+          "validator_ref": "check_tokens",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        },
+        {
+          "check_id": "intake04-1:t:s4:check",
+          "requirement_id": "intake04-1:t:s4:proof",
+          "attempt_id": "intake04-1:attempt:s4",
+          "evidence_id": "intake04-1:evidence:s4",
+          "result": "pass",
+          "validator_ref": "check_frequency",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "intake04-1:evidence:s1",
+          "attempt_id": "intake04-1:attempt:s1",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": "pear apple pear plum",
+          "captured_at": "2026-12-03 21:13:18"
+        },
+        {
+          "evidence_id": "intake04-1:evidence:s2",
+          "attempt_id": "intake04-1:attempt:s2",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": [
+            "pear",
+            "apple",
+            "pear",
+            "plum"
+          ],
+          "captured_at": "2026-12-03 21:13:18"
+        },
+        {
+          "evidence_id": "intake04-1:evidence:s4",
+          "attempt_id": "intake04-1:attempt:s4",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": {
+            "apple": 1,
+            "pear": 2,
+            "plum": 1
+          },
+          "captured_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "intake_received",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "fingerprint": "173f0bae6fda4f9ba64347bcc01fef5e761d66ebe67178fc8917caa49a255371",
+            "workflow": "capability-plan/v1"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 2,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "intake",
+            "subject": "intake04-1",
+            "to_state": "parsed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 3,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "parsed",
+            "subject": "intake04-1",
+            "to_state": "validated"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 4,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "validated",
+            "subject": "intake04-1",
+            "to_state": "planned"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 5,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "planned",
+            "subject": "intake04-1",
+            "to_state": "structured"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 6,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "structured",
+            "subject": "intake04-1",
+            "to_state": "ticketed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 7,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ticketed",
+            "subject": "intake04-1",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 8,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-1",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 9,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-1:t:s1",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 10,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-1:t:s1",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 11,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-1:t:s1",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 12,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-1:t:s1",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 13,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-1:t:s1",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 14,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-1:t:s1",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 15,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-1:t:s1",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 16,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-1:t:s1",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 17,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s1",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-1:evidence:s1"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 18,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-1:t:s2",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 19,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-1:t:s2",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 20,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-1:t:s2",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 21,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-1:t:s2",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 22,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-1:t:s2",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 23,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-1:t:s2",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 24,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-1:t:s2",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 25,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-1:t:s2",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 26,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s2",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-1:evidence:s2"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 27,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-1:t:s4",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 28,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-1:t:s4",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 29,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-1:t:s4",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 30,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-1:t:s4",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 31,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-1:t:s4",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 32,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-1:t:s4",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 33,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-1:t:s4",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 34,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-1:t:s4",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 35,
+          "run_id": "intake04-1",
+          "object_id": "intake04-1:t:s4",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-1:evidence:s4"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 36,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-1",
+            "to_state": "result"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 37,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "result",
+            "subject": "intake04-1",
+            "to_state": "proof_check"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 38,
+          "run_id": "intake04-1",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_check",
+            "subject": "intake04-1",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": 1,
+          "event_id": 2,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "intake",
+          "to_state": "parsed"
+        },
+        {
+          "transition_id": 2,
+          "event_id": 3,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "parsed",
+          "to_state": "validated"
+        },
+        {
+          "transition_id": 3,
+          "event_id": 4,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "validated",
+          "to_state": "planned"
+        },
+        {
+          "transition_id": 4,
+          "event_id": 5,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "planned",
+          "to_state": "structured"
+        },
+        {
+          "transition_id": 5,
+          "event_id": 6,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "structured",
+          "to_state": "ticketed"
+        },
+        {
+          "transition_id": 6,
+          "event_id": 7,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "ticketed",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 7,
+          "event_id": 8,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "ready",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 8,
+          "event_id": 9,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 9,
+          "event_id": 10,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 10,
+          "event_id": 11,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 11,
+          "event_id": 12,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 12,
+          "event_id": 13,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 13,
+          "event_id": 14,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 14,
+          "event_id": 15,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 15,
+          "event_id": 16,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s1",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 16,
+          "event_id": 18,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 17,
+          "event_id": 19,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 18,
+          "event_id": 20,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 19,
+          "event_id": 21,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 20,
+          "event_id": 22,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 21,
+          "event_id": 23,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 22,
+          "event_id": 24,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 23,
+          "event_id": 25,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s2",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 24,
+          "event_id": 27,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 25,
+          "event_id": 28,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 26,
+          "event_id": 29,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 27,
+          "event_id": 30,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 28,
+          "event_id": 31,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 29,
+          "event_id": 32,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 30,
+          "event_id": 33,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 31,
+          "event_id": 34,
+          "machine": "ticket",
+          "object_ref": "intake04-1:t:s4",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 32,
+          "event_id": 36,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "executing",
+          "to_state": "result"
+        },
+        {
+          "transition_id": 33,
+          "event_id": 37,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "result",
+          "to_state": "proof_check"
+        },
+        {
+          "transition_id": 34,
+          "event_id": 38,
+          "machine": "run",
+          "object_ref": "intake04-1",
+          "from_state": "proof_check",
+          "to_state": "completed"
+        }
+      ],
+      "state_updates": [
+        {
+          "update_id": "intake04-1:t:s1:state",
+          "event_id": 17,
+          "target_id": "intake04-1:t:s1",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": "pear apple pear plum",
+          "applied_at": "2026-12-03 21:13:18"
+        },
+        {
+          "update_id": "intake04-1:t:s2:state",
+          "event_id": 26,
+          "target_id": "intake04-1:t:s2",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": [
+            "pear",
+            "apple",
+            "pear",
+            "plum"
+          ],
+          "applied_at": "2026-12-03 21:13:18"
+        },
+        {
+          "update_id": "intake04-1:t:s4:state",
+          "event_id": 35,
+          "target_id": "intake04-1:t:s4",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": {
+            "apple": 1,
+            "pear": 2,
+            "plum": 1
+          },
+          "applied_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "failures": [],
+      "proposal": [
+        {
+          "run_id": "intake04-1",
+          "proposal": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "source": {
+                "type": "connector.file.grant/v1",
+                "value": {
+                  "grant_id": "local_sample",
+                  "revision": "4990f5fdb7624a45790fdefe0f5f022f7aec3b4681c44815ab44b8213a9f1827"
+                }
+              }
+            },
+            "intent": "Count word frequency",
+            "outputs": {
+              "result": {
+                "step": "s4"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "source": {
+                    "input": "source"
+                  }
+                },
+                "id": "s1",
+                "operation": "connector.file.read/v1"
+              },
+              {
+                "bindings": {
+                  "text": {
+                    "step": "s1"
+                  }
+                },
+                "id": "s2",
+                "operation": "text.tokenize/v1"
+              },
+              {
+                "bindings": {
+                  "words": {
+                    "step": "s2"
+                  }
+                },
+                "id": "s4",
+                "operation": "words.frequency/v1"
+              }
+            ]
+          },
+          "fingerprint": "173f0bae6fda4f9ba64347bcc01fef5e761d66ebe67178fc8917caa49a255371"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "intake04-1:attempt:s1",
+          "object_type": "attempt",
+          "run_id": "intake04-1",
+          "label": "Read approved file text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:attempt:s2",
+          "object_type": "attempt",
+          "run_id": "intake04-1",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:attempt:s4",
+          "object_type": "attempt",
+          "run_id": "intake04-1",
+          "label": "Calculate word frequencies",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:end",
+          "object_type": "process_node",
+          "run_id": "intake04-1",
+          "label": "End",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:evidence:s1",
+          "object_type": "evidence",
+          "run_id": "intake04-1",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:evidence:s2",
+          "object_type": "evidence",
+          "run_id": "intake04-1",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:evidence:s4",
+          "object_type": "evidence",
+          "run_id": "intake04-1",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:fact:source",
+          "object_type": "fact",
+          "run_id": "intake04-1",
+          "label": "source fingerprint",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:input:source",
+          "object_type": "artifact",
+          "run_id": "intake04-1",
+          "label": "source",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:intent",
+          "object_type": "intent",
+          "run_id": "intake04-1",
+          "label": "Count word frequency",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:n:s1",
+          "object_type": "process_node",
+          "run_id": "intake04-1",
+          "label": "Read approved file text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:n:s2",
+          "object_type": "process_node",
+          "run_id": "intake04-1",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:n:s4",
+          "object_type": "process_node",
+          "run_id": "intake04-1",
+          "label": "Calculate word frequencies",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:plan",
+          "object_type": "plan",
+          "run_id": "intake04-1",
+          "label": "Count word frequency",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:process",
+          "object_type": "process",
+          "run_id": "intake04-1",
+          "label": "Dependency DAG projection",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:resource:source",
+          "object_type": "resource",
+          "run_id": "intake04-1",
+          "label": "source",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:start",
+          "object_type": "process_node",
+          "run_id": "intake04-1",
+          "label": "Start",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:t:s1",
+          "object_type": "ticket",
+          "run_id": "intake04-1",
+          "label": "Read approved file text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:t:s2",
+          "object_type": "ticket",
+          "run_id": "intake04-1",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:t:s4",
+          "object_type": "ticket",
+          "run_id": "intake04-1",
+          "label": "Calculate word frequencies",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:w:s1",
+          "object_type": "work_item",
+          "run_id": "intake04-1",
+          "label": "Read approved file text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:w:s2",
+          "object_type": "work_item",
+          "run_id": "intake04-1",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:w:s4",
+          "object_type": "work_item",
+          "run_id": "intake04-1",
+          "label": "Calculate word frequencies",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-1:work",
+          "object_type": "work_item",
+          "run_id": "intake04-1",
+          "label": "Count word frequency",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "intake04-1:input:source",
+          "media_type": "application/json",
+          "locator": null,
+          "content": {
+            "grant_id": "local_sample",
+            "revision": "4990f5fdb7624a45790fdefe0f5f022f7aec3b4681c44815ab44b8213a9f1827"
+          },
+          "sha256": "a73f92af26dcee7d02156630a922470adb53d25900b07db6d0fcc924647dcf42",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "comparisons": [
+        {
+          "comparison_id": "intake04-1:comparison:source",
+          "intent_id": "intake04-1:intent",
+          "want_item_id": "intake04-1:goal",
+          "has_item_id": "intake04-1:has:source",
+          "outcome": "partial",
+          "explanation": "Supplied input contributes to type-checked execution path"
+        }
+      ],
+      "resolutions": [],
+      "operations": [
+        {
+          "operation_id": "connector.file.read/v1",
+          "name": "Read approved file text",
+          "handler_ref": "connector:file",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "grant_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "revision": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_id",
+                  "revision"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "deterministic": 0,
+          "version_no": 1,
+          "output_type_id": "text.raw/v1",
+          "validator_ref": "verifier",
+          "implementation_sha256": "1f011eedfd106098cbf877b3e902fc31ca5bb49e1e5396f65df82e0a97015dd9",
+          "verification_status": "verified"
+        },
+        {
+          "operation_id": "text.tokenize/v1",
+          "name": "Tokenize text",
+          "handler_ref": "local:tokenize",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "text.words/v1",
+          "validator_ref": "check_tokens",
+          "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+          "verification_status": "verified"
+        },
+        {
+          "operation_id": "words.frequency/v1",
+          "name": "Calculate word frequencies",
+          "handler_ref": "local:frequency",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "words": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "words"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "additionalProperties": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "text.frequency/v1",
+          "validator_ref": "check_frequency",
+          "implementation_sha256": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+          "verification_status": "verified"
+        }
+      ],
+      "capability_ports": [
+        {
+          "operation_id": "connector.file.read/v1",
+          "port_name": "source",
+          "type_id": "connector.file.grant/v1"
+        },
+        {
+          "operation_id": "text.tokenize/v1",
+          "port_name": "text",
+          "type_id": "text.raw/v1"
+        },
+        {
+          "operation_id": "words.frequency/v1",
+          "port_name": "words",
+          "type_id": "text.words/v1"
+        }
+      ],
+      "outputs": [
+        {
+          "run_id": "intake04-1",
+          "output_name": "result",
+          "ticket_id": "intake04-1:t:s4"
+        }
+      ],
+      "event_high_water": 38,
+      "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+      "connector_observations": [
+        {
+          "observation_id": 1,
+          "run_id": "intake04-1",
+          "ticket_id": "intake04-1:t:s1",
+          "attempt_id": "intake04-1:attempt:s1",
+          "grant_id": "local_sample",
+          "revision": "4990f5fdb7624a45790fdefe0f5f022f7aec3b4681c44815ab44b8213a9f1827",
+          "kind": "file",
+          "status": "observed",
+          "byte_count": 20,
+          "body_sha256": "510691df1b97d6550be497f1890b306a1dde005d924c3d5b6a7f4b70b05c9d4a",
+          "http_status": null,
+          "error": null,
+          "observed_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "connector_grants": [
+        {
+          "grant_id": "local_sample",
+          "revision": "4990f5fdb7624a45790fdefe0f5f022f7aec3b4681c44815ab44b8213a9f1827",
+          "kind": "file",
+          "expected_sha256": "510691df1b97d6550be497f1890b306a1dde005d924c3d5b6a7f4b70b05c9d4a",
+          "max_bytes": 262144,
+          "approved_by": "demo-operator"
+        }
+      ]
+    }
+  },
+  "http": {
+    "review": {
+      "review_id": 2,
+      "decision": {
+        "format": "pes/intake-decision/v1",
+        "status": "proposed",
+        "goal": "text.count/v1",
+        "sources": [
+          "source"
+        ],
+        "question": null,
+        "reason": "Catalog-compatible goal and sources; semantic approval required"
+      },
+      "plan": {
+        "format": "pes/plan/v1",
+        "intent": "Please count the words",
+        "inputs": {
+          "source": {
+            "type": "connector.http.grant/v1",
+            "value": {
+              "grant_id": "http_sample",
+              "revision": "890bef3205b4f5c7c309265e9b0e1b5079fc94367a47a9b163fa2ceb867b7fd0"
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "operation": "connector.http.get/v1",
+            "bindings": {
+              "source": {
+                "input": "source"
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "operation": "text.tokenize/v1",
+            "bindings": {
+              "text": {
+                "step": "s1"
+              }
+            }
+          },
+          {
+            "id": "s3",
+            "operation": "words.count/v1",
+            "bindings": {
+              "words": {
+                "step": "s2"
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "step": "s3"
+          }
+        }
+      },
+      "plan_sha256": "dfe807dd4b6140b45ef4611007d4219fc5668050fefc51c4c3bbd2298e0b4468",
+      "requires_approval": true
+    },
+    "approval": {
+      "approved_review": 2,
+      "plan_sha256": "dfe807dd4b6140b45ef4611007d4219fc5668050fefc51c4c3bbd2298e0b4468"
+    },
+    "receipt": {
+      "format": "pes/terminal-receipt/v2",
+      "workflow": "capability-plan/v1",
+      "run": {
+        "run_id": "intake04-2",
+        "version_id": "PES-V2-DRAFT-01",
+        "parent_run_id": null,
+        "status": "completed",
+        "created_at": "2026-12-03 21:13:18",
+        "finished_at": "2026-12-03 21:13:18"
+      },
+      "output": {
+        "result": 6
+      },
+      "stop_reason": null,
+      "intake": [
+        {
+          "message_id": "intake04-2:message",
+          "run_id": "intake04-2",
+          "ordinal": 1,
+          "role": "human",
+          "content": "Please count the words",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "intent": [
+        {
+          "intent_id": "intake04-2:intent",
+          "run_id": "intake04-2",
+          "parent_intent_id": null,
+          "source_message_id": "intake04-2:message",
+          "category_id": null,
+          "parsed_goal": "Please count the words",
+          "status": "validated",
+          "revision_no": 1,
+          "supersedes_id": null
+        }
+      ],
+      "requirements": [
+        {
+          "item_id": "intake04-2:goal",
+          "intent_id": "intake04-2:intent",
+          "kind": "want",
+          "description": "Declared plan outputs",
+          "value": {
+            "result": {
+              "step": "s3"
+            }
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "intake04-2:message"
+        },
+        {
+          "item_id": "intake04-2:has:source",
+          "intent_id": "intake04-2:intent",
+          "kind": "has",
+          "description": "source",
+          "value": {
+            "sha256": "9a6e10efc95c784e0d013fba8433636bf5f79889762a72f85c8d99d9c84df3b8",
+            "type": "connector.http.grant/v1"
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "intake04-2:message"
+        }
+      ],
+      "validation": [
+        {
+          "validation_id": "intake04-2:validation",
+          "intent_id": "intake04-2:intent",
+          "gate": "intake",
+          "check_name": "gate_decision",
+          "result": "pass",
+          "evidence": {
+            "reason": null
+          },
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "context": [
+        {
+          "context_id": "intake04-2:ctx:source",
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:resource:source",
+          "snapshot": {
+            "authorization": "supplied for run",
+            "sha256": "9a6e10efc95c784e0d013fba8433636bf5f79889762a72f85c8d99d9c84df3b8",
+            "type": "connector.http.grant/v1"
+          },
+          "captured_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact_id": "intake04-2:fact:source",
+          "subject_id": "intake04-2:resource:source",
+          "predicate": "sha256",
+          "value": "9a6e10efc95c784e0d013fba8433636bf5f79889762a72f85c8d99d9c84df3b8",
+          "source_ref": "intake04-2:input:source",
+          "epistemic_status": "verified",
+          "supersedes_id": null,
+          "observed_at": null,
+          "recorded_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "intake04-2:resource:source",
+          "resource_type": "data",
+          "locator": "intake04-2:input:source",
+          "purpose": "connector.http.grant/v1",
+          "availability": "available",
+          "authorization": "authorized",
+          "credential_ref": null,
+          "checked_at": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "prerequisite_id": "intake04-2:pre:source",
+          "run_id": "intake04-2",
+          "description": "Supplied typed input",
+          "related_object_id": "intake04-2:resource:source",
+          "required": 1,
+          "status": "satisfied",
+          "source_ref": "intake04-2:input:source",
+          "resolution_ref": null
+        }
+      ],
+      "plans": [
+        {
+          "plan_id": "intake04-2:plan",
+          "run_id": "intake04-2",
+          "intent_id": "intake04-2:intent",
+          "revision_no": 1,
+          "supersedes_id": null,
+          "status": "approved"
+        }
+      ],
+      "list": [
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:work",
+          "ordinal": 1,
+          "kind": "group",
+          "label": "Please count the words",
+          "description": "Please count the words"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s1",
+          "ordinal": 2,
+          "kind": "action",
+          "label": "Read approved http text",
+          "description": "Read approved http text"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s2",
+          "ordinal": 3,
+          "kind": "action",
+          "label": "Tokenize text",
+          "description": "Tokenize text"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s3",
+          "ordinal": 4,
+          "kind": "action",
+          "label": "Count words",
+          "description": "Count words"
+        }
+      ],
+      "tree": [
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:work",
+          "parent_work_id": null,
+          "depth": 0,
+          "path": "00000001",
+          "label": "Please count the words"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s1",
+          "parent_work_id": "intake04-2:work",
+          "depth": 1,
+          "path": "00000001/00000002",
+          "label": "Read approved http text"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s2",
+          "parent_work_id": "intake04-2:work",
+          "depth": 1,
+          "path": "00000001/00000003",
+          "label": "Tokenize text"
+        },
+        {
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s3",
+          "parent_work_id": "intake04-2:work",
+          "depth": 1,
+          "path": "00000001/00000004",
+          "label": "Count words"
+        }
+      ],
+      "dependencies": [
+        {
+          "scope": "work",
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s1",
+          "successor_id": "intake04-2:w:s2"
+        },
+        {
+          "scope": "work",
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s2",
+          "successor_id": "intake04-2:w:s3"
+        },
+        {
+          "scope": "ticket",
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s1",
+          "successor_id": "intake04-2:t:s2"
+        },
+        {
+          "scope": "ticket",
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s2",
+          "successor_id": "intake04-2:t:s3"
+        }
+      ],
+      "graph": [
+        {
+          "from_id": "intake04-2:fact:source",
+          "to_id": "intake04-2:resource:source",
+          "relation": "describes",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:resource:source",
+          "to_id": "intake04-2:input:source",
+          "relation": "contains",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s1",
+          "to_id": "intake04-2:resource:source",
+          "relation": "uses",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s1",
+          "to_id": "external:http/v1",
+          "relation": "runs_on",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s2",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s3",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s1",
+          "to_id": "intake04-2:w:s1",
+          "relation": "implements",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s1",
+          "to_id": "external:http/v1",
+          "relation": "routed_to",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s2",
+          "to_id": "intake04-2:w:s2",
+          "relation": "implements",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s2",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s3",
+          "to_id": "intake04-2:w:s3",
+          "relation": "implements",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s3",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:work",
+          "to_id": "intake04-2:w:s1",
+          "relation": "parent_of",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:work",
+          "to_id": "intake04-2:w:s2",
+          "relation": "parent_of",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:work",
+          "to_id": "intake04-2:w:s3",
+          "relation": "parent_of",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s1",
+          "to_id": "intake04-2:w:s2",
+          "relation": "requires_work",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:w:s2",
+          "to_id": "intake04-2:w:s3",
+          "relation": "requires_work",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s1",
+          "to_id": "intake04-2:t:s2",
+          "relation": "requires_ticket",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:t:s2",
+          "to_id": "intake04-2:t:s3",
+          "relation": "requires_ticket",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:start",
+          "to_id": "intake04-2:n:s1",
+          "relation": "process_flow",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:n:s1",
+          "to_id": "intake04-2:n:s2",
+          "relation": "process_flow",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:n:s2",
+          "to_id": "intake04-2:n:s3",
+          "relation": "process_flow",
+          "context_run_id": "intake04-2"
+        },
+        {
+          "from_id": "intake04-2:n:s3",
+          "to_id": "intake04-2:end",
+          "relation": "process_flow",
+          "context_run_id": "intake04-2"
+        }
+      ],
+      "routing": [
+        {
+          "process_id": "intake04-2:process",
+          "flow_id": "intake04-2:flow:0",
+          "from_node_id": "intake04-2:start",
+          "from_name": "Start",
+          "to_node_id": "intake04-2:n:s1",
+          "to_name": "Read approved http text",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-2:process",
+          "flow_id": "intake04-2:flow:1",
+          "from_node_id": "intake04-2:n:s1",
+          "from_name": "Read approved http text",
+          "to_node_id": "intake04-2:n:s2",
+          "to_name": "Tokenize text",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-2:process",
+          "flow_id": "intake04-2:flow:2",
+          "from_node_id": "intake04-2:n:s2",
+          "from_name": "Tokenize text",
+          "to_node_id": "intake04-2:n:s3",
+          "to_name": "Count words",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "intake04-2:process",
+          "flow_id": "intake04-2:flow:3",
+          "from_node_id": "intake04-2:n:s3",
+          "from_name": "Count words",
+          "to_node_id": "intake04-2:end",
+          "to_name": "End",
+          "condition": null,
+          "is_default": 0
+        }
+      ],
+      "tickets": [
+        {
+          "ticket_id": "intake04-2:t:s1",
+          "run_id": "intake04-2",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s1",
+          "work_id": "intake04-2:w:s1",
+          "operation_id": "connector.http.get/v1",
+          "input": {
+            "source": {
+              "artifact": "intake04-2:input:source"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "6b6351bf0d8bf6e5da960e2e27d283391333949fcf482f09d846051443a3ce9a",
+            "pure_local": false
+          },
+          "expected_output": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "destination_ref": "external:http/v1",
+          "idempotency_key": "intake04-2:t:s1",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "ticket_id": "intake04-2:t:s2",
+          "run_id": "intake04-2",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s2",
+          "work_id": "intake04-2:w:s2",
+          "operation_id": "text.tokenize/v1",
+          "input": {
+            "text": {
+              "ticket": "intake04-2:t:s1"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+            "pure_local": true
+          },
+          "expected_output": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "intake04-2:t:s2",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "ticket_id": "intake04-2:t:s3",
+          "run_id": "intake04-2",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s3",
+          "work_id": "intake04-2:w:s3",
+          "operation_id": "words.count/v1",
+          "input": {
+            "words": {
+              "ticket": "intake04-2:t:s2"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+            "pure_local": true
+          },
+          "expected_output": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "intake04-2:t:s3",
+          "current_state": "completed",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "assignments": [
+        {
+          "assignment_id": "intake04-2:t:s1:assignment",
+          "ticket_id": "intake04-2:t:s1",
+          "executor_id": "external:http/v1",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        },
+        {
+          "assignment_id": "intake04-2:t:s2:assignment",
+          "ticket_id": "intake04-2:t:s2",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        },
+        {
+          "assignment_id": "intake04-2:t:s3:assignment",
+          "ticket_id": "intake04-2:t:s3",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-03 21:13:18",
+          "received_at": "2026-12-03 21:13:18",
+          "status": "finished"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "intake04-2:attempt:s1",
+          "ticket_id": "intake04-2:t:s1",
+          "assignment_id": "intake04-2:t:s1:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": "alpha beta alpha gamma beta alpha",
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        },
+        {
+          "attempt_id": "intake04-2:attempt:s2",
+          "ticket_id": "intake04-2:t:s2",
+          "assignment_id": "intake04-2:t:s2:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": [
+            "alpha",
+            "beta",
+            "alpha",
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        },
+        {
+          "attempt_id": "intake04-2:attempt:s3",
+          "ticket_id": "intake04-2:t:s3",
+          "assignment_id": "intake04-2:t:s3:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-03 21:13:18",
+          "finished_at": "2026-12-03 21:13:18",
+          "result": 6,
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        }
+      ],
+      "proof_requirements": [
+        {
+          "requirement_id": "intake04-2:t:s1:proof",
+          "ticket_id": "intake04-2:t:s1",
+          "description": "Reconcile observed UTF-8 bytes, grant revision, content hash and read policy; not semantic truth",
+          "validator_ref": "verifier",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        },
+        {
+          "requirement_id": "intake04-2:t:s2:proof",
+          "ticket_id": "intake04-2:t:s2",
+          "description": "Reconcile casefolded whitespace-delimited tokens",
+          "validator_ref": "check_tokens",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        },
+        {
+          "requirement_id": "intake04-2:t:s3:proof",
+          "ticket_id": "intake04-2:t:s3",
+          "description": "Independent iteration count",
+          "validator_ref": "check_word_count",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        }
+      ],
+      "proof": [
+        {
+          "check_id": "intake04-2:t:s1:check",
+          "requirement_id": "intake04-2:t:s1:proof",
+          "attempt_id": "intake04-2:attempt:s1",
+          "evidence_id": "intake04-2:evidence:s1",
+          "result": "pass",
+          "validator_ref": "verifier",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        },
+        {
+          "check_id": "intake04-2:t:s2:check",
+          "requirement_id": "intake04-2:t:s2:proof",
+          "attempt_id": "intake04-2:attempt:s2",
+          "evidence_id": "intake04-2:evidence:s2",
+          "result": "pass",
+          "validator_ref": "check_tokens",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        },
+        {
+          "check_id": "intake04-2:t:s3:check",
+          "requirement_id": "intake04-2:t:s3:proof",
+          "attempt_id": "intake04-2:attempt:s3",
+          "evidence_id": "intake04-2:evidence:s3",
+          "result": "pass",
+          "validator_ref": "check_word_count",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "intake04-2:evidence:s1",
+          "attempt_id": "intake04-2:attempt:s1",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": "alpha beta alpha gamma beta alpha",
+          "captured_at": "2026-12-03 21:13:18"
+        },
+        {
+          "evidence_id": "intake04-2:evidence:s2",
+          "attempt_id": "intake04-2:attempt:s2",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": [
+            "alpha",
+            "beta",
+            "alpha",
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "captured_at": "2026-12-03 21:13:18"
+        },
+        {
+          "evidence_id": "intake04-2:evidence:s3",
+          "attempt_id": "intake04-2:attempt:s3",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": 6,
+          "captured_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "events": [
+        {
+          "event_id": 39,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "intake_received",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "fingerprint": "dfe807dd4b6140b45ef4611007d4219fc5668050fefc51c4c3bbd2298e0b4468",
+            "workflow": "capability-plan/v1"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 40,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "intake",
+            "subject": "intake04-2",
+            "to_state": "parsed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 41,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "parsed",
+            "subject": "intake04-2",
+            "to_state": "validated"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 42,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "validated",
+            "subject": "intake04-2",
+            "to_state": "planned"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 43,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "planned",
+            "subject": "intake04-2",
+            "to_state": "structured"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 44,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "structured",
+            "subject": "intake04-2",
+            "to_state": "ticketed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 45,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ticketed",
+            "subject": "intake04-2",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 46,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 47,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s1",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 48,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s1",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 49,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s1",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 50,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s1",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 51,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s1",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 52,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s1",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 53,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s1",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 54,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s1",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 55,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s1",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s1"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 56,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s2",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 57,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s2",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 58,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s2",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 59,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s2",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 60,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s2",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 61,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s2",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 62,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s2",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 63,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s2",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 64,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s2",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s2"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 65,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s3",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 66,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s3",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 67,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s3",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 68,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s3",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 69,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s3",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 70,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s3",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 71,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s3",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 72,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s3",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 73,
+          "run_id": "intake04-2",
+          "object_id": "intake04-2:t:s3",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s3"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 74,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2",
+            "to_state": "result"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 75,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "result",
+            "subject": "intake04-2",
+            "to_state": "proof_check"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        },
+        {
+          "event_id": 76,
+          "run_id": "intake04-2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_check",
+            "subject": "intake04-2",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": 35,
+          "event_id": 40,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "intake",
+          "to_state": "parsed"
+        },
+        {
+          "transition_id": 36,
+          "event_id": 41,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "parsed",
+          "to_state": "validated"
+        },
+        {
+          "transition_id": 37,
+          "event_id": 42,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "validated",
+          "to_state": "planned"
+        },
+        {
+          "transition_id": 38,
+          "event_id": 43,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "planned",
+          "to_state": "structured"
+        },
+        {
+          "transition_id": 39,
+          "event_id": 44,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "structured",
+          "to_state": "ticketed"
+        },
+        {
+          "transition_id": 40,
+          "event_id": 45,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "ticketed",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 41,
+          "event_id": 46,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "ready",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 42,
+          "event_id": 47,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 43,
+          "event_id": 48,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 44,
+          "event_id": 49,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 45,
+          "event_id": 50,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 46,
+          "event_id": 51,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 47,
+          "event_id": 52,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 48,
+          "event_id": 53,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 49,
+          "event_id": 54,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 50,
+          "event_id": 56,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 51,
+          "event_id": 57,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 52,
+          "event_id": 58,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 53,
+          "event_id": 59,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 54,
+          "event_id": 60,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 55,
+          "event_id": 61,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 56,
+          "event_id": 62,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 57,
+          "event_id": 63,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s2",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 58,
+          "event_id": 65,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 59,
+          "event_id": 66,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 60,
+          "event_id": 67,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 61,
+          "event_id": 68,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 62,
+          "event_id": 69,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 63,
+          "event_id": 70,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 64,
+          "event_id": 71,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 65,
+          "event_id": 72,
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 66,
+          "event_id": 74,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "executing",
+          "to_state": "result"
+        },
+        {
+          "transition_id": 67,
+          "event_id": 75,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "result",
+          "to_state": "proof_check"
+        },
+        {
+          "transition_id": 68,
+          "event_id": 76,
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "from_state": "proof_check",
+          "to_state": "completed"
+        }
+      ],
+      "state_updates": [
+        {
+          "update_id": "intake04-2:t:s1:state",
+          "event_id": 55,
+          "target_id": "intake04-2:t:s1",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": "alpha beta alpha gamma beta alpha",
+          "applied_at": "2026-12-03 21:13:18"
+        },
+        {
+          "update_id": "intake04-2:t:s2:state",
+          "event_id": 64,
+          "target_id": "intake04-2:t:s2",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": [
+            "alpha",
+            "beta",
+            "alpha",
+            "gamma",
+            "beta",
+            "alpha"
+          ],
+          "applied_at": "2026-12-03 21:13:18"
+        },
+        {
+          "update_id": "intake04-2:t:s3:state",
+          "event_id": 73,
+          "target_id": "intake04-2:t:s3",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": 6,
+          "applied_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "failures": [],
+      "proposal": [
+        {
+          "run_id": "intake04-2",
+          "proposal": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "source": {
+                "type": "connector.http.grant/v1",
+                "value": {
+                  "grant_id": "http_sample",
+                  "revision": "890bef3205b4f5c7c309265e9b0e1b5079fc94367a47a9b163fa2ceb867b7fd0"
+                }
+              }
+            },
+            "intent": "Please count the words",
+            "outputs": {
+              "result": {
+                "step": "s3"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "source": {
+                    "input": "source"
+                  }
+                },
+                "id": "s1",
+                "operation": "connector.http.get/v1"
+              },
+              {
+                "bindings": {
+                  "text": {
+                    "step": "s1"
+                  }
+                },
+                "id": "s2",
+                "operation": "text.tokenize/v1"
+              },
+              {
+                "bindings": {
+                  "words": {
+                    "step": "s2"
+                  }
+                },
+                "id": "s3",
+                "operation": "words.count/v1"
+              }
+            ]
+          },
+          "fingerprint": "dfe807dd4b6140b45ef4611007d4219fc5668050fefc51c4c3bbd2298e0b4468"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "intake04-2:attempt:s1",
+          "object_type": "attempt",
+          "run_id": "intake04-2",
+          "label": "Read approved http text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:attempt:s2",
+          "object_type": "attempt",
+          "run_id": "intake04-2",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:attempt:s3",
+          "object_type": "attempt",
+          "run_id": "intake04-2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:end",
+          "object_type": "process_node",
+          "run_id": "intake04-2",
+          "label": "End",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:evidence:s1",
+          "object_type": "evidence",
+          "run_id": "intake04-2",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:evidence:s2",
+          "object_type": "evidence",
+          "run_id": "intake04-2",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:evidence:s3",
+          "object_type": "evidence",
+          "run_id": "intake04-2",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:fact:source",
+          "object_type": "fact",
+          "run_id": "intake04-2",
+          "label": "source fingerprint",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:input:source",
+          "object_type": "artifact",
+          "run_id": "intake04-2",
+          "label": "source",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:intent",
+          "object_type": "intent",
+          "run_id": "intake04-2",
+          "label": "Please count the words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:n:s1",
+          "object_type": "process_node",
+          "run_id": "intake04-2",
+          "label": "Read approved http text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:n:s2",
+          "object_type": "process_node",
+          "run_id": "intake04-2",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:n:s3",
+          "object_type": "process_node",
+          "run_id": "intake04-2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:plan",
+          "object_type": "plan",
+          "run_id": "intake04-2",
+          "label": "Please count the words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:process",
+          "object_type": "process",
+          "run_id": "intake04-2",
+          "label": "Dependency DAG projection",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:resource:source",
+          "object_type": "resource",
+          "run_id": "intake04-2",
+          "label": "source",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:start",
+          "object_type": "process_node",
+          "run_id": "intake04-2",
+          "label": "Start",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:t:s1",
+          "object_type": "ticket",
+          "run_id": "intake04-2",
+          "label": "Read approved http text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:t:s2",
+          "object_type": "ticket",
+          "run_id": "intake04-2",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:t:s3",
+          "object_type": "ticket",
+          "run_id": "intake04-2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:w:s1",
+          "object_type": "work_item",
+          "run_id": "intake04-2",
+          "label": "Read approved http text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:w:s2",
+          "object_type": "work_item",
+          "run_id": "intake04-2",
+          "label": "Tokenize text",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:w:s3",
+          "object_type": "work_item",
+          "run_id": "intake04-2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        },
+        {
+          "object_id": "intake04-2:work",
+          "object_type": "work_item",
+          "run_id": "intake04-2",
+          "label": "Please count the words",
+          "location": null,
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "intake04-2:input:source",
+          "media_type": "application/json",
+          "locator": null,
+          "content": {
+            "grant_id": "http_sample",
+            "revision": "890bef3205b4f5c7c309265e9b0e1b5079fc94367a47a9b163fa2ceb867b7fd0"
+          },
+          "sha256": "9a6e10efc95c784e0d013fba8433636bf5f79889762a72f85c8d99d9c84df3b8",
+          "created_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "comparisons": [
+        {
+          "comparison_id": "intake04-2:comparison:source",
+          "intent_id": "intake04-2:intent",
+          "want_item_id": "intake04-2:goal",
+          "has_item_id": "intake04-2:has:source",
+          "outcome": "partial",
+          "explanation": "Supplied input contributes to type-checked execution path"
+        }
+      ],
+      "resolutions": [],
+      "operations": [
+        {
+          "operation_id": "connector.http.get/v1",
+          "name": "Read approved http text",
+          "handler_ref": "connector:http",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "additionalProperties": false,
+                "properties": {
+                  "grant_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "revision": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_id",
+                  "revision"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "deterministic": 0,
+          "version_no": 1,
+          "output_type_id": "text.raw/v1",
+          "validator_ref": "verifier",
+          "implementation_sha256": "6b6351bf0d8bf6e5da960e2e27d283391333949fcf482f09d846051443a3ce9a",
+          "verification_status": "verified"
+        },
+        {
+          "operation_id": "text.tokenize/v1",
+          "name": "Tokenize text",
+          "handler_ref": "local:tokenize",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "text.words/v1",
+          "validator_ref": "check_tokens",
+          "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+          "verification_status": "verified"
+        },
+        {
+          "operation_id": "words.count/v1",
+          "name": "Count words",
+          "handler_ref": "local:word_count",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "words": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "words"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "text.count/v1",
+          "validator_ref": "check_word_count",
+          "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+          "verification_status": "verified"
+        }
+      ],
+      "capability_ports": [
+        {
+          "operation_id": "connector.http.get/v1",
+          "port_name": "source",
+          "type_id": "connector.http.grant/v1"
+        },
+        {
+          "operation_id": "text.tokenize/v1",
+          "port_name": "text",
+          "type_id": "text.raw/v1"
+        },
+        {
+          "operation_id": "words.count/v1",
+          "port_name": "words",
+          "type_id": "text.words/v1"
+        }
+      ],
+      "outputs": [
+        {
+          "run_id": "intake04-2",
+          "output_name": "result",
+          "ticket_id": "intake04-2:t:s3"
+        }
+      ],
+      "event_high_water": 76,
+      "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+      "connector_observations": [
+        {
+          "observation_id": 2,
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s1",
+          "attempt_id": "intake04-2:attempt:s1",
+          "grant_id": "http_sample",
+          "revision": "890bef3205b4f5c7c309265e9b0e1b5079fc94367a47a9b163fa2ceb867b7fd0",
+          "kind": "http",
+          "status": "observed",
+          "byte_count": 33,
+          "body_sha256": "6baa2d25fa50081f31f29e46582dd41a971bfcc2948765e2a0d0aad97d59e3f9",
+          "http_status": 200,
+          "error": null,
+          "observed_at": "2026-12-03 21:13:18"
+        }
+      ],
+      "connector_grants": [
+        {
+          "grant_id": "http_sample",
+          "revision": "890bef3205b4f5c7c309265e9b0e1b5079fc94367a47a9b163fa2ceb867b7fd0",
+          "kind": "http",
+          "expected_sha256": null,
+          "max_bytes": 262144,
+          "approved_by": "demo-operator"
+        }
+      ]
+    }
+  },
+  "http_request_count": 1,
+  "revocation": {
+    "grant_id": "http_sample",
+    "reason": "Demo finished; permission withdrawn"
+  }
+}

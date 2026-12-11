@@ -1,0 +1,2499 @@
+{
+  "format": "pes/terminal-receipt/v2",
+  "workflow": "capability-plan/v1",
+  "run": {
+    "run_id": "report",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "completed",
+    "created_at": "2026-12-03 20:49:52",
+    "finished_at": "2026-12-03 20:49:52"
+  },
+  "output": {
+    "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents"
+  },
+  "stop_reason": null,
+  "intake": [
+    {
+      "message_id": "report:message",
+      "run_id": "report",
+      "ordinal": 1,
+      "role": "human",
+      "content": "Produce verified expense.report/v1",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "intent": [
+    {
+      "intent_id": "report:intent",
+      "run_id": "report",
+      "parent_intent_id": null,
+      "source_message_id": "report:message",
+      "category_id": null,
+      "parsed_goal": "Produce verified expense.report/v1",
+      "status": "validated",
+      "revision_no": 1,
+      "supersedes_id": null
+    }
+  ],
+  "requirements": [
+    {
+      "item_id": "report:goal",
+      "intent_id": "report:intent",
+      "kind": "want",
+      "description": "Declared plan outputs",
+      "value": {
+        "result": {
+          "step": "s6"
+        }
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "report:message"
+    },
+    {
+      "item_id": "report:has:source",
+      "intent_id": "report:intent",
+      "kind": "has",
+      "description": "source",
+      "value": {
+        "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+        "type": "expense.csv/v1"
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "report:message"
+    }
+  ],
+  "validation": [
+    {
+      "validation_id": "report:validation",
+      "intent_id": "report:intent",
+      "gate": "intake",
+      "check_name": "gate_decision",
+      "result": "pass",
+      "evidence": {
+        "reason": null
+      },
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "context": [
+    {
+      "context_id": "report:ctx:source",
+      "run_id": "report",
+      "object_id": "report:resource:source",
+      "snapshot": {
+        "authorization": "supplied for run",
+        "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+        "type": "expense.csv/v1"
+      },
+      "captured_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "report:fact:source",
+      "subject_id": "report:resource:source",
+      "predicate": "sha256",
+      "value": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+      "source_ref": "report:input:source",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "report:resource:source",
+      "resource_type": "data",
+      "locator": "report:input:source",
+      "purpose": "expense.csv/v1",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "report:pre:source",
+      "run_id": "report",
+      "description": "Supplied typed input",
+      "related_object_id": "report:resource:source",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "report:input:source",
+      "resolution_ref": null
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "report:plan",
+      "run_id": "report",
+      "intent_id": "report:intent",
+      "revision_no": 1,
+      "supersedes_id": null,
+      "status": "approved"
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:work",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Produce verified expense.report/v1",
+      "description": "Produce verified expense.report/v1"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "Normalize expenses",
+      "description": "Normalize expenses"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s3",
+      "ordinal": 3,
+      "kind": "action",
+      "label": "Count rows",
+      "description": "Count rows"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s5",
+      "ordinal": 4,
+      "kind": "action",
+      "label": "Group category totals",
+      "description": "Group category totals"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s6",
+      "ordinal": 5,
+      "kind": "action",
+      "label": "Render reconciled report",
+      "description": "Render reconciled report"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:work",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Produce verified expense.report/v1"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s1",
+      "parent_work_id": "report:work",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "Normalize expenses"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s3",
+      "parent_work_id": "report:work",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Count rows"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s5",
+      "parent_work_id": "report:work",
+      "depth": 1,
+      "path": "00000001/00000004",
+      "label": "Group category totals"
+    },
+    {
+      "plan_id": "report:plan",
+      "work_id": "report:w:s6",
+      "parent_work_id": "report:work",
+      "depth": 1,
+      "path": "00000001/00000005",
+      "label": "Render reconciled report"
+    }
+  ],
+  "dependencies": [
+    {
+      "scope": "work",
+      "context_id": "report:plan",
+      "predecessor_id": "report:w:s1",
+      "successor_id": "report:w:s3"
+    },
+    {
+      "scope": "work",
+      "context_id": "report:plan",
+      "predecessor_id": "report:w:s1",
+      "successor_id": "report:w:s5"
+    },
+    {
+      "scope": "work",
+      "context_id": "report:plan",
+      "predecessor_id": "report:w:s3",
+      "successor_id": "report:w:s6"
+    },
+    {
+      "scope": "work",
+      "context_id": "report:plan",
+      "predecessor_id": "report:w:s5",
+      "successor_id": "report:w:s6"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "report",
+      "predecessor_id": "report:t:s1",
+      "successor_id": "report:t:s3"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "report",
+      "predecessor_id": "report:t:s1",
+      "successor_id": "report:t:s5"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "report",
+      "predecessor_id": "report:t:s3",
+      "successor_id": "report:t:s6"
+    },
+    {
+      "scope": "ticket",
+      "context_id": "report",
+      "predecessor_id": "report:t:s5",
+      "successor_id": "report:t:s6"
+    }
+  ],
+  "graph": [
+    {
+      "from_id": "report:fact:source",
+      "to_id": "report:resource:source",
+      "relation": "describes",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:resource:source",
+      "to_id": "report:input:source",
+      "relation": "contains",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s1",
+      "to_id": "report:resource:source",
+      "relation": "uses",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s1",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s3",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s5",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s6",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s1",
+      "to_id": "report:w:s1",
+      "relation": "implements",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s1",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s3",
+      "to_id": "report:w:s3",
+      "relation": "implements",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s3",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s5",
+      "to_id": "report:w:s5",
+      "relation": "implements",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s5",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s6",
+      "to_id": "report:w:s6",
+      "relation": "implements",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s6",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:work",
+      "to_id": "report:w:s1",
+      "relation": "parent_of",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:work",
+      "to_id": "report:w:s3",
+      "relation": "parent_of",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:work",
+      "to_id": "report:w:s5",
+      "relation": "parent_of",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:work",
+      "to_id": "report:w:s6",
+      "relation": "parent_of",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s1",
+      "to_id": "report:w:s3",
+      "relation": "requires_work",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s1",
+      "to_id": "report:w:s5",
+      "relation": "requires_work",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s3",
+      "to_id": "report:w:s6",
+      "relation": "requires_work",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:w:s5",
+      "to_id": "report:w:s6",
+      "relation": "requires_work",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s1",
+      "to_id": "report:t:s3",
+      "relation": "requires_ticket",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s1",
+      "to_id": "report:t:s5",
+      "relation": "requires_ticket",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s3",
+      "to_id": "report:t:s6",
+      "relation": "requires_ticket",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:t:s5",
+      "to_id": "report:t:s6",
+      "relation": "requires_ticket",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:start",
+      "to_id": "report:n:s1",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:n:s1",
+      "to_id": "report:n:s3",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:n:s1",
+      "to_id": "report:n:s5",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:n:s3",
+      "to_id": "report:n:s6",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:n:s5",
+      "to_id": "report:n:s6",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    },
+    {
+      "from_id": "report:n:s6",
+      "to_id": "report:end",
+      "relation": "process_flow",
+      "context_run_id": "report"
+    }
+  ],
+  "routing": [
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:0",
+      "from_node_id": "report:start",
+      "from_name": "Start",
+      "to_node_id": "report:n:s1",
+      "to_name": "Normalize expenses",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:1",
+      "from_node_id": "report:n:s1",
+      "from_name": "Normalize expenses",
+      "to_node_id": "report:n:s3",
+      "to_name": "Count rows",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:2",
+      "from_node_id": "report:n:s1",
+      "from_name": "Normalize expenses",
+      "to_node_id": "report:n:s5",
+      "to_name": "Group category totals",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:3",
+      "from_node_id": "report:n:s3",
+      "from_name": "Count rows",
+      "to_node_id": "report:n:s6",
+      "to_name": "Render reconciled report",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:4",
+      "from_node_id": "report:n:s5",
+      "from_name": "Group category totals",
+      "to_node_id": "report:n:s6",
+      "to_name": "Render reconciled report",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "report:process",
+      "flow_id": "report:flow:5",
+      "from_node_id": "report:n:s6",
+      "from_name": "Render reconciled report",
+      "to_node_id": "report:end",
+      "to_name": "End",
+      "condition": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "report:t:s1",
+      "run_id": "report",
+      "plan_id": "report:plan",
+      "process_node_id": "report:n:s1",
+      "work_id": "report:w:s1",
+      "operation_id": "csv.normalize/v1",
+      "input": {
+        "csv": {
+          "artifact": "report:input:source"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+        "pure_local": true
+      },
+      "expected_output": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "report:t:s1",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "ticket_id": "report:t:s3",
+      "run_id": "report",
+      "plan_id": "report:plan",
+      "process_node_id": "report:n:s3",
+      "work_id": "report:w:s3",
+      "operation_id": "rows.count/v1",
+      "input": {
+        "rows": {
+          "ticket": "report:t:s1"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+        "pure_local": true
+      },
+      "expected_output": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "report:t:s3",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "ticket_id": "report:t:s5",
+      "run_id": "report",
+      "plan_id": "report:plan",
+      "process_node_id": "report:n:s5",
+      "work_id": "report:w:s5",
+      "operation_id": "rows.summary/v1",
+      "input": {
+        "rows": {
+          "ticket": "report:t:s1"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+        "pure_local": true
+      },
+      "expected_output": {
+        "additionalProperties": false,
+        "properties": {
+          "amount_cents_by_category": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "row_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "total_cents": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount_cents_by_category",
+          "row_count",
+          "total_cents"
+        ],
+        "type": "object"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "report:t:s5",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "ticket_id": "report:t:s6",
+      "run_id": "report",
+      "plan_id": "report:plan",
+      "process_node_id": "report:n:s6",
+      "work_id": "report:w:s6",
+      "operation_id": "summary.report/v1",
+      "input": {
+        "count": {
+          "ticket": "report:t:s3"
+        },
+        "summary": {
+          "ticket": "report:t:s5"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+        "pure_local": true
+      },
+      "expected_output": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "report:t:s6",
+      "current_state": "completed",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "report:t:s1:assignment",
+      "ticket_id": "report:t:s1",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    },
+    {
+      "assignment_id": "report:t:s3:assignment",
+      "ticket_id": "report:t:s3",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    },
+    {
+      "assignment_id": "report:t:s5:assignment",
+      "ticket_id": "report:t:s5",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    },
+    {
+      "assignment_id": "report:t:s6:assignment",
+      "ticket_id": "report:t:s6",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-03 20:49:52",
+      "received_at": "2026-12-03 20:49:52",
+      "status": "finished"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "report:attempt:s1",
+      "ticket_id": "report:t:s1",
+      "assignment_id": "report:t:s1:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": [
+        [
+          "Food",
+          1299
+        ],
+        [
+          "Tools",
+          2500
+        ],
+        [
+          "Food",
+          701
+        ],
+        [
+          "Tools",
+          -500
+        ]
+      ],
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "attempt_id": "report:attempt:s3",
+      "ticket_id": "report:t:s3",
+      "assignment_id": "report:t:s3:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": 4,
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "attempt_id": "report:attempt:s5",
+      "ticket_id": "report:t:s5",
+      "assignment_id": "report:t:s5:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": {
+        "amount_cents_by_category": {
+          "Food": 2000,
+          "Tools": 2000
+        },
+        "row_count": 4,
+        "total_cents": 4000
+      },
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    },
+    {
+      "attempt_id": "report:attempt:s6",
+      "ticket_id": "report:t:s6",
+      "assignment_id": "report:t:s6:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-03 20:49:52",
+      "finished_at": "2026-12-03 20:49:52",
+      "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    }
+  ],
+  "proof_requirements": [
+    {
+      "requirement_id": "report:t:s1:proof",
+      "ticket_id": "report:t:s1",
+      "description": "Reconcile each normalized row with source CSV",
+      "validator_ref": "check_normalize",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    },
+    {
+      "requirement_id": "report:t:s3:proof",
+      "ticket_id": "report:t:s3",
+      "description": "Independent iteration count",
+      "validator_ref": "check_count",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    },
+    {
+      "requirement_id": "report:t:s5:proof",
+      "ticket_id": "report:t:s5",
+      "description": "Independently reconcile groups and total",
+      "validator_ref": "check_summary",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    },
+    {
+      "requirement_id": "report:t:s6:proof",
+      "ticket_id": "report:t:s6",
+      "description": "Verify independent count, total and rendered category lines",
+      "validator_ref": "check_report",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    }
+  ],
+  "proof": [
+    {
+      "check_id": "report:t:s1:check",
+      "requirement_id": "report:t:s1:proof",
+      "attempt_id": "report:attempt:s1",
+      "evidence_id": "report:evidence:s1",
+      "result": "pass",
+      "validator_ref": "check_normalize",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    },
+    {
+      "check_id": "report:t:s3:check",
+      "requirement_id": "report:t:s3:proof",
+      "attempt_id": "report:attempt:s3",
+      "evidence_id": "report:evidence:s3",
+      "result": "pass",
+      "validator_ref": "check_count",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    },
+    {
+      "check_id": "report:t:s5:check",
+      "requirement_id": "report:t:s5:proof",
+      "attempt_id": "report:attempt:s5",
+      "evidence_id": "report:evidence:s5",
+      "result": "pass",
+      "validator_ref": "check_summary",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    },
+    {
+      "check_id": "report:t:s6:check",
+      "requirement_id": "report:t:s6:proof",
+      "attempt_id": "report:attempt:s6",
+      "evidence_id": "report:evidence:s6",
+      "result": "pass",
+      "validator_ref": "check_report",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "report:evidence:s1",
+      "attempt_id": "report:attempt:s1",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": [
+        [
+          "Food",
+          1299
+        ],
+        [
+          "Tools",
+          2500
+        ],
+        [
+          "Food",
+          701
+        ],
+        [
+          "Tools",
+          -500
+        ]
+      ],
+      "captured_at": "2026-12-03 20:49:52"
+    },
+    {
+      "evidence_id": "report:evidence:s3",
+      "attempt_id": "report:attempt:s3",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": 4,
+      "captured_at": "2026-12-03 20:49:52"
+    },
+    {
+      "evidence_id": "report:evidence:s5",
+      "attempt_id": "report:attempt:s5",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": {
+        "amount_cents_by_category": {
+          "Food": 2000,
+          "Tools": 2000
+        },
+        "row_count": 4,
+        "total_cents": 4000
+      },
+      "captured_at": "2026-12-03 20:49:52"
+    },
+    {
+      "evidence_id": "report:evidence:s6",
+      "attempt_id": "report:attempt:s6",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+      "captured_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 1,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "intake_received",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "fingerprint": "e16d0301e4fdec5390b8ce6823c5948a450b6c55ae56108e23c9d8ae7f8bb5f0",
+        "workflow": "capability-plan/v1"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 2,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "intake",
+        "subject": "report",
+        "to_state": "parsed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 3,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "parsed",
+        "subject": "report",
+        "to_state": "validated"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 4,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "validated",
+        "subject": "report",
+        "to_state": "planned"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 5,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "planned",
+        "subject": "report",
+        "to_state": "structured"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 6,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "structured",
+        "subject": "report",
+        "to_state": "ticketed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 7,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ticketed",
+        "subject": "report",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 8,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "report",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 9,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "report:t:s1",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 10,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "report:t:s1",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 11,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "report:t:s1",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 12,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "report:t:s1",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 13,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "report:t:s1",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 14,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "report:t:s1",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 15,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "report:t:s1",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 16,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "report:t:s1",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 17,
+      "run_id": "report",
+      "object_id": "report:t:s1",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "report:evidence:s1"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 18,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "report:t:s3",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 19,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "report:t:s3",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 20,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "report:t:s3",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 21,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "report:t:s3",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 22,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "report:t:s3",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 23,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "report:t:s3",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 24,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "report:t:s3",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 25,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "report:t:s3",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 26,
+      "run_id": "report",
+      "object_id": "report:t:s3",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "report:evidence:s3"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 27,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "report:t:s5",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 28,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "report:t:s5",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 29,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "report:t:s5",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 30,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "report:t:s5",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 31,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "report:t:s5",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 32,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "report:t:s5",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 33,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "report:t:s5",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 34,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "report:t:s5",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 35,
+      "run_id": "report",
+      "object_id": "report:t:s5",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "report:evidence:s5"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 36,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "report:t:s6",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 37,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "report:t:s6",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 38,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "report:t:s6",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 39,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "report:t:s6",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 40,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "report:t:s6",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 41,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "report:t:s6",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 42,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "report:t:s6",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 43,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "report:t:s6",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 44,
+      "run_id": "report",
+      "object_id": "report:t:s6",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "report:evidence:s6"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 45,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "report",
+        "to_state": "result"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 46,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "result",
+        "subject": "report",
+        "to_state": "proof_check"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    },
+    {
+      "event_id": 47,
+      "run_id": "report",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_check",
+        "subject": "report",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 1,
+      "event_id": 2,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 2,
+      "event_id": 3,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 3,
+      "event_id": 4,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 4,
+      "event_id": 5,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 5,
+      "event_id": 6,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 6,
+      "event_id": 7,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 7,
+      "event_id": 8,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 8,
+      "event_id": 9,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 9,
+      "event_id": 10,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 10,
+      "event_id": 11,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 11,
+      "event_id": 12,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 12,
+      "event_id": 13,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 13,
+      "event_id": 14,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 14,
+      "event_id": 15,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 15,
+      "event_id": 16,
+      "machine": "ticket",
+      "object_ref": "report:t:s1",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 16,
+      "event_id": 18,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 17,
+      "event_id": 19,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 18,
+      "event_id": 20,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 19,
+      "event_id": 21,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 20,
+      "event_id": 22,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 21,
+      "event_id": 23,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 22,
+      "event_id": 24,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 23,
+      "event_id": 25,
+      "machine": "ticket",
+      "object_ref": "report:t:s3",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 24,
+      "event_id": 27,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 25,
+      "event_id": 28,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 26,
+      "event_id": 29,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 27,
+      "event_id": 30,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 28,
+      "event_id": 31,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 29,
+      "event_id": 32,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 30,
+      "event_id": 33,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 31,
+      "event_id": 34,
+      "machine": "ticket",
+      "object_ref": "report:t:s5",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 32,
+      "event_id": 36,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 33,
+      "event_id": 37,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 34,
+      "event_id": 38,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 35,
+      "event_id": 39,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 36,
+      "event_id": 40,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 37,
+      "event_id": 41,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 38,
+      "event_id": 42,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 39,
+      "event_id": 43,
+      "machine": "ticket",
+      "object_ref": "report:t:s6",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 40,
+      "event_id": 45,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "executing",
+      "to_state": "result"
+    },
+    {
+      "transition_id": 41,
+      "event_id": 46,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "result",
+      "to_state": "proof_check"
+    },
+    {
+      "transition_id": 42,
+      "event_id": 47,
+      "machine": "run",
+      "object_ref": "report",
+      "from_state": "proof_check",
+      "to_state": "completed"
+    }
+  ],
+  "state_updates": [
+    {
+      "update_id": "report:t:s1:state",
+      "event_id": 17,
+      "target_id": "report:t:s1",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": [
+        [
+          "Food",
+          1299
+        ],
+        [
+          "Tools",
+          2500
+        ],
+        [
+          "Food",
+          701
+        ],
+        [
+          "Tools",
+          -500
+        ]
+      ],
+      "applied_at": "2026-12-03 20:49:52"
+    },
+    {
+      "update_id": "report:t:s3:state",
+      "event_id": 26,
+      "target_id": "report:t:s3",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": 4,
+      "applied_at": "2026-12-03 20:49:52"
+    },
+    {
+      "update_id": "report:t:s5:state",
+      "event_id": 35,
+      "target_id": "report:t:s5",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": {
+        "amount_cents_by_category": {
+          "Food": 2000,
+          "Tools": 2000
+        },
+        "row_count": 4,
+        "total_cents": 4000
+      },
+      "applied_at": "2026-12-03 20:49:52"
+    },
+    {
+      "update_id": "report:t:s6:state",
+      "event_id": 44,
+      "target_id": "report:t:s6",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+      "applied_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "failures": [],
+  "proposal": [
+    {
+      "run_id": "report",
+      "proposal": {
+        "format": "pes/plan/v1",
+        "inputs": {
+          "source": {
+            "type": "expense.csv/v1",
+            "value": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n"
+          }
+        },
+        "intent": "Produce verified expense.report/v1",
+        "outputs": {
+          "result": {
+            "step": "s6"
+          }
+        },
+        "steps": [
+          {
+            "bindings": {
+              "csv": {
+                "input": "source"
+              }
+            },
+            "id": "s1",
+            "operation": "csv.normalize/v1"
+          },
+          {
+            "bindings": {
+              "rows": {
+                "step": "s1"
+              }
+            },
+            "id": "s3",
+            "operation": "rows.count/v1"
+          },
+          {
+            "bindings": {
+              "rows": {
+                "step": "s1"
+              }
+            },
+            "id": "s5",
+            "operation": "rows.summary/v1"
+          },
+          {
+            "bindings": {
+              "count": {
+                "step": "s3"
+              },
+              "summary": {
+                "step": "s5"
+              }
+            },
+            "id": "s6",
+            "operation": "summary.report/v1"
+          }
+        ]
+      },
+      "fingerprint": "e16d0301e4fdec5390b8ce6823c5948a450b6c55ae56108e23c9d8ae7f8bb5f0"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "report:attempt:s1",
+      "object_type": "attempt",
+      "run_id": "report",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:attempt:s3",
+      "object_type": "attempt",
+      "run_id": "report",
+      "label": "Count rows",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:attempt:s5",
+      "object_type": "attempt",
+      "run_id": "report",
+      "label": "Group category totals",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:attempt:s6",
+      "object_type": "attempt",
+      "run_id": "report",
+      "label": "Render reconciled report",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:end",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "End",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:evidence:s1",
+      "object_type": "evidence",
+      "run_id": "report",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:evidence:s3",
+      "object_type": "evidence",
+      "run_id": "report",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:evidence:s5",
+      "object_type": "evidence",
+      "run_id": "report",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:evidence:s6",
+      "object_type": "evidence",
+      "run_id": "report",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:fact:source",
+      "object_type": "fact",
+      "run_id": "report",
+      "label": "source fingerprint",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:input:source",
+      "object_type": "artifact",
+      "run_id": "report",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:intent",
+      "object_type": "intent",
+      "run_id": "report",
+      "label": "Produce verified expense.report/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:n:s1",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:n:s3",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "Count rows",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:n:s5",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "Group category totals",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:n:s6",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "Render reconciled report",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:plan",
+      "object_type": "plan",
+      "run_id": "report",
+      "label": "Produce verified expense.report/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:process",
+      "object_type": "process",
+      "run_id": "report",
+      "label": "Dependency DAG projection",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:resource:source",
+      "object_type": "resource",
+      "run_id": "report",
+      "label": "source",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:start",
+      "object_type": "process_node",
+      "run_id": "report",
+      "label": "Start",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:t:s1",
+      "object_type": "ticket",
+      "run_id": "report",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:t:s3",
+      "object_type": "ticket",
+      "run_id": "report",
+      "label": "Count rows",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:t:s5",
+      "object_type": "ticket",
+      "run_id": "report",
+      "label": "Group category totals",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:t:s6",
+      "object_type": "ticket",
+      "run_id": "report",
+      "label": "Render reconciled report",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:w:s1",
+      "object_type": "work_item",
+      "run_id": "report",
+      "label": "Normalize expenses",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:w:s3",
+      "object_type": "work_item",
+      "run_id": "report",
+      "label": "Count rows",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:w:s5",
+      "object_type": "work_item",
+      "run_id": "report",
+      "label": "Group category totals",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:w:s6",
+      "object_type": "work_item",
+      "run_id": "report",
+      "label": "Render reconciled report",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    },
+    {
+      "object_id": "report:work",
+      "object_type": "work_item",
+      "run_id": "report",
+      "label": "Produce verified expense.report/v1",
+      "location": null,
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "report:input:source",
+      "media_type": "application/json",
+      "locator": null,
+      "content": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n",
+      "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+      "created_at": "2026-12-03 20:49:52"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "report:comparison:source",
+      "intent_id": "report:intent",
+      "want_item_id": "report:goal",
+      "has_item_id": "report:has:source",
+      "outcome": "partial",
+      "explanation": "Supplied input contributes to type-checked execution path"
+    }
+  ],
+  "resolutions": [],
+  "operations": [
+    {
+      "operation_id": "csv.normalize/v1",
+      "name": "Normalize expenses",
+      "handler_ref": "local:normalize",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "csv": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "csv"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.rows/v1",
+      "validator_ref": "check_normalize",
+      "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+      "verification_status": "verified"
+    },
+    {
+      "operation_id": "rows.count/v1",
+      "name": "Count rows",
+      "handler_ref": "local:count",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.count/v1",
+      "validator_ref": "check_count",
+      "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+      "verification_status": "verified"
+    },
+    {
+      "operation_id": "rows.summary/v1",
+      "name": "Group category totals",
+      "handler_ref": "local:summarize",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "rows": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount_cents_by_category": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "row_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "total_cents": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount_cents_by_category",
+          "row_count",
+          "total_cents"
+        ],
+        "type": "object"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.summary/v1",
+      "validator_ref": "check_summary",
+      "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+      "verification_status": "verified"
+    },
+    {
+      "operation_id": "summary.report/v1",
+      "name": "Render reconciled report",
+      "handler_ref": "local:report",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "summary": {
+            "additionalProperties": false,
+            "properties": {
+              "amount_cents_by_category": {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              "row_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total_cents": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "amount_cents_by_category",
+              "row_count",
+              "total_cents"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "count",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "expense.report/v1",
+      "validator_ref": "check_report",
+      "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+      "verification_status": "verified"
+    }
+  ],
+  "capability_ports": [
+    {
+      "operation_id": "csv.normalize/v1",
+      "port_name": "csv",
+      "type_id": "expense.csv/v1"
+    },
+    {
+      "operation_id": "rows.count/v1",
+      "port_name": "rows",
+      "type_id": "expense.rows/v1"
+    },
+    {
+      "operation_id": "rows.summary/v1",
+      "port_name": "rows",
+      "type_id": "expense.rows/v1"
+    },
+    {
+      "operation_id": "summary.report/v1",
+      "port_name": "count",
+      "type_id": "expense.count/v1"
+    },
+    {
+      "operation_id": "summary.report/v1",
+      "port_name": "summary",
+      "type_id": "expense.summary/v1"
+    }
+  ],
+  "outputs": [
+    {
+      "run_id": "report",
+      "output_name": "result",
+      "ticket_id": "report:t:s6"
+    }
+  ],
+  "event_high_water": 47,
+  "scope": "local typed DAG; sequential scheduler; no external side effects"
+}

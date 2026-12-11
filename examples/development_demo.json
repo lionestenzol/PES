@@ -1,0 +1,4055 @@
+{
+  "scope": "Synthetic fixtures; programmatic approvals; no source changes",
+  "before": {
+    "audit_id": "audit-df8ca99ab62444398756a6859b87ccb2",
+    "report_sha256": "0e851d984d8defa717b4c29e69eda97090f7df20930296f60d79a19c7edde301",
+    "format": "pes/development-audit/v1",
+    "policy": "verify-implementation-map/v1",
+    "source_snapshot": {
+      "build.py": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+      "build_connectivity.py": "2c144b54cdfc5f37666de43b7f77ca61ab66e1b27981809871f70d31f96456a2",
+      "build_development.py": "7c605d3a8a5b446c15a2b195a89e492368113a2337ad56390739960b1d373b6f",
+      "build_experience.py": "31af381a96ea8392fd00e6417d7390d3e1fddf09206e599b9db20a9e4aff2fdf",
+      "build_intelligence.py": "5b1bd7e6fdaf7906974281aa7b1e68b41a3de60230213c044daef7ead135cf10",
+      "build_resilience.py": "f108a8c43698496d0e35e90b7082147cb263714914498cc2171a3d27f0cec967",
+      "build_runtime.py": "f5a637711a44b6c1552ea2df550a85ca094099e4a48716eef1fdf2b81261a264",
+      "capabilities.py": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "connectivity.py": "5254e2a27181a459185f468db62dada83ed364d208b7064fb514b97734166831",
+      "demo_connectivity.py": "17c90a2edab9da24850a5afdc67752b21e4954e632c7e35e4f18fc8a3c39d13b",
+      "demo_development.py": "79645a47fc352010540a81271a6703f8e856c7c738a5d02b96df004d6d4f6d42",
+      "demo_experience.py": "5e01df6c36e330ec3ca3eae77898ce6b680b797765a62c96cadc57f4b6045b07",
+      "demo_intelligence.py": "9013af2cabe0acf77a263f314ddd6078dca12da96fbe334e3757a07f564fc9bb",
+      "demo_resilience.py": "c2cccd216671bf43506d734ec34042743327a23f640607ad5ba0b1902bb5751e",
+      "demo_runtime.py": "2d1f8d98c8b796f04e13c0202e8de8ff97563bb7e899a06d7dd24d2d7ecde33c",
+      "development.py": "034ad66d1e253b175424692f4c9711a5cd6f2a18499b9ad350519719aaddc9cc",
+      "experience.py": "7f979122ccb18f88e45ef6b7801fb40a028cbb1aa92a0afe84934cfce893f5f3",
+      "index_code.py": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "intelligence.py": "8be87fd0bb45eb3fd537c28b2c2302b427f555c234c23b678979671573a196b9",
+      "migrations/002_capabilities.sql": "230b92d913d3386ae0a3600da71d7f37134cab3d53da4a661586f3bc52999ed7",
+      "migrations/003_code_inventory.sql": "f7a068f26bb4c5a3572b991269e933c1e6af548dfb8ef21a360726fbeb094d62",
+      "migrations/004_intelligence.sql": "34ac9c925cb02295ffde2bad552fd48e07d3b8b859251fb2b2b963cff1660263",
+      "migrations/005_connectivity.sql": "7874148417819e1e1fe908b3ce293fc90560906b6f40eb392a408c7a5afaeaf4",
+      "migrations/006_experience.sql": "a66b41da48efa5f4b1a2b60b89b681b2b28918ad6577e5bc03382b1d68dbb426",
+      "migrations/007_resilience.sql": "acadf58927dd1ec05f1208c949ae5aceace52847f6c886d44654887e927bb904",
+      "migrations/008_development.sql": "6623be5e91eced339b5b363a54937b4070c7e93bae832936edf599bcf44164c8",
+      "pes.py": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "pes_next.py": "3d3937b298413579eb1d136e6f774a0f34ba2e75b9e0622aba033287db4d0615",
+      "resilience.py": "a1388c96cd90787fa668911a96751c783240641f8769026eb6622cbc628ab6f2",
+      "test_capability_runtime.py": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "test_connectivity.py": "5237546766de742036f38091de556bf20d06a505bec6878b32fb18393ac9ed2c",
+      "test_development.py": "f4a010e3c078302cc6785086e6e040a76c164077decbf4b46a8a841ce08c9b6d",
+      "test_experience.py": "0c3f37a1cb8622aac73806b159315cd20804d7e1721cf0038fe88aed7e668178",
+      "test_intelligence.py": "aa0ecf72c299faeab0b146175a5a9f3e18eed87e49b4c5fc00473264e56059b2",
+      "test_resilience.py": "70884cde3c8635e3fc434d3b298a7bb8dc459ad4db94559e580e85f0f47861c6",
+      "test_runtime.py": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "test_schema.py": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861"
+    },
+    "scan_id": "13a918beef484424a4927059c4f9e50b",
+    "symbol_count": 380,
+    "scan_errors": [],
+    "scan_truncated": false,
+    "components": [
+      {
+        "component_id": "PES-V2-DRAFT-01:0",
+        "code": "0",
+        "name": "System and prompt architecture",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.1",
+        "code": "0.1",
+        "name": "Master prompt architecture",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.10",
+        "code": "0.10",
+        "name": "Prompt transitions",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.11",
+        "code": "0.11",
+        "name": "Prompt rules",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.12",
+        "code": "0.12",
+        "name": "Prompt gates",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.13",
+        "code": "0.13",
+        "name": "Prompt failure paths",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.14",
+        "code": "0.14",
+        "name": "Complete A to Z prompt coverage",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.2",
+        "code": "0.2",
+        "name": "Macro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.3",
+        "code": "0.3",
+        "name": "Micro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.4",
+        "code": "0.4",
+        "name": "Prompt index",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.5",
+        "code": "0.5",
+        "name": "Prompt hierarchy",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.6",
+        "code": "0.6",
+        "name": "Prompt-to-component relationships",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.7",
+        "code": "0.7",
+        "name": "Prompt-to-ticket relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.8",
+        "code": "0.8",
+        "name": "Prompt inputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.9",
+        "code": "0.9",
+        "name": "Prompt outputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1",
+        "code": "1",
+        "name": "Intake and validation",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.1",
+        "code": "1.1",
+        "name": "Conversational script",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.2",
+        "code": "1.2",
+        "name": "Intention parsing",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.3",
+        "code": "1.3",
+        "name": "Intent sorting and binning",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.4",
+        "code": "1.4",
+        "name": "What the person has",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.5",
+        "code": "1.5",
+        "name": "What the person wants",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.6",
+        "code": "1.6",
+        "name": "Intent to has relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.7",
+        "code": "1.7",
+        "name": "Validation gate",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2",
+        "code": "2",
+        "name": "Knowledge and resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.1",
+        "code": "2.1",
+        "name": "Knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.2",
+        "code": "2.2",
+        "name": "Resources",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.3",
+        "code": "2.3",
+        "name": "Resource mapping",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.4",
+        "code": "2.4",
+        "name": "Knowledge graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.5",
+        "code": "2.5",
+        "name": "Resource graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.6",
+        "code": "2.6",
+        "name": "Knowledge to resource relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.7",
+        "code": "2.7",
+        "name": "Dependency discovery",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3",
+        "code": "3",
+        "name": "Execution pipeline and structural evolution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.1",
+        "code": "3.1",
+        "name": "List",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.10",
+        "code": "3.10",
+        "name": "Ticket lifecycle",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.11",
+        "code": "3.11",
+        "name": "Middle Box execution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.12",
+        "code": "3.12",
+        "name": "Logs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.13",
+        "code": "3.13",
+        "name": "Proof",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.14",
+        "code": "3.14",
+        "name": "Update",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.15",
+        "code": "3.15",
+        "name": "Failure and troubleshooting",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.16",
+        "code": "3.16",
+        "name": "JSON payload",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.2",
+        "code": "3.2",
+        "name": "Tree",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.3",
+        "code": "3.3",
+        "name": "Dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.4",
+        "code": "3.4",
+        "name": "Dependency graph",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.5",
+        "code": "3.5",
+        "name": "Graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.6",
+        "code": "3.6",
+        "name": "BPMN",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.7",
+        "code": "3.7",
+        "name": "Ticket generation",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.8",
+        "code": "3.8",
+        "name": "Ticket",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.9",
+        "code": "3.9",
+        "name": "Ticket routing",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4",
+        "code": "4",
+        "name": "System-wide connections",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.1",
+        "code": "4.1",
+        "name": "Component identity",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.10",
+        "code": "4.10",
+        "name": "Update to resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.11",
+        "code": "4.11",
+        "name": "Update to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.12",
+        "code": "4.12",
+        "name": "Update to state",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.13",
+        "code": "4.13",
+        "name": "State to dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.14",
+        "code": "4.14",
+        "name": "Dependencies to next work",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.15",
+        "code": "4.15",
+        "name": "Failure to new ticket to intake",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.16",
+        "code": "4.16",
+        "name": "Execution lifecycle to JSON payload",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.17",
+        "code": "4.17",
+        "name": "JSON payload to audit record",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.18",
+        "code": "4.18",
+        "name": "JSON payload to final output",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.2",
+        "code": "4.2",
+        "name": "Component relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.3",
+        "code": "4.3",
+        "name": "Component location",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.4",
+        "code": "4.4",
+        "name": "Component connections",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.5",
+        "code": "4.5",
+        "name": "Ticket to dependency",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.6",
+        "code": "4.6",
+        "name": "Ticket to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.7",
+        "code": "4.7",
+        "name": "Ticket to log",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.8",
+        "code": "4.8",
+        "name": "Log to update",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.9",
+        "code": "4.9",
+        "name": "Update to knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:DB",
+        "code": "DB",
+        "name": "Canonical database",
+        "origin": "agreed_direction",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:ROOT",
+        "code": "ROOT",
+        "name": "PES V2",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      }
+    ],
+    "findings": [
+      {
+        "operation": "csv.normalize/v1",
+        "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:b950cdd7cb6fef29fc342c83fdb1cb5e1c0b544f984432bc6815b0b9ceb6936d",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:normalize",
+            "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863"
+          },
+          {
+            "ref_id": "devmap:8f7edacbef8be770c9f9e04892607242586b2794495004f65c62e5b4d079cbab",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_normalize",
+            "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863"
+          }
+        ]
+      },
+      {
+        "operation": "rows.categories/v1",
+        "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:4e8592fa4668ca6b536df1170d730248446b6ca54ab40fdfdbee076234e169d4",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:categories",
+            "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b"
+          },
+          {
+            "ref_id": "devmap:adf78f4a173350628b3925aa3806ff0fb8ae320961a44de28f1f11ecc57cfca8",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_categories",
+            "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b"
+          }
+        ]
+      },
+      {
+        "operation": "rows.count/v1",
+        "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:d2eb63f970afabe36182dbc1b1389c926d461bea4c8d00803859d43cb4847d66",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:count",
+            "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8"
+          },
+          {
+            "ref_id": "devmap:826c72738a57f2dc62a60f0418bf388c9a5b92515a48cd14d52f2ba0150f9f19",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_count",
+            "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8"
+          }
+        ]
+      },
+      {
+        "operation": "rows.net/v1",
+        "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:32772c08bdb118264ea3b2c9ddaf60095e8461a48039bff8548aac05916e5ac8",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:net",
+            "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae"
+          },
+          {
+            "ref_id": "devmap:bc2191ff95d393b2813eeb89e04d955dcf2d90c3b458d4c2fe37885aef899e65",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_net",
+            "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae"
+          }
+        ]
+      },
+      {
+        "operation": "rows.summary/v1",
+        "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:0ae0ee20b4b214e088f6bfec56ac55a222081696b42ba63c557b46b7c35931b4",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:summarize",
+            "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a"
+          },
+          {
+            "ref_id": "devmap:f4a04af02fd48dec0c13a0d1bbc422536f16f945d096b7ddd488a010b9205387",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_summary",
+            "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a"
+          }
+        ]
+      },
+      {
+        "operation": "summary.report/v1",
+        "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:72da06cfb93029e05af6602ab011819c97950034a5c775939926e5c4b169a882",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:report",
+            "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4"
+          },
+          {
+            "ref_id": "devmap:54327f91f9b39baeb575fcc937ac45cdc83cbaac1c4b7e50fff07f693bc55380",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_report",
+            "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4"
+          }
+        ]
+      },
+      {
+        "operation": "text.tokenize/v1",
+        "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:80953899092a98a3d9fa8ac6a7e879a15dd347bcfa4ba5fd06875930e71987d6",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:tokenize",
+            "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5"
+          },
+          {
+            "ref_id": "devmap:bba3e76f0fd4fc163ac5d7703a2a4006c663e9e876b5c89085549449c8e3e618",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_tokens",
+            "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5"
+          }
+        ]
+      },
+      {
+        "operation": "words.count/v1",
+        "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:03f4d624f8cead464802aa3288696274ae6c0c72bb40c7e3042cfe512ee7bf59",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:word_count",
+            "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc"
+          },
+          {
+            "ref_id": "devmap:6cbe792dd1864832e7ebb32db6f5fe816fbef6da94dc30f258bf7d6f5963c382",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_word_count",
+            "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc"
+          }
+        ]
+      },
+      {
+        "operation": "words.frequency/v1",
+        "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:aa8bfa655d13f8f53ae6588dadb2f135a4881bfeecdd2b16337bac429982f2e1",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:frequency",
+            "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3"
+          },
+          {
+            "ref_id": "devmap:361a0e3cc09a12f789a6a75eec63b2828493402ad44640019ca91f0162d81160",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_frequency",
+            "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3"
+          }
+        ]
+      }
+    ],
+    "scope": "Missing current handler/verifier mappings for approved local operations; absence of a reference is not proof of absent implementation."
+  },
+  "receipts": [
+    {
+      "format": "pes/terminal-receipt/v2",
+      "workflow": "capability-plan/v1",
+      "run": {
+        "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+        "version_id": "PES-V2-DRAFT-01",
+        "parent_run_id": null,
+        "status": "completed",
+        "created_at": "2026-12-04 21:33:41",
+        "finished_at": "2026-12-04 21:33:41"
+      },
+      "output": {
+        "result": 3
+      },
+      "stop_reason": null,
+      "intake": [
+        {
+          "message_id": "verify-2d07df7d03f4801e822da65cea36f8d2:message",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "ordinal": 1,
+          "role": "human",
+          "content": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "intent": [
+        {
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "parent_intent_id": null,
+          "source_message_id": "verify-2d07df7d03f4801e822da65cea36f8d2:message",
+          "category_id": null,
+          "parsed_goal": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "status": "validated",
+          "revision_no": 1,
+          "supersedes_id": null
+        }
+      ],
+      "requirements": [
+        {
+          "item_id": "verify-2d07df7d03f4801e822da65cea36f8d2:goal",
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "kind": "want",
+          "description": "Declared plan outputs",
+          "value": {
+            "result": {
+              "step": "verify"
+            }
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "verify-2d07df7d03f4801e822da65cea36f8d2:message"
+        },
+        {
+          "item_id": "verify-2d07df7d03f4801e822da65cea36f8d2:has:words",
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "kind": "has",
+          "description": "words",
+          "value": {
+            "sha256": "5f568d8cb17576c622494314aa2a3b303da7bafa362a9f51d1ce4a92a66a168a",
+            "type": "text.words/v1"
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "verify-2d07df7d03f4801e822da65cea36f8d2:message"
+        }
+      ],
+      "validation": [
+        {
+          "validation_id": "verify-2d07df7d03f4801e822da65cea36f8d2:validation",
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "gate": "intake",
+          "check_name": "gate_decision",
+          "result": "pass",
+          "evidence": {
+            "reason": null
+          },
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "context": [
+        {
+          "context_id": "verify-2d07df7d03f4801e822da65cea36f8d2:ctx:words",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "snapshot": {
+            "authorization": "supplied for run",
+            "sha256": "5f568d8cb17576c622494314aa2a3b303da7bafa362a9f51d1ce4a92a66a168a",
+            "type": "text.words/v1"
+          },
+          "captured_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact_id": "verify-2d07df7d03f4801e822da65cea36f8d2:fact:words",
+          "subject_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "predicate": "sha256",
+          "value": "5f568d8cb17576c622494314aa2a3b303da7bafa362a9f51d1ce4a92a66a168a",
+          "source_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "epistemic_status": "verified",
+          "supersedes_id": null,
+          "observed_at": null,
+          "recorded_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "resource_type": "data",
+          "locator": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "purpose": "text.words/v1",
+          "availability": "available",
+          "authorization": "authorized",
+          "credential_ref": null,
+          "checked_at": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "prerequisite_id": "verify-2d07df7d03f4801e822da65cea36f8d2:pre:words",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "description": "Supplied typed input",
+          "related_object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "required": 1,
+          "status": "satisfied",
+          "source_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "resolution_ref": null
+        }
+      ],
+      "plans": [
+        {
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "revision_no": 1,
+          "supersedes_id": null,
+          "status": "approved"
+        }
+      ],
+      "list": [
+        {
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:work",
+          "ordinal": 1,
+          "kind": "group",
+          "label": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "description": "Verify installed PES capability words.count/v1 against its synthetic fixture"
+        },
+        {
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "ordinal": 2,
+          "kind": "action",
+          "label": "Count words",
+          "description": "Count words"
+        }
+      ],
+      "tree": [
+        {
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:work",
+          "parent_work_id": null,
+          "depth": 0,
+          "path": "00000001",
+          "label": "Verify installed PES capability words.count/v1 against its synthetic fixture"
+        },
+        {
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "parent_work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:work",
+          "depth": 1,
+          "path": "00000001/00000002",
+          "label": "Count words"
+        }
+      ],
+      "dependencies": [],
+      "graph": [
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:fact:words",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "relation": "describes",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "relation": "contains",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "relation": "uses",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "relation": "implements",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:work",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "relation": "parent_of",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:start",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "relation": "process_flow",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        },
+        {
+          "from_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "to_id": "verify-2d07df7d03f4801e822da65cea36f8d2:end",
+          "relation": "process_flow",
+          "context_run_id": "verify-2d07df7d03f4801e822da65cea36f8d2"
+        }
+      ],
+      "routing": [
+        {
+          "process_id": "verify-2d07df7d03f4801e822da65cea36f8d2:process",
+          "flow_id": "verify-2d07df7d03f4801e822da65cea36f8d2:flow:0",
+          "from_node_id": "verify-2d07df7d03f4801e822da65cea36f8d2:start",
+          "from_name": "Start",
+          "to_node_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "to_name": "Count words",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "verify-2d07df7d03f4801e822da65cea36f8d2:process",
+          "flow_id": "verify-2d07df7d03f4801e822da65cea36f8d2:flow:1",
+          "from_node_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "from_name": "Count words",
+          "to_node_id": "verify-2d07df7d03f4801e822da65cea36f8d2:end",
+          "to_name": "End",
+          "condition": null,
+          "is_default": 0
+        }
+      ],
+      "tickets": [
+        {
+          "ticket_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "plan_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "process_node_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "work_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "operation_id": "words.count/v1",
+          "input": {
+            "words": {
+              "artifact": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+            "pure_local": true
+          },
+          "expected_output": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "current_state": "completed",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "assignments": [
+        {
+          "assignment_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:assignment",
+          "ticket_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-04 21:33:41",
+          "received_at": "2026-12-04 21:33:41",
+          "status": "finished"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "verify-2d07df7d03f4801e822da65cea36f8d2:attempt:verify",
+          "ticket_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "assignment_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-04 21:33:41",
+          "finished_at": "2026-12-04 21:33:41",
+          "result": 3,
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        }
+      ],
+      "proof_requirements": [
+        {
+          "requirement_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:proof",
+          "ticket_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "description": "Independent iteration count",
+          "validator_ref": "check_word_count",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        }
+      ],
+      "proof": [
+        {
+          "check_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:check",
+          "requirement_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:proof",
+          "attempt_id": "verify-2d07df7d03f4801e822da65cea36f8d2:attempt:verify",
+          "evidence_id": "verify-2d07df7d03f4801e822da65cea36f8d2:evidence:verify",
+          "result": "pass",
+          "validator_ref": "check_word_count",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "verify-2d07df7d03f4801e822da65cea36f8d2:evidence:verify",
+          "attempt_id": "verify-2d07df7d03f4801e822da65cea36f8d2:attempt:verify",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": 3,
+          "captured_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "intake_received",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "fingerprint": "97e34dedcc394f0365e0df57b4b52f10df95cd868580b374f2629fbdfbc57efc",
+            "workflow": "capability-plan/v1"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 2,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "intake",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "parsed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 3,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "development_verification",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "proposal_id": "dev-2d07df7d03f4801e822da65cea36f8d2",
+            "review_sha256": "2d07df7d03f4801e822da65cea36f8d224ffaef36684214a570654ad60f16e0e"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 4,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "parsed",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "validated"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 5,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "validated",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "planned"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 6,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "planned",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "structured"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 7,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "structured",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "ticketed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 8,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ticketed",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 9,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 10,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 11,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 12,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 13,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 14,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 15,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 16,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 17,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 18,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "verify-2d07df7d03f4801e822da65cea36f8d2:evidence:verify"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 19,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "result"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 20,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "result",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "proof_check"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 21,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_check",
+            "subject": "verify-2d07df7d03f4801e822da65cea36f8d2",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 22,
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "object_id": null,
+          "event_type": "development_applied",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "proposal_id": "dev-2d07df7d03f4801e822da65cea36f8d2",
+            "reason": "Fixture and proof passed",
+            "refs": [
+              "devmap:03f4d624f8cead464802aa3288696274ae6c0c72bb40c7e3042cfe512ee7bf59",
+              "devmap:6cbe792dd1864832e7ebb32db6f5fe816fbef6da94dc30f258bf7d6f5963c382"
+            ]
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": 1,
+          "event_id": 2,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "intake",
+          "to_state": "parsed"
+        },
+        {
+          "transition_id": 2,
+          "event_id": 4,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "parsed",
+          "to_state": "validated"
+        },
+        {
+          "transition_id": 3,
+          "event_id": 5,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "validated",
+          "to_state": "planned"
+        },
+        {
+          "transition_id": 4,
+          "event_id": 6,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "planned",
+          "to_state": "structured"
+        },
+        {
+          "transition_id": 5,
+          "event_id": 7,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "structured",
+          "to_state": "ticketed"
+        },
+        {
+          "transition_id": 6,
+          "event_id": 8,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "ticketed",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 7,
+          "event_id": 9,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "ready",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 8,
+          "event_id": 10,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 9,
+          "event_id": 11,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 10,
+          "event_id": 12,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 11,
+          "event_id": 13,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 12,
+          "event_id": 14,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 13,
+          "event_id": 15,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 14,
+          "event_id": 16,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 15,
+          "event_id": 17,
+          "machine": "ticket",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 16,
+          "event_id": 19,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "executing",
+          "to_state": "result"
+        },
+        {
+          "transition_id": 17,
+          "event_id": 20,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "result",
+          "to_state": "proof_check"
+        },
+        {
+          "transition_id": 18,
+          "event_id": 21,
+          "machine": "run",
+          "object_ref": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "from_state": "proof_check",
+          "to_state": "completed"
+        }
+      ],
+      "state_updates": [
+        {
+          "update_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify:state",
+          "event_id": 18,
+          "target_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": 3,
+          "applied_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "failures": [],
+      "proposal": [
+        {
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "proposal": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "words": {
+                "type": "text.words/v1",
+                "value": [
+                  "alpha",
+                  "beta",
+                  "alpha"
+                ]
+              }
+            },
+            "intent": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+            "outputs": {
+              "result": {
+                "step": "verify"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "words": {
+                    "input": "words"
+                  }
+                },
+                "id": "verify",
+                "operation": "words.count/v1"
+              }
+            ]
+          },
+          "fingerprint": "97e34dedcc394f0365e0df57b4b52f10df95cd868580b374f2629fbdfbc57efc"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:attempt:verify",
+          "object_type": "attempt",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:end",
+          "object_type": "process_node",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "End",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:evidence:verify",
+          "object_type": "evidence",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:fact:words",
+          "object_type": "fact",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "words fingerprint",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "object_type": "artifact",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "object_type": "intent",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:n:verify",
+          "object_type": "process_node",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:plan",
+          "object_type": "plan",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:process",
+          "object_type": "process",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Dependency DAG projection",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:resource:words",
+          "object_type": "resource",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:start",
+          "object_type": "process_node",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Start",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify",
+          "object_type": "ticket",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:w:verify",
+          "object_type": "work_item",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Count words",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-2d07df7d03f4801e822da65cea36f8d2:work",
+          "object_type": "work_item",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "label": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "verify-2d07df7d03f4801e822da65cea36f8d2:input:words",
+          "media_type": "application/json",
+          "locator": null,
+          "content": [
+            "alpha",
+            "beta",
+            "alpha"
+          ],
+          "sha256": "5f568d8cb17576c622494314aa2a3b303da7bafa362a9f51d1ce4a92a66a168a",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "comparisons": [
+        {
+          "comparison_id": "verify-2d07df7d03f4801e822da65cea36f8d2:comparison:words",
+          "intent_id": "verify-2d07df7d03f4801e822da65cea36f8d2:intent",
+          "want_item_id": "verify-2d07df7d03f4801e822da65cea36f8d2:goal",
+          "has_item_id": "verify-2d07df7d03f4801e822da65cea36f8d2:has:words",
+          "outcome": "partial",
+          "explanation": "Supplied input contributes to type-checked execution path"
+        }
+      ],
+      "resolutions": [],
+      "operations": [
+        {
+          "operation_id": "words.count/v1",
+          "name": "Count words",
+          "handler_ref": "local:word_count",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "words": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "words"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "text.count/v1",
+          "validator_ref": "check_word_count",
+          "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+          "verification_status": "verified"
+        }
+      ],
+      "capability_ports": [
+        {
+          "operation_id": "words.count/v1",
+          "port_name": "words",
+          "type_id": "text.words/v1"
+        }
+      ],
+      "outputs": [
+        {
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "output_name": "result",
+          "ticket_id": "verify-2d07df7d03f4801e822da65cea36f8d2:t:verify"
+        }
+      ],
+      "event_high_water": 22,
+      "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+      "connector_observations": [],
+      "connector_grants": [],
+      "development": {
+        "proposal_id": "dev-2d07df7d03f4801e822da65cea36f8d2",
+        "review_sha256": "2d07df7d03f4801e822da65cea36f8d224ffaef36684214a570654ad60f16e0e",
+        "review": {
+          "audit_id": "audit-df8ca99ab62444398756a6859b87ccb2",
+          "audit_sha256": "0e851d984d8defa717b4c29e69eda97090f7df20930296f60d79a19c7edde301",
+          "expected_result": 3,
+          "format": "pes/development-review/v1",
+          "operation": "words.count/v1",
+          "plan": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "words": {
+                "type": "text.words/v1",
+                "value": [
+                  "alpha",
+                  "beta",
+                  "alpha"
+                ]
+              }
+            },
+            "intent": "Verify installed PES capability words.count/v1 against its synthetic fixture",
+            "outputs": {
+              "result": {
+                "step": "verify"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "words": {
+                    "input": "words"
+                  }
+                },
+                "id": "verify",
+                "operation": "words.count/v1"
+              }
+            ]
+          },
+          "policy": "verify-implementation-map/v1",
+          "refs": [
+            {
+              "component_id": "PES-V2-DRAFT-01:3.11",
+              "kind": "code",
+              "locator": "capabilities.py:word_count",
+              "ref_id": "devmap:03f4d624f8cead464802aa3288696274ae6c0c72bb40c7e3042cfe512ee7bf59",
+              "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc"
+            },
+            {
+              "component_id": "PES-V2-DRAFT-01:3.13",
+              "kind": "code",
+              "locator": "capabilities.py:check_word_count",
+              "ref_id": "devmap:6cbe792dd1864832e7ebb32db6f5fe816fbef6da94dc30f258bf7d6f5963c382",
+              "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc"
+            }
+          ],
+          "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+          "scope": "Register fixture-verified implementation references only; no code changes.",
+          "source_snapshot": {
+            "build.py": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+            "build_connectivity.py": "2c144b54cdfc5f37666de43b7f77ca61ab66e1b27981809871f70d31f96456a2",
+            "build_development.py": "7c605d3a8a5b446c15a2b195a89e492368113a2337ad56390739960b1d373b6f",
+            "build_experience.py": "31af381a96ea8392fd00e6417d7390d3e1fddf09206e599b9db20a9e4aff2fdf",
+            "build_intelligence.py": "5b1bd7e6fdaf7906974281aa7b1e68b41a3de60230213c044daef7ead135cf10",
+            "build_resilience.py": "f108a8c43698496d0e35e90b7082147cb263714914498cc2171a3d27f0cec967",
+            "build_runtime.py": "f5a637711a44b6c1552ea2df550a85ca094099e4a48716eef1fdf2b81261a264",
+            "capabilities.py": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+            "connectivity.py": "5254e2a27181a459185f468db62dada83ed364d208b7064fb514b97734166831",
+            "demo_connectivity.py": "17c90a2edab9da24850a5afdc67752b21e4954e632c7e35e4f18fc8a3c39d13b",
+            "demo_development.py": "79645a47fc352010540a81271a6703f8e856c7c738a5d02b96df004d6d4f6d42",
+            "demo_experience.py": "5e01df6c36e330ec3ca3eae77898ce6b680b797765a62c96cadc57f4b6045b07",
+            "demo_intelligence.py": "9013af2cabe0acf77a263f314ddd6078dca12da96fbe334e3757a07f564fc9bb",
+            "demo_resilience.py": "c2cccd216671bf43506d734ec34042743327a23f640607ad5ba0b1902bb5751e",
+            "demo_runtime.py": "2d1f8d98c8b796f04e13c0202e8de8ff97563bb7e899a06d7dd24d2d7ecde33c",
+            "development.py": "034ad66d1e253b175424692f4c9711a5cd6f2a18499b9ad350519719aaddc9cc",
+            "experience.py": "7f979122ccb18f88e45ef6b7801fb40a028cbb1aa92a0afe84934cfce893f5f3",
+            "index_code.py": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+            "intelligence.py": "8be87fd0bb45eb3fd537c28b2c2302b427f555c234c23b678979671573a196b9",
+            "migrations/002_capabilities.sql": "230b92d913d3386ae0a3600da71d7f37134cab3d53da4a661586f3bc52999ed7",
+            "migrations/003_code_inventory.sql": "f7a068f26bb4c5a3572b991269e933c1e6af548dfb8ef21a360726fbeb094d62",
+            "migrations/004_intelligence.sql": "34ac9c925cb02295ffde2bad552fd48e07d3b8b859251fb2b2b963cff1660263",
+            "migrations/005_connectivity.sql": "7874148417819e1e1fe908b3ce293fc90560906b6f40eb392a408c7a5afaeaf4",
+            "migrations/006_experience.sql": "a66b41da48efa5f4b1a2b60b89b681b2b28918ad6577e5bc03382b1d68dbb426",
+            "migrations/007_resilience.sql": "acadf58927dd1ec05f1208c949ae5aceace52847f6c886d44654887e927bb904",
+            "migrations/008_development.sql": "6623be5e91eced339b5b363a54937b4070c7e93bae832936edf599bcf44164c8",
+            "pes.py": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+            "pes_next.py": "3d3937b298413579eb1d136e6f774a0f34ba2e75b9e0622aba033287db4d0615",
+            "resilience.py": "a1388c96cd90787fa668911a96751c783240641f8769026eb6622cbc628ab6f2",
+            "test_capability_runtime.py": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+            "test_connectivity.py": "5237546766de742036f38091de556bf20d06a505bec6878b32fb18393ac9ed2c",
+            "test_development.py": "f4a010e3c078302cc6785086e6e040a76c164077decbf4b46a8a841ce08c9b6d",
+            "test_experience.py": "0c3f37a1cb8622aac73806b159315cd20804d7e1721cf0038fe88aed7e668178",
+            "test_intelligence.py": "aa0ecf72c299faeab0b146175a5a9f3e18eed87e49b4c5fc00473264e56059b2",
+            "test_resilience.py": "70884cde3c8635e3fc434d3b298a7bb8dc459ad4db94559e580e85f0f47861c6",
+            "test_runtime.py": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+            "test_schema.py": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861"
+          }
+        },
+        "approval": {
+          "proposal_id": "dev-2d07df7d03f4801e822da65cea36f8d2",
+          "review_sha256": "2d07df7d03f4801e822da65cea36f8d224ffaef36684214a570654ad60f16e0e",
+          "approved_by": "synthetic demo operator",
+          "approved_at": "2026-12-04 21:33:41"
+        },
+        "outcome": {
+          "proposal_id": "dev-2d07df7d03f4801e822da65cea36f8d2",
+          "run_id": "verify-2d07df7d03f4801e822da65cea36f8d2",
+          "outcome": "applied",
+          "reason": "Fixture and proof passed",
+          "refs_json": "[\"devmap:03f4d624f8cead464802aa3288696274ae6c0c72bb40c7e3042cfe512ee7bf59\",\"devmap:6cbe792dd1864832e7ebb32db6f5fe816fbef6da94dc30f258bf7d6f5963c382\"]",
+          "recorded_at": "2026-12-04 21:33:41"
+        }
+      }
+    },
+    {
+      "format": "pes/terminal-receipt/v2",
+      "workflow": "capability-plan/v1",
+      "run": {
+        "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+        "version_id": "PES-V2-DRAFT-01",
+        "parent_run_id": null,
+        "status": "completed",
+        "created_at": "2026-12-04 21:33:41",
+        "finished_at": "2026-12-04 21:33:41"
+      },
+      "output": {
+        "result": 4000
+      },
+      "stop_reason": null,
+      "intake": [
+        {
+          "message_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:message",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "ordinal": 1,
+          "role": "human",
+          "content": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "intent": [
+        {
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "parent_intent_id": null,
+          "source_message_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:message",
+          "category_id": null,
+          "parsed_goal": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "status": "validated",
+          "revision_no": 1,
+          "supersedes_id": null
+        }
+      ],
+      "requirements": [
+        {
+          "item_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:goal",
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "kind": "want",
+          "description": "Declared plan outputs",
+          "value": {
+            "result": {
+              "step": "verify"
+            }
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:message"
+        },
+        {
+          "item_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:has:rows",
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "kind": "has",
+          "description": "rows",
+          "value": {
+            "sha256": "12a93634bd6d28c222b489a33fd2d1123358788a2da6206fba5735281c51fdd0",
+            "type": "expense.rows/v1"
+          },
+          "required": 1,
+          "status": "confirmed",
+          "related_object_id": null,
+          "source_message_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:message"
+        }
+      ],
+      "validation": [
+        {
+          "validation_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:validation",
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "gate": "intake",
+          "check_name": "gate_decision",
+          "result": "pass",
+          "evidence": {
+            "reason": null
+          },
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "context": [
+        {
+          "context_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:ctx:rows",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "snapshot": {
+            "authorization": "supplied for run",
+            "sha256": "12a93634bd6d28c222b489a33fd2d1123358788a2da6206fba5735281c51fdd0",
+            "type": "expense.rows/v1"
+          },
+          "captured_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "knowledge": [
+        {
+          "fact_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:fact:rows",
+          "subject_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "predicate": "sha256",
+          "value": "12a93634bd6d28c222b489a33fd2d1123358788a2da6206fba5735281c51fdd0",
+          "source_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "epistemic_status": "verified",
+          "supersedes_id": null,
+          "observed_at": null,
+          "recorded_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "resource_type": "data",
+          "locator": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "purpose": "expense.rows/v1",
+          "availability": "available",
+          "authorization": "authorized",
+          "credential_ref": null,
+          "checked_at": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "prerequisite_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:pre:rows",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "description": "Supplied typed input",
+          "related_object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "required": 1,
+          "status": "satisfied",
+          "source_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "resolution_ref": null
+        }
+      ],
+      "plans": [
+        {
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "revision_no": 1,
+          "supersedes_id": null,
+          "status": "approved"
+        }
+      ],
+      "list": [
+        {
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:work",
+          "ordinal": 1,
+          "kind": "group",
+          "label": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "description": "Verify installed PES capability rows.net/v1 against its synthetic fixture"
+        },
+        {
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "ordinal": 2,
+          "kind": "action",
+          "label": "Calculate net",
+          "description": "Calculate net"
+        }
+      ],
+      "tree": [
+        {
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:work",
+          "parent_work_id": null,
+          "depth": 0,
+          "path": "00000001",
+          "label": "Verify installed PES capability rows.net/v1 against its synthetic fixture"
+        },
+        {
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "parent_work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:work",
+          "depth": 1,
+          "path": "00000001/00000002",
+          "label": "Calculate net"
+        }
+      ],
+      "dependencies": [],
+      "graph": [
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:fact:rows",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "relation": "describes",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "relation": "contains",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "relation": "uses",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "to_id": "local:pure/v2",
+          "relation": "runs_on",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "relation": "implements",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "to_id": "local:pure/v2",
+          "relation": "routed_to",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:work",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "relation": "parent_of",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:start",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "relation": "process_flow",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        },
+        {
+          "from_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "to_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:end",
+          "relation": "process_flow",
+          "context_run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8"
+        }
+      ],
+      "routing": [
+        {
+          "process_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:process",
+          "flow_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:flow:0",
+          "from_node_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:start",
+          "from_name": "Start",
+          "to_node_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "to_name": "Calculate net",
+          "condition": null,
+          "is_default": 0
+        },
+        {
+          "process_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:process",
+          "flow_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:flow:1",
+          "from_node_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "from_name": "Calculate net",
+          "to_node_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:end",
+          "to_name": "End",
+          "condition": null,
+          "is_default": 0
+        }
+      ],
+      "tickets": [
+        {
+          "ticket_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "plan_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "process_node_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "work_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "operation_id": "rows.net/v1",
+          "input": {
+            "rows": {
+              "artifact": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows"
+            }
+          },
+          "requirements": {
+            "implementation_sha256": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+            "pure_local": true
+          },
+          "expected_output": {
+            "type": "integer"
+          },
+          "destination_ref": "local:pure/v2",
+          "idempotency_key": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "current_state": "completed",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "assignments": [
+        {
+          "assignment_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:assignment",
+          "ticket_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "executor_id": "local:pure/v2",
+          "assigned_at": "2026-12-04 21:33:41",
+          "received_at": "2026-12-04 21:33:41",
+          "status": "finished"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:attempt:verify",
+          "ticket_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "assignment_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:assignment",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-04 21:33:41",
+          "finished_at": "2026-12-04 21:33:41",
+          "result": 4000,
+          "error_code": null,
+          "stdout": null,
+          "stderr": null
+        }
+      ],
+      "proof_requirements": [
+        {
+          "requirement_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:proof",
+          "ticket_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "description": "Reconcile against grouped totals",
+          "validator_ref": "check_net",
+          "criteria": {
+            "required": true
+          },
+          "required": 1
+        }
+      ],
+      "proof": [
+        {
+          "check_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:check",
+          "requirement_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:proof",
+          "attempt_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:attempt:verify",
+          "evidence_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:evidence:verify",
+          "result": "pass",
+          "validator_ref": "check_net",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "checked_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:evidence:verify",
+          "attempt_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:attempt:verify",
+          "artifact_id": null,
+          "kind": "operation_result",
+          "payload": 4000,
+          "captured_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "events": [
+        {
+          "event_id": 23,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "intake_received",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "fingerprint": "dea04f7d37362809a673f585ac634ab5cf20a7cfada221476b4bcef4b5a4efd7",
+            "workflow": "capability-plan/v1"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 24,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "intake",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "parsed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 25,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "development_verification",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "proposal_id": "dev-87094d75a1fbc5438efd1d59c9fb70f8",
+            "review_sha256": "87094d75a1fbc5438efd1d59c9fb70f86bc889fa24e64576d6ecee7efced51d7"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 26,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "parsed",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "validated"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 27,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "validated",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "planned"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 28,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "planned",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "structured"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 29,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "structured",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "ticketed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 30,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ticketed",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 31,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 32,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "ready"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 33,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "sent"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 34,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "received"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 35,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "executing"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 36,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "executed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 37,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "proof_submitted"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 38,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "proof_checked"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 39,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 40,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "event_type": "accepted_output",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:evidence:verify"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 41,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "result"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 42,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "result",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "proof_check"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 43,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "state_transition",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_check",
+            "subject": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+            "to_state": "completed"
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        },
+        {
+          "event_id": 44,
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "object_id": null,
+          "event_type": "development_applied",
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "proposal_id": "dev-87094d75a1fbc5438efd1d59c9fb70f8",
+            "reason": "Fixture and proof passed",
+            "refs": [
+              "devmap:32772c08bdb118264ea3b2c9ddaf60095e8461a48039bff8548aac05916e5ac8",
+              "devmap:bc2191ff95d393b2813eeb89e04d955dcf2d90c3b458d4c2fe37885aef899e65"
+            ]
+          },
+          "occurred_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": 19,
+          "event_id": 24,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "intake",
+          "to_state": "parsed"
+        },
+        {
+          "transition_id": 20,
+          "event_id": 26,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "parsed",
+          "to_state": "validated"
+        },
+        {
+          "transition_id": 21,
+          "event_id": 27,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "validated",
+          "to_state": "planned"
+        },
+        {
+          "transition_id": 22,
+          "event_id": 28,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "planned",
+          "to_state": "structured"
+        },
+        {
+          "transition_id": 23,
+          "event_id": 29,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "structured",
+          "to_state": "ticketed"
+        },
+        {
+          "transition_id": 24,
+          "event_id": 30,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "ticketed",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 25,
+          "event_id": 31,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "ready",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 26,
+          "event_id": 32,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "created",
+          "to_state": "ready"
+        },
+        {
+          "transition_id": 27,
+          "event_id": 33,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "ready",
+          "to_state": "sent"
+        },
+        {
+          "transition_id": 28,
+          "event_id": 34,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "sent",
+          "to_state": "received"
+        },
+        {
+          "transition_id": 29,
+          "event_id": 35,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "received",
+          "to_state": "executing"
+        },
+        {
+          "transition_id": 30,
+          "event_id": 36,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "executing",
+          "to_state": "executed"
+        },
+        {
+          "transition_id": 31,
+          "event_id": 37,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "executed",
+          "to_state": "proof_submitted"
+        },
+        {
+          "transition_id": 32,
+          "event_id": 38,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "proof_submitted",
+          "to_state": "proof_checked"
+        },
+        {
+          "transition_id": 33,
+          "event_id": 39,
+          "machine": "ticket",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "from_state": "proof_checked",
+          "to_state": "completed"
+        },
+        {
+          "transition_id": 34,
+          "event_id": 41,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "executing",
+          "to_state": "result"
+        },
+        {
+          "transition_id": 35,
+          "event_id": 42,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "result",
+          "to_state": "proof_check"
+        },
+        {
+          "transition_id": 36,
+          "event_id": 43,
+          "machine": "run",
+          "object_ref": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "from_state": "proof_check",
+          "to_state": "completed"
+        }
+      ],
+      "state_updates": [
+        {
+          "update_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify:state",
+          "event_id": 40,
+          "target_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "field_name": "accepted_output",
+          "before": null,
+          "after": 4000,
+          "applied_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "failures": [],
+      "proposal": [
+        {
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "proposal": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "rows": {
+                "type": "expense.rows/v1",
+                "value": [
+                  [
+                    "Food",
+                    1299
+                  ],
+                  [
+                    "Tools",
+                    2500
+                  ],
+                  [
+                    "Food",
+                    701
+                  ],
+                  [
+                    "Tools",
+                    -500
+                  ]
+                ]
+              }
+            },
+            "intent": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+            "outputs": {
+              "result": {
+                "step": "verify"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "rows": {
+                    "input": "rows"
+                  }
+                },
+                "id": "verify",
+                "operation": "rows.net/v1"
+              }
+            ]
+          },
+          "fingerprint": "dea04f7d37362809a673f585ac634ab5cf20a7cfada221476b4bcef4b5a4efd7"
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:attempt:verify",
+          "object_type": "attempt",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Calculate net",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:end",
+          "object_type": "process_node",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "End",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:evidence:verify",
+          "object_type": "evidence",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Observed typed output",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:fact:rows",
+          "object_type": "fact",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "rows fingerprint",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "object_type": "artifact",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "rows",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "object_type": "intent",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:n:verify",
+          "object_type": "process_node",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Calculate net",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:plan",
+          "object_type": "plan",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:process",
+          "object_type": "process",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Dependency DAG projection",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:resource:rows",
+          "object_type": "resource",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "rows",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:start",
+          "object_type": "process_node",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Start",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify",
+          "object_type": "ticket",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Calculate net",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:w:verify",
+          "object_type": "work_item",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Calculate net",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        },
+        {
+          "object_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:work",
+          "object_type": "work_item",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "label": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+          "location": null,
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:input:rows",
+          "media_type": "application/json",
+          "locator": null,
+          "content": [
+            [
+              "Food",
+              1299
+            ],
+            [
+              "Tools",
+              2500
+            ],
+            [
+              "Food",
+              701
+            ],
+            [
+              "Tools",
+              -500
+            ]
+          ],
+          "sha256": "12a93634bd6d28c222b489a33fd2d1123358788a2da6206fba5735281c51fdd0",
+          "created_at": "2026-12-04 21:33:41"
+        }
+      ],
+      "comparisons": [
+        {
+          "comparison_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:comparison:rows",
+          "intent_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:intent",
+          "want_item_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:goal",
+          "has_item_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:has:rows",
+          "outcome": "partial",
+          "explanation": "Supplied input contributes to type-checked execution path"
+        }
+      ],
+      "resolutions": [],
+      "operations": [
+        {
+          "operation_id": "rows.net/v1",
+          "name": "Calculate net",
+          "handler_ref": "local:net",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "type": "object"
+          },
+          "output_schema": {
+            "type": "integer"
+          },
+          "deterministic": 1,
+          "version_no": 1,
+          "output_type_id": "expense.net/v1",
+          "validator_ref": "check_net",
+          "implementation_sha256": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+          "verification_status": "verified"
+        }
+      ],
+      "capability_ports": [
+        {
+          "operation_id": "rows.net/v1",
+          "port_name": "rows",
+          "type_id": "expense.rows/v1"
+        }
+      ],
+      "outputs": [
+        {
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "output_name": "result",
+          "ticket_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8:t:verify"
+        }
+      ],
+      "event_high_water": 44,
+      "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+      "connector_observations": [],
+      "connector_grants": [],
+      "development": {
+        "proposal_id": "dev-87094d75a1fbc5438efd1d59c9fb70f8",
+        "review_sha256": "87094d75a1fbc5438efd1d59c9fb70f86bc889fa24e64576d6ecee7efced51d7",
+        "review": {
+          "audit_id": "audit-df8ca99ab62444398756a6859b87ccb2",
+          "audit_sha256": "0e851d984d8defa717b4c29e69eda97090f7df20930296f60d79a19c7edde301",
+          "expected_result": 4000,
+          "format": "pes/development-review/v1",
+          "operation": "rows.net/v1",
+          "plan": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "rows": {
+                "type": "expense.rows/v1",
+                "value": [
+                  [
+                    "Food",
+                    1299
+                  ],
+                  [
+                    "Tools",
+                    2500
+                  ],
+                  [
+                    "Food",
+                    701
+                  ],
+                  [
+                    "Tools",
+                    -500
+                  ]
+                ]
+              }
+            },
+            "intent": "Verify installed PES capability rows.net/v1 against its synthetic fixture",
+            "outputs": {
+              "result": {
+                "step": "verify"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "rows": {
+                    "input": "rows"
+                  }
+                },
+                "id": "verify",
+                "operation": "rows.net/v1"
+              }
+            ]
+          },
+          "policy": "verify-implementation-map/v1",
+          "refs": [
+            {
+              "component_id": "PES-V2-DRAFT-01:3.11",
+              "kind": "code",
+              "locator": "capabilities.py:net",
+              "ref_id": "devmap:32772c08bdb118264ea3b2c9ddaf60095e8461a48039bff8548aac05916e5ac8",
+              "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae"
+            },
+            {
+              "component_id": "PES-V2-DRAFT-01:3.13",
+              "kind": "code",
+              "locator": "capabilities.py:check_net",
+              "ref_id": "devmap:bc2191ff95d393b2813eeb89e04d955dcf2d90c3b458d4c2fe37885aef899e65",
+              "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae"
+            }
+          ],
+          "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+          "scope": "Register fixture-verified implementation references only; no code changes.",
+          "source_snapshot": {
+            "build.py": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+            "build_connectivity.py": "2c144b54cdfc5f37666de43b7f77ca61ab66e1b27981809871f70d31f96456a2",
+            "build_development.py": "7c605d3a8a5b446c15a2b195a89e492368113a2337ad56390739960b1d373b6f",
+            "build_experience.py": "31af381a96ea8392fd00e6417d7390d3e1fddf09206e599b9db20a9e4aff2fdf",
+            "build_intelligence.py": "5b1bd7e6fdaf7906974281aa7b1e68b41a3de60230213c044daef7ead135cf10",
+            "build_resilience.py": "f108a8c43698496d0e35e90b7082147cb263714914498cc2171a3d27f0cec967",
+            "build_runtime.py": "f5a637711a44b6c1552ea2df550a85ca094099e4a48716eef1fdf2b81261a264",
+            "capabilities.py": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+            "connectivity.py": "5254e2a27181a459185f468db62dada83ed364d208b7064fb514b97734166831",
+            "demo_connectivity.py": "17c90a2edab9da24850a5afdc67752b21e4954e632c7e35e4f18fc8a3c39d13b",
+            "demo_development.py": "79645a47fc352010540a81271a6703f8e856c7c738a5d02b96df004d6d4f6d42",
+            "demo_experience.py": "5e01df6c36e330ec3ca3eae77898ce6b680b797765a62c96cadc57f4b6045b07",
+            "demo_intelligence.py": "9013af2cabe0acf77a263f314ddd6078dca12da96fbe334e3757a07f564fc9bb",
+            "demo_resilience.py": "c2cccd216671bf43506d734ec34042743327a23f640607ad5ba0b1902bb5751e",
+            "demo_runtime.py": "2d1f8d98c8b796f04e13c0202e8de8ff97563bb7e899a06d7dd24d2d7ecde33c",
+            "development.py": "034ad66d1e253b175424692f4c9711a5cd6f2a18499b9ad350519719aaddc9cc",
+            "experience.py": "7f979122ccb18f88e45ef6b7801fb40a028cbb1aa92a0afe84934cfce893f5f3",
+            "index_code.py": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+            "intelligence.py": "8be87fd0bb45eb3fd537c28b2c2302b427f555c234c23b678979671573a196b9",
+            "migrations/002_capabilities.sql": "230b92d913d3386ae0a3600da71d7f37134cab3d53da4a661586f3bc52999ed7",
+            "migrations/003_code_inventory.sql": "f7a068f26bb4c5a3572b991269e933c1e6af548dfb8ef21a360726fbeb094d62",
+            "migrations/004_intelligence.sql": "34ac9c925cb02295ffde2bad552fd48e07d3b8b859251fb2b2b963cff1660263",
+            "migrations/005_connectivity.sql": "7874148417819e1e1fe908b3ce293fc90560906b6f40eb392a408c7a5afaeaf4",
+            "migrations/006_experience.sql": "a66b41da48efa5f4b1a2b60b89b681b2b28918ad6577e5bc03382b1d68dbb426",
+            "migrations/007_resilience.sql": "acadf58927dd1ec05f1208c949ae5aceace52847f6c886d44654887e927bb904",
+            "migrations/008_development.sql": "6623be5e91eced339b5b363a54937b4070c7e93bae832936edf599bcf44164c8",
+            "pes.py": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+            "pes_next.py": "3d3937b298413579eb1d136e6f774a0f34ba2e75b9e0622aba033287db4d0615",
+            "resilience.py": "a1388c96cd90787fa668911a96751c783240641f8769026eb6622cbc628ab6f2",
+            "test_capability_runtime.py": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+            "test_connectivity.py": "5237546766de742036f38091de556bf20d06a505bec6878b32fb18393ac9ed2c",
+            "test_development.py": "f4a010e3c078302cc6785086e6e040a76c164077decbf4b46a8a841ce08c9b6d",
+            "test_experience.py": "0c3f37a1cb8622aac73806b159315cd20804d7e1721cf0038fe88aed7e668178",
+            "test_intelligence.py": "aa0ecf72c299faeab0b146175a5a9f3e18eed87e49b4c5fc00473264e56059b2",
+            "test_resilience.py": "70884cde3c8635e3fc434d3b298a7bb8dc459ad4db94559e580e85f0f47861c6",
+            "test_runtime.py": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+            "test_schema.py": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861"
+          }
+        },
+        "approval": {
+          "proposal_id": "dev-87094d75a1fbc5438efd1d59c9fb70f8",
+          "review_sha256": "87094d75a1fbc5438efd1d59c9fb70f86bc889fa24e64576d6ecee7efced51d7",
+          "approved_by": "synthetic demo operator",
+          "approved_at": "2026-12-04 21:33:41"
+        },
+        "outcome": {
+          "proposal_id": "dev-87094d75a1fbc5438efd1d59c9fb70f8",
+          "run_id": "verify-87094d75a1fbc5438efd1d59c9fb70f8",
+          "outcome": "applied",
+          "reason": "Fixture and proof passed",
+          "refs_json": "[\"devmap:32772c08bdb118264ea3b2c9ddaf60095e8461a48039bff8548aac05916e5ac8\",\"devmap:bc2191ff95d393b2813eeb89e04d955dcf2d90c3b458d4c2fe37885aef899e65\"]",
+          "recorded_at": "2026-12-04 21:33:41"
+        }
+      }
+    }
+  ],
+  "after": {
+    "audit_id": "audit-503b70721d0644afa29c7c5c3d111e46",
+    "report_sha256": "6afd3069018745f724cf7a4a83daa074a1808d9e4b29972842dc63bc27b135e3",
+    "format": "pes/development-audit/v1",
+    "policy": "verify-implementation-map/v1",
+    "source_snapshot": {
+      "build.py": "9324ade893acfae714d155679ce88b778916686242e1f68b822ae08328dd82a5",
+      "build_connectivity.py": "2c144b54cdfc5f37666de43b7f77ca61ab66e1b27981809871f70d31f96456a2",
+      "build_development.py": "7c605d3a8a5b446c15a2b195a89e492368113a2337ad56390739960b1d373b6f",
+      "build_experience.py": "31af381a96ea8392fd00e6417d7390d3e1fddf09206e599b9db20a9e4aff2fdf",
+      "build_intelligence.py": "5b1bd7e6fdaf7906974281aa7b1e68b41a3de60230213c044daef7ead135cf10",
+      "build_resilience.py": "f108a8c43698496d0e35e90b7082147cb263714914498cc2171a3d27f0cec967",
+      "build_runtime.py": "f5a637711a44b6c1552ea2df550a85ca094099e4a48716eef1fdf2b81261a264",
+      "capabilities.py": "133b1eb1e0a782e15b73d7fb2a42d72f05cbd5f3fa2c97e8db90c4163420d362",
+      "connectivity.py": "5254e2a27181a459185f468db62dada83ed364d208b7064fb514b97734166831",
+      "demo_connectivity.py": "17c90a2edab9da24850a5afdc67752b21e4954e632c7e35e4f18fc8a3c39d13b",
+      "demo_development.py": "79645a47fc352010540a81271a6703f8e856c7c738a5d02b96df004d6d4f6d42",
+      "demo_experience.py": "5e01df6c36e330ec3ca3eae77898ce6b680b797765a62c96cadc57f4b6045b07",
+      "demo_intelligence.py": "9013af2cabe0acf77a263f314ddd6078dca12da96fbe334e3757a07f564fc9bb",
+      "demo_resilience.py": "c2cccd216671bf43506d734ec34042743327a23f640607ad5ba0b1902bb5751e",
+      "demo_runtime.py": "2d1f8d98c8b796f04e13c0202e8de8ff97563bb7e899a06d7dd24d2d7ecde33c",
+      "development.py": "034ad66d1e253b175424692f4c9711a5cd6f2a18499b9ad350519719aaddc9cc",
+      "experience.py": "7f979122ccb18f88e45ef6b7801fb40a028cbb1aa92a0afe84934cfce893f5f3",
+      "index_code.py": "3cda8d79dd32836aa02d9d47098aa474460edfa0da805cd310f67b47325e3326",
+      "intelligence.py": "8be87fd0bb45eb3fd537c28b2c2302b427f555c234c23b678979671573a196b9",
+      "migrations/002_capabilities.sql": "230b92d913d3386ae0a3600da71d7f37134cab3d53da4a661586f3bc52999ed7",
+      "migrations/003_code_inventory.sql": "f7a068f26bb4c5a3572b991269e933c1e6af548dfb8ef21a360726fbeb094d62",
+      "migrations/004_intelligence.sql": "34ac9c925cb02295ffde2bad552fd48e07d3b8b859251fb2b2b963cff1660263",
+      "migrations/005_connectivity.sql": "7874148417819e1e1fe908b3ce293fc90560906b6f40eb392a408c7a5afaeaf4",
+      "migrations/006_experience.sql": "a66b41da48efa5f4b1a2b60b89b681b2b28918ad6577e5bc03382b1d68dbb426",
+      "migrations/007_resilience.sql": "acadf58927dd1ec05f1208c949ae5aceace52847f6c886d44654887e927bb904",
+      "migrations/008_development.sql": "6623be5e91eced339b5b363a54937b4070c7e93bae832936edf599bcf44164c8",
+      "pes.py": "861f62aee52896fe440b28ea4fefa78428f956155d899570446c2d6e3da4924d",
+      "pes_next.py": "3d3937b298413579eb1d136e6f774a0f34ba2e75b9e0622aba033287db4d0615",
+      "resilience.py": "a1388c96cd90787fa668911a96751c783240641f8769026eb6622cbc628ab6f2",
+      "test_capability_runtime.py": "d7e6c82834a2d06e2a9e782c0bafd51860b71b8b8a7ff561291781ae5be4726b",
+      "test_connectivity.py": "5237546766de742036f38091de556bf20d06a505bec6878b32fb18393ac9ed2c",
+      "test_development.py": "f4a010e3c078302cc6785086e6e040a76c164077decbf4b46a8a841ce08c9b6d",
+      "test_experience.py": "0c3f37a1cb8622aac73806b159315cd20804d7e1721cf0038fe88aed7e668178",
+      "test_intelligence.py": "aa0ecf72c299faeab0b146175a5a9f3e18eed87e49b4c5fc00473264e56059b2",
+      "test_resilience.py": "70884cde3c8635e3fc434d3b298a7bb8dc459ad4db94559e580e85f0f47861c6",
+      "test_runtime.py": "93df4358b5fe17eb2a9c393f0856552ea28cd191e3997879575ade0450875050",
+      "test_schema.py": "ddb28d13410e1fc851da76fcaacb0aae91e429cc569b3b91fcfa493b42a66861"
+    },
+    "scan_id": "52fff116120846b1a524d4dcbbaf3ab8",
+    "symbol_count": 380,
+    "scan_errors": [],
+    "scan_truncated": false,
+    "components": [
+      {
+        "component_id": "PES-V2-DRAFT-01:0",
+        "code": "0",
+        "name": "System and prompt architecture",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.1",
+        "code": "0.1",
+        "name": "Master prompt architecture",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.10",
+        "code": "0.10",
+        "name": "Prompt transitions",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.11",
+        "code": "0.11",
+        "name": "Prompt rules",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.12",
+        "code": "0.12",
+        "name": "Prompt gates",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.13",
+        "code": "0.13",
+        "name": "Prompt failure paths",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.14",
+        "code": "0.14",
+        "name": "Complete A to Z prompt coverage",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.2",
+        "code": "0.2",
+        "name": "Macro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.3",
+        "code": "0.3",
+        "name": "Micro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.4",
+        "code": "0.4",
+        "name": "Prompt index",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.5",
+        "code": "0.5",
+        "name": "Prompt hierarchy",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.6",
+        "code": "0.6",
+        "name": "Prompt-to-component relationships",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.7",
+        "code": "0.7",
+        "name": "Prompt-to-ticket relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.8",
+        "code": "0.8",
+        "name": "Prompt inputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.9",
+        "code": "0.9",
+        "name": "Prompt outputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1",
+        "code": "1",
+        "name": "Intake and validation",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.1",
+        "code": "1.1",
+        "name": "Conversational script",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.2",
+        "code": "1.2",
+        "name": "Intention parsing",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.3",
+        "code": "1.3",
+        "name": "Intent sorting and binning",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.4",
+        "code": "1.4",
+        "name": "What the person has",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.5",
+        "code": "1.5",
+        "name": "What the person wants",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.6",
+        "code": "1.6",
+        "name": "Intent to has relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.7",
+        "code": "1.7",
+        "name": "Validation gate",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2",
+        "code": "2",
+        "name": "Knowledge and resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.1",
+        "code": "2.1",
+        "name": "Knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.2",
+        "code": "2.2",
+        "name": "Resources",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.3",
+        "code": "2.3",
+        "name": "Resource mapping",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.4",
+        "code": "2.4",
+        "name": "Knowledge graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.5",
+        "code": "2.5",
+        "name": "Resource graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.6",
+        "code": "2.6",
+        "name": "Knowledge to resource relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.7",
+        "code": "2.7",
+        "name": "Dependency discovery",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3",
+        "code": "3",
+        "name": "Execution pipeline and structural evolution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.1",
+        "code": "3.1",
+        "name": "List",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.10",
+        "code": "3.10",
+        "name": "Ticket lifecycle",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.11",
+        "code": "3.11",
+        "name": "Middle Box execution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 2
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.12",
+        "code": "3.12",
+        "name": "Logs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.13",
+        "code": "3.13",
+        "name": "Proof",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 2
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.14",
+        "code": "3.14",
+        "name": "Update",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.15",
+        "code": "3.15",
+        "name": "Failure and troubleshooting",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.16",
+        "code": "3.16",
+        "name": "JSON payload",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.2",
+        "code": "3.2",
+        "name": "Tree",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.3",
+        "code": "3.3",
+        "name": "Dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.4",
+        "code": "3.4",
+        "name": "Dependency graph",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.5",
+        "code": "3.5",
+        "name": "Graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.6",
+        "code": "3.6",
+        "name": "BPMN",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.7",
+        "code": "3.7",
+        "name": "Ticket generation",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.8",
+        "code": "3.8",
+        "name": "Ticket",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.9",
+        "code": "3.9",
+        "name": "Ticket routing",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4",
+        "code": "4",
+        "name": "System-wide connections",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.1",
+        "code": "4.1",
+        "name": "Component identity",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.10",
+        "code": "4.10",
+        "name": "Update to resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.11",
+        "code": "4.11",
+        "name": "Update to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.12",
+        "code": "4.12",
+        "name": "Update to state",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.13",
+        "code": "4.13",
+        "name": "State to dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.14",
+        "code": "4.14",
+        "name": "Dependencies to next work",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.15",
+        "code": "4.15",
+        "name": "Failure to new ticket to intake",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.16",
+        "code": "4.16",
+        "name": "Execution lifecycle to JSON payload",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.17",
+        "code": "4.17",
+        "name": "JSON payload to audit record",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.18",
+        "code": "4.18",
+        "name": "JSON payload to final output",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.2",
+        "code": "4.2",
+        "name": "Component relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.3",
+        "code": "4.3",
+        "name": "Component location",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.4",
+        "code": "4.4",
+        "name": "Component connections",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.5",
+        "code": "4.5",
+        "name": "Ticket to dependency",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.6",
+        "code": "4.6",
+        "name": "Ticket to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.7",
+        "code": "4.7",
+        "name": "Ticket to log",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.8",
+        "code": "4.8",
+        "name": "Log to update",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.9",
+        "code": "4.9",
+        "name": "Update to knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:DB",
+        "code": "DB",
+        "name": "Canonical database",
+        "origin": "agreed_direction",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:ROOT",
+        "code": "ROOT",
+        "name": "PES V2",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      }
+    ],
+    "findings": [
+      {
+        "operation": "csv.normalize/v1",
+        "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:b950cdd7cb6fef29fc342c83fdb1cb5e1c0b544f984432bc6815b0b9ceb6936d",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:normalize",
+            "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863"
+          },
+          {
+            "ref_id": "devmap:8f7edacbef8be770c9f9e04892607242586b2794495004f65c62e5b4d079cbab",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_normalize",
+            "revision": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863"
+          }
+        ]
+      },
+      {
+        "operation": "rows.categories/v1",
+        "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:4e8592fa4668ca6b536df1170d730248446b6ca54ab40fdfdbee076234e169d4",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:categories",
+            "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b"
+          },
+          {
+            "ref_id": "devmap:adf78f4a173350628b3925aa3806ff0fb8ae320961a44de28f1f11ecc57cfca8",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_categories",
+            "revision": "4844071ff1216617fc322a9452d31bcc5ca50919c67257c538c2f57c5f5a0a3b"
+          }
+        ]
+      },
+      {
+        "operation": "rows.count/v1",
+        "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:d2eb63f970afabe36182dbc1b1389c926d461bea4c8d00803859d43cb4847d66",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:count",
+            "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8"
+          },
+          {
+            "ref_id": "devmap:826c72738a57f2dc62a60f0418bf388c9a5b92515a48cd14d52f2ba0150f9f19",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_count",
+            "revision": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8"
+          }
+        ]
+      },
+      {
+        "operation": "rows.net/v1",
+        "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+        "status": "mapped",
+        "missing_refs": []
+      },
+      {
+        "operation": "rows.summary/v1",
+        "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:0ae0ee20b4b214e088f6bfec56ac55a222081696b42ba63c557b46b7c35931b4",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:summarize",
+            "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a"
+          },
+          {
+            "ref_id": "devmap:f4a04af02fd48dec0c13a0d1bbc422536f16f945d096b7ddd488a010b9205387",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_summary",
+            "revision": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a"
+          }
+        ]
+      },
+      {
+        "operation": "summary.report/v1",
+        "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:72da06cfb93029e05af6602ab011819c97950034a5c775939926e5c4b169a882",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:report",
+            "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4"
+          },
+          {
+            "ref_id": "devmap:54327f91f9b39baeb575fcc937ac45cdc83cbaac1c4b7e50fff07f693bc55380",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_report",
+            "revision": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4"
+          }
+        ]
+      },
+      {
+        "operation": "text.tokenize/v1",
+        "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:80953899092a98a3d9fa8ac6a7e879a15dd347bcfa4ba5fd06875930e71987d6",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:tokenize",
+            "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5"
+          },
+          {
+            "ref_id": "devmap:bba3e76f0fd4fc163ac5d7703a2a4006c663e9e876b5c89085549449c8e3e618",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_tokens",
+            "revision": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5"
+          }
+        ]
+      },
+      {
+        "operation": "words.count/v1",
+        "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+        "status": "mapped",
+        "missing_refs": []
+      },
+      {
+        "operation": "words.frequency/v1",
+        "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3",
+        "status": "mapping_gap",
+        "missing_refs": [
+          {
+            "ref_id": "devmap:aa8bfa655d13f8f53ae6588dadb2f135a4881bfeecdd2b16337bac429982f2e1",
+            "component_id": "PES-V2-DRAFT-01:3.11",
+            "kind": "code",
+            "locator": "capabilities.py:frequency",
+            "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3"
+          },
+          {
+            "ref_id": "devmap:361a0e3cc09a12f789a6a75eec63b2828493402ad44640019ca91f0162d81160",
+            "component_id": "PES-V2-DRAFT-01:3.13",
+            "kind": "code",
+            "locator": "capabilities.py:check_frequency",
+            "revision": "37541aa9d4553dd341b50ec2088eb2936fe28711351db4d54ab5b5b30b7003c3"
+          }
+        ]
+      }
+    ],
+    "scope": "Missing current handler/verifier mappings for approved local operations; absence of a reference is not proof of absent implementation."
+  },
+  "experience_refresh": {
+    "imported": 0,
+    "already_indexed": 0,
+    "skipped": []
+  },
+  "implementation_refs": [
+    {
+      "ref_id": "devmap:03f4d624f8cead464802aa3288696274ae6c0c72bb40c7e3042cfe512ee7bf59",
+      "component_id": "PES-V2-DRAFT-01:3.11",
+      "kind": "code",
+      "locator": "capabilities.py:word_count",
+      "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+      "verification_status": "verified",
+      "notes": "{\"operation\":\"words.count/v1\",\"proposal_id\":\"dev-2d07df7d03f4801e822da65cea36f8d2\",\"run_id\":\"verify-2d07df7d03f4801e822da65cea36f8d2\",\"scope\":\"synthetic fixture, not complete component verification\"}"
+    },
+    {
+      "ref_id": "devmap:32772c08bdb118264ea3b2c9ddaf60095e8461a48039bff8548aac05916e5ac8",
+      "component_id": "PES-V2-DRAFT-01:3.11",
+      "kind": "code",
+      "locator": "capabilities.py:net",
+      "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+      "verification_status": "verified",
+      "notes": "{\"operation\":\"rows.net/v1\",\"proposal_id\":\"dev-87094d75a1fbc5438efd1d59c9fb70f8\",\"run_id\":\"verify-87094d75a1fbc5438efd1d59c9fb70f8\",\"scope\":\"synthetic fixture, not complete component verification\"}"
+    },
+    {
+      "ref_id": "devmap:6cbe792dd1864832e7ebb32db6f5fe816fbef6da94dc30f258bf7d6f5963c382",
+      "component_id": "PES-V2-DRAFT-01:3.13",
+      "kind": "code",
+      "locator": "capabilities.py:check_word_count",
+      "revision": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+      "verification_status": "verified",
+      "notes": "{\"operation\":\"words.count/v1\",\"proposal_id\":\"dev-2d07df7d03f4801e822da65cea36f8d2\",\"run_id\":\"verify-2d07df7d03f4801e822da65cea36f8d2\",\"scope\":\"synthetic fixture, not complete component verification\"}"
+    },
+    {
+      "ref_id": "devmap:bc2191ff95d393b2813eeb89e04d955dcf2d90c3b458d4c2fe37885aef899e65",
+      "component_id": "PES-V2-DRAFT-01:3.13",
+      "kind": "code",
+      "locator": "capabilities.py:check_net",
+      "revision": "01aa5bf36d3386835dfb07be1e97bb4b6ff1201d70779cb295b1c3817c4c35ae",
+      "verification_status": "verified",
+      "notes": "{\"operation\":\"rows.net/v1\",\"proposal_id\":\"dev-87094d75a1fbc5438efd1d59c9fb70f8\",\"run_id\":\"verify-87094d75a1fbc5438efd1d59c9fb70f8\",\"scope\":\"synthetic fixture, not complete component verification\"}"
+    }
+  ]
+}

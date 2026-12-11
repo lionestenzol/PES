@@ -1,0 +1,6 @@
+# Capability verification v1
+Input: canonical candidate, active pinned source grant, explicit verification-only approval, integer input/output contracts, two or more distinct expected test cases.
+Profile: top-level synchronous function with simple required int arguments and one return expression. The expression can contain integer literals, parameters, addition, subtraction and multiplication. No function calls, imports, execution of repository code, defaults, decorators or other syntax. The independent bounded evaluator interprets the restricted expression. This verifies the extracted expression only, not Python module behavior.
+Proof: source-file SHA-256, supplied expected cases and actual outcomes, invalid input rejection, explicit permission, restricted dependencies (no calls). Store immutable successful or failed verification evidence. A rejected grant or invalid approval stops before verification.
+Limits: 64 AST nodes; input/literal magnitude <= 10^9; intermediate result magnitude <= 10^18; 2–100 cases. Tests are not exhaustive correctness proof. No automatic registration or execution authority. Approval labels are caller-provided, not authenticated identity.
+Next: registration of a passed restricted expression as a governed capability, with separate execution approval.

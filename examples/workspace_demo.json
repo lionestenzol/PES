@@ -1,0 +1,3323 @@
+{
+  "format": "pes/workspace-demo/v1",
+  "transport": "actual loopback HTTP",
+  "approval": {
+    "approved_review": 2,
+    "plan_sha256": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db"
+  },
+  "clarification": {
+    "review_id": 1,
+    "decision": {
+      "format": "pes/intake-decision/v1",
+      "status": "clarification",
+      "goal": null,
+      "sources": [],
+      "question": "Supply the required typed input for expense.report/v1 (or explicitly select multiple compatible sources).",
+      "reason": "No single supplied source can produce this goal"
+    },
+    "plan": null,
+    "plan_sha256": null,
+    "requires_approval": false,
+    "planning_selection": null
+  },
+  "plan": {
+    "review_id": 2,
+    "decision": {
+      "format": "pes/intake-decision/v1",
+      "status": "proposed",
+      "goal": "expense.report/v1",
+      "sources": [
+        "source"
+      ],
+      "question": null,
+      "reason": "Catalog-compatible goal and sources; semantic approval required"
+    },
+    "plan": {
+      "format": "pes/plan/v1",
+      "intent": "Prepare an expense report",
+      "inputs": {
+        "source": {
+          "type": "expense.csv/v1",
+          "value": "category,amount_cents\nFood,1200\nFood,800\nTools,2500\nTools,-500\n"
+        }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "operation": "csv.normalize/v1",
+          "bindings": {
+            "csv": {
+              "input": "source"
+            }
+          }
+        },
+        {
+          "id": "s3",
+          "operation": "rows.count/v1",
+          "bindings": {
+            "rows": {
+              "step": "s1"
+            }
+          }
+        },
+        {
+          "id": "s5",
+          "operation": "rows.summary/v1",
+          "bindings": {
+            "rows": {
+              "step": "s1"
+            }
+          }
+        },
+        {
+          "id": "s6",
+          "operation": "summary.report/v1",
+          "bindings": {
+            "summary": {
+              "step": "s5"
+            },
+            "count": {
+              "step": "s3"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "result": {
+          "step": "s6"
+        }
+      }
+    },
+    "plan_sha256": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+    "requires_approval": true,
+    "planning_selection": {
+      "strategy": "fresh-discovery",
+      "refresh": {
+        "imported": 0,
+        "already_indexed": 0,
+        "skipped": []
+      },
+      "reason": "No eligible successful historical pattern"
+    }
+  },
+  "queued": {
+    "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+    "kind": "intake",
+    "target": "2",
+    "approval_sha": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+    "run_id": "intake04-2",
+    "state": "queued",
+    "result_sha": null,
+    "reason": null
+  },
+  "finished": {
+    "job": {
+      "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+      "kind": "intake",
+      "target": "2",
+      "approval_sha": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+      "run_id": "intake04-2",
+      "state": "finished",
+      "result_sha": "626de7b8acf842d340cda0a7f1f932651712aafa2f3c0f3f5bf24b35a16b0766",
+      "reason": "completed"
+    },
+    "checkpoints": [
+      {
+        "event_id": 1,
+        "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+        "state": "queued",
+        "detail": null,
+        "created_at": "2026-12-04 22:29:09"
+      },
+      {
+        "event_id": 2,
+        "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+        "state": "running",
+        "detail": null,
+        "created_at": "2026-12-04 22:29:09"
+      },
+      {
+        "event_id": 3,
+        "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+        "state": "finished",
+        "detail": "completed",
+        "created_at": "2026-12-04 22:29:09"
+      }
+    ],
+    "receipt": {
+      "artifacts": [
+        {
+          "artifact_id": "intake04-2:input:source",
+          "content": "category,amount_cents\nFood,1200\nFood,800\nTools,2500\nTools,-500\n",
+          "created_at": "2026-12-04 22:29:09",
+          "locator": null,
+          "media_type": "application/json",
+          "sha256": "85fac1a55ce8900f98c7796932a5bfc699a1fd6b2d04ace99c13cbcb18bf47ef"
+        }
+      ],
+      "assignments": [
+        {
+          "assigned_at": "2026-12-04 22:29:09",
+          "assignment_id": "intake04-2:t:s1:assignment",
+          "executor_id": "local:pure/v2",
+          "received_at": "2026-12-04 22:29:09",
+          "status": "finished",
+          "ticket_id": "intake04-2:t:s1"
+        },
+        {
+          "assigned_at": "2026-12-04 22:29:09",
+          "assignment_id": "intake04-2:t:s3:assignment",
+          "executor_id": "local:pure/v2",
+          "received_at": "2026-12-04 22:29:09",
+          "status": "finished",
+          "ticket_id": "intake04-2:t:s3"
+        },
+        {
+          "assigned_at": "2026-12-04 22:29:09",
+          "assignment_id": "intake04-2:t:s5:assignment",
+          "executor_id": "local:pure/v2",
+          "received_at": "2026-12-04 22:29:09",
+          "status": "finished",
+          "ticket_id": "intake04-2:t:s5"
+        },
+        {
+          "assigned_at": "2026-12-04 22:29:09",
+          "assignment_id": "intake04-2:t:s6:assignment",
+          "executor_id": "local:pure/v2",
+          "received_at": "2026-12-04 22:29:09",
+          "status": "finished",
+          "ticket_id": "intake04-2:t:s6"
+        }
+      ],
+      "attempts": [
+        {
+          "assignment_id": "intake04-2:t:s1:assignment",
+          "attempt_id": "intake04-2:attempt:s1",
+          "attempt_no": 1,
+          "error_code": null,
+          "finished_at": "2026-12-04 22:29:09",
+          "result": [
+            [
+              "Food",
+              1200
+            ],
+            [
+              "Food",
+              800
+            ],
+            [
+              "Tools",
+              2500
+            ],
+            [
+              "Tools",
+              -500
+            ]
+          ],
+          "started_at": "2026-12-04 22:29:09",
+          "status": "succeeded",
+          "stderr": null,
+          "stdout": null,
+          "ticket_id": "intake04-2:t:s1"
+        },
+        {
+          "assignment_id": "intake04-2:t:s3:assignment",
+          "attempt_id": "intake04-2:attempt:s3",
+          "attempt_no": 1,
+          "error_code": null,
+          "finished_at": "2026-12-04 22:29:09",
+          "result": 4,
+          "started_at": "2026-12-04 22:29:09",
+          "status": "succeeded",
+          "stderr": null,
+          "stdout": null,
+          "ticket_id": "intake04-2:t:s3"
+        },
+        {
+          "assignment_id": "intake04-2:t:s5:assignment",
+          "attempt_id": "intake04-2:attempt:s5",
+          "attempt_no": 1,
+          "error_code": null,
+          "finished_at": "2026-12-04 22:29:09",
+          "result": {
+            "amount_cents_by_category": {
+              "Food": 2000,
+              "Tools": 2000
+            },
+            "row_count": 4,
+            "total_cents": 4000
+          },
+          "started_at": "2026-12-04 22:29:09",
+          "status": "succeeded",
+          "stderr": null,
+          "stdout": null,
+          "ticket_id": "intake04-2:t:s5"
+        },
+        {
+          "assignment_id": "intake04-2:t:s6:assignment",
+          "attempt_id": "intake04-2:attempt:s6",
+          "attempt_no": 1,
+          "error_code": null,
+          "finished_at": "2026-12-04 22:29:09",
+          "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+          "started_at": "2026-12-04 22:29:09",
+          "status": "succeeded",
+          "stderr": null,
+          "stdout": null,
+          "ticket_id": "intake04-2:t:s6"
+        }
+      ],
+      "capability_ports": [
+        {
+          "operation_id": "csv.normalize/v1",
+          "port_name": "csv",
+          "type_id": "expense.csv/v1"
+        },
+        {
+          "operation_id": "rows.count/v1",
+          "port_name": "rows",
+          "type_id": "expense.rows/v1"
+        },
+        {
+          "operation_id": "rows.summary/v1",
+          "port_name": "rows",
+          "type_id": "expense.rows/v1"
+        },
+        {
+          "operation_id": "summary.report/v1",
+          "port_name": "count",
+          "type_id": "expense.count/v1"
+        },
+        {
+          "operation_id": "summary.report/v1",
+          "port_name": "summary",
+          "type_id": "expense.summary/v1"
+        }
+      ],
+      "comparisons": [
+        {
+          "comparison_id": "intake04-2:comparison:source",
+          "explanation": "Supplied input contributes to type-checked execution path",
+          "has_item_id": "intake04-2:has:source",
+          "intent_id": "intake04-2:intent",
+          "outcome": "partial",
+          "want_item_id": "intake04-2:goal"
+        }
+      ],
+      "connector_grants": [],
+      "connector_observations": [],
+      "context": [
+        {
+          "captured_at": "2026-12-04 22:29:09",
+          "context_id": "intake04-2:ctx:source",
+          "object_id": "intake04-2:resource:source",
+          "run_id": "intake04-2",
+          "snapshot": {
+            "authorization": "supplied for run",
+            "sha256": "85fac1a55ce8900f98c7796932a5bfc699a1fd6b2d04ace99c13cbcb18bf47ef",
+            "type": "expense.csv/v1"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s1",
+          "scope": "work",
+          "successor_id": "intake04-2:w:s3"
+        },
+        {
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s1",
+          "scope": "work",
+          "successor_id": "intake04-2:w:s5"
+        },
+        {
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s3",
+          "scope": "work",
+          "successor_id": "intake04-2:w:s6"
+        },
+        {
+          "context_id": "intake04-2:plan",
+          "predecessor_id": "intake04-2:w:s5",
+          "scope": "work",
+          "successor_id": "intake04-2:w:s6"
+        },
+        {
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s1",
+          "scope": "ticket",
+          "successor_id": "intake04-2:t:s3"
+        },
+        {
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s1",
+          "scope": "ticket",
+          "successor_id": "intake04-2:t:s5"
+        },
+        {
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s3",
+          "scope": "ticket",
+          "successor_id": "intake04-2:t:s6"
+        },
+        {
+          "context_id": "intake04-2",
+          "predecessor_id": "intake04-2:t:s5",
+          "scope": "ticket",
+          "successor_id": "intake04-2:t:s6"
+        }
+      ],
+      "event_high_water": 47,
+      "events": [
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "fingerprint": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+            "workflow": "capability-plan/v1"
+          },
+          "event_id": 1,
+          "event_type": "intake_received",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "intake",
+            "subject": "intake04-2",
+            "to_state": "parsed"
+          },
+          "event_id": 2,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "parsed",
+            "subject": "intake04-2",
+            "to_state": "validated"
+          },
+          "event_id": 3,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "validated",
+            "subject": "intake04-2",
+            "to_state": "planned"
+          },
+          "event_id": 4,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "planned",
+            "subject": "intake04-2",
+            "to_state": "structured"
+          },
+          "event_id": 5,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "structured",
+            "subject": "intake04-2",
+            "to_state": "ticketed"
+          },
+          "event_id": 6,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ticketed",
+            "subject": "intake04-2",
+            "to_state": "ready"
+          },
+          "event_id": 7,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2",
+            "to_state": "executing"
+          },
+          "event_id": 8,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s1",
+            "to_state": "ready"
+          },
+          "event_id": 9,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s1",
+            "to_state": "sent"
+          },
+          "event_id": 10,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s1",
+            "to_state": "received"
+          },
+          "event_id": 11,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s1",
+            "to_state": "executing"
+          },
+          "event_id": 12,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s1",
+            "to_state": "executed"
+          },
+          "event_id": 13,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s1",
+            "to_state": "proof_submitted"
+          },
+          "event_id": 14,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s1",
+            "to_state": "proof_checked"
+          },
+          "event_id": 15,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s1",
+            "to_state": "completed"
+          },
+          "event_id": 16,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s1"
+          },
+          "event_id": 17,
+          "event_type": "accepted_output",
+          "object_id": "intake04-2:t:s1",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s3",
+            "to_state": "ready"
+          },
+          "event_id": 18,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s3",
+            "to_state": "sent"
+          },
+          "event_id": 19,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s3",
+            "to_state": "received"
+          },
+          "event_id": 20,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s3",
+            "to_state": "executing"
+          },
+          "event_id": 21,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s3",
+            "to_state": "executed"
+          },
+          "event_id": 22,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s3",
+            "to_state": "proof_submitted"
+          },
+          "event_id": 23,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s3",
+            "to_state": "proof_checked"
+          },
+          "event_id": 24,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s3",
+            "to_state": "completed"
+          },
+          "event_id": 25,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s3"
+          },
+          "event_id": 26,
+          "event_type": "accepted_output",
+          "object_id": "intake04-2:t:s3",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s5",
+            "to_state": "ready"
+          },
+          "event_id": 27,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s5",
+            "to_state": "sent"
+          },
+          "event_id": 28,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s5",
+            "to_state": "received"
+          },
+          "event_id": 29,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s5",
+            "to_state": "executing"
+          },
+          "event_id": 30,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s5",
+            "to_state": "executed"
+          },
+          "event_id": 31,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s5",
+            "to_state": "proof_submitted"
+          },
+          "event_id": 32,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s5",
+            "to_state": "proof_checked"
+          },
+          "event_id": 33,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s5",
+            "to_state": "completed"
+          },
+          "event_id": 34,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s5"
+          },
+          "event_id": 35,
+          "event_type": "accepted_output",
+          "object_id": "intake04-2:t:s5",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "created",
+            "subject": "intake04-2:t:s6",
+            "to_state": "ready"
+          },
+          "event_id": 36,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "ready",
+            "subject": "intake04-2:t:s6",
+            "to_state": "sent"
+          },
+          "event_id": 37,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "sent",
+            "subject": "intake04-2:t:s6",
+            "to_state": "received"
+          },
+          "event_id": 38,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "received",
+            "subject": "intake04-2:t:s6",
+            "to_state": "executing"
+          },
+          "event_id": 39,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2:t:s6",
+            "to_state": "executed"
+          },
+          "event_id": 40,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executed",
+            "subject": "intake04-2:t:s6",
+            "to_state": "proof_submitted"
+          },
+          "event_id": 41,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_submitted",
+            "subject": "intake04-2:t:s6",
+            "to_state": "proof_checked"
+          },
+          "event_id": 42,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_checked",
+            "subject": "intake04-2:t:s6",
+            "to_state": "completed"
+          },
+          "event_id": 43,
+          "event_type": "state_transition",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "evidence_id": "intake04-2:evidence:s6"
+          },
+          "event_id": 44,
+          "event_type": "accepted_output",
+          "object_id": "intake04-2:t:s6",
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "executing",
+            "subject": "intake04-2",
+            "to_state": "result"
+          },
+          "event_id": 45,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "result",
+            "subject": "intake04-2",
+            "to_state": "proof_check"
+          },
+          "event_id": 46,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        },
+        {
+          "actor_ref": "pes-local/v2",
+          "data": {
+            "from_state": "proof_check",
+            "subject": "intake04-2",
+            "to_state": "completed"
+          },
+          "event_id": 47,
+          "event_type": "state_transition",
+          "object_id": null,
+          "occurred_at": "2026-12-04 22:29:09",
+          "run_id": "intake04-2"
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_id": null,
+          "attempt_id": "intake04-2:attempt:s1",
+          "captured_at": "2026-12-04 22:29:09",
+          "evidence_id": "intake04-2:evidence:s1",
+          "kind": "operation_result",
+          "payload": [
+            [
+              "Food",
+              1200
+            ],
+            [
+              "Food",
+              800
+            ],
+            [
+              "Tools",
+              2500
+            ],
+            [
+              "Tools",
+              -500
+            ]
+          ]
+        },
+        {
+          "artifact_id": null,
+          "attempt_id": "intake04-2:attempt:s3",
+          "captured_at": "2026-12-04 22:29:09",
+          "evidence_id": "intake04-2:evidence:s3",
+          "kind": "operation_result",
+          "payload": 4
+        },
+        {
+          "artifact_id": null,
+          "attempt_id": "intake04-2:attempt:s5",
+          "captured_at": "2026-12-04 22:29:09",
+          "evidence_id": "intake04-2:evidence:s5",
+          "kind": "operation_result",
+          "payload": {
+            "amount_cents_by_category": {
+              "Food": 2000,
+              "Tools": 2000
+            },
+            "row_count": 4,
+            "total_cents": 4000
+          }
+        },
+        {
+          "artifact_id": null,
+          "attempt_id": "intake04-2:attempt:s6",
+          "captured_at": "2026-12-04 22:29:09",
+          "evidence_id": "intake04-2:evidence:s6",
+          "kind": "operation_result",
+          "payload": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents"
+        }
+      ],
+      "failures": [],
+      "format": "pes/terminal-receipt/v2",
+      "graph": [
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:fact:source",
+          "relation": "describes",
+          "to_id": "intake04-2:resource:source"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:resource:source",
+          "relation": "contains",
+          "to_id": "intake04-2:input:source"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s1",
+          "relation": "uses",
+          "to_id": "intake04-2:resource:source"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s1",
+          "relation": "runs_on",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s3",
+          "relation": "runs_on",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s5",
+          "relation": "runs_on",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s6",
+          "relation": "runs_on",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s1",
+          "relation": "implements",
+          "to_id": "intake04-2:w:s1"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s1",
+          "relation": "routed_to",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s3",
+          "relation": "implements",
+          "to_id": "intake04-2:w:s3"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s3",
+          "relation": "routed_to",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s5",
+          "relation": "implements",
+          "to_id": "intake04-2:w:s5"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s5",
+          "relation": "routed_to",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s6",
+          "relation": "implements",
+          "to_id": "intake04-2:w:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s6",
+          "relation": "routed_to",
+          "to_id": "local:pure/v2"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:work",
+          "relation": "parent_of",
+          "to_id": "intake04-2:w:s1"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:work",
+          "relation": "parent_of",
+          "to_id": "intake04-2:w:s3"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:work",
+          "relation": "parent_of",
+          "to_id": "intake04-2:w:s5"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:work",
+          "relation": "parent_of",
+          "to_id": "intake04-2:w:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s1",
+          "relation": "requires_work",
+          "to_id": "intake04-2:w:s3"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s1",
+          "relation": "requires_work",
+          "to_id": "intake04-2:w:s5"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s3",
+          "relation": "requires_work",
+          "to_id": "intake04-2:w:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:w:s5",
+          "relation": "requires_work",
+          "to_id": "intake04-2:w:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s1",
+          "relation": "requires_ticket",
+          "to_id": "intake04-2:t:s3"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s1",
+          "relation": "requires_ticket",
+          "to_id": "intake04-2:t:s5"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s3",
+          "relation": "requires_ticket",
+          "to_id": "intake04-2:t:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:t:s5",
+          "relation": "requires_ticket",
+          "to_id": "intake04-2:t:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:start",
+          "relation": "process_flow",
+          "to_id": "intake04-2:n:s1"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:n:s1",
+          "relation": "process_flow",
+          "to_id": "intake04-2:n:s3"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:n:s1",
+          "relation": "process_flow",
+          "to_id": "intake04-2:n:s5"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:n:s3",
+          "relation": "process_flow",
+          "to_id": "intake04-2:n:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:n:s5",
+          "relation": "process_flow",
+          "to_id": "intake04-2:n:s6"
+        },
+        {
+          "context_run_id": "intake04-2",
+          "from_id": "intake04-2:n:s6",
+          "relation": "process_flow",
+          "to_id": "intake04-2:end"
+        }
+      ],
+      "intake": [
+        {
+          "content": "Prepare an expense report",
+          "created_at": "2026-12-04 22:29:09",
+          "message_id": "intake04-2:message",
+          "ordinal": 1,
+          "role": "human",
+          "run_id": "intake04-2"
+        }
+      ],
+      "intent": [
+        {
+          "category_id": null,
+          "intent_id": "intake04-2:intent",
+          "parent_intent_id": null,
+          "parsed_goal": "Prepare an expense report",
+          "revision_no": 1,
+          "run_id": "intake04-2",
+          "source_message_id": "intake04-2:message",
+          "status": "validated",
+          "supersedes_id": null
+        }
+      ],
+      "knowledge": [
+        {
+          "epistemic_status": "verified",
+          "fact_id": "intake04-2:fact:source",
+          "observed_at": null,
+          "predicate": "sha256",
+          "recorded_at": "2026-12-04 22:29:09",
+          "source_ref": "intake04-2:input:source",
+          "subject_id": "intake04-2:resource:source",
+          "supersedes_id": null,
+          "value": "85fac1a55ce8900f98c7796932a5bfc699a1fd6b2d04ace99c13cbcb18bf47ef"
+        }
+      ],
+      "list": [
+        {
+          "description": "Prepare an expense report",
+          "kind": "group",
+          "label": "Prepare an expense report",
+          "ordinal": 1,
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:work"
+        },
+        {
+          "description": "Normalize expenses",
+          "kind": "action",
+          "label": "Normalize expenses",
+          "ordinal": 2,
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s1"
+        },
+        {
+          "description": "Count rows",
+          "kind": "action",
+          "label": "Count rows",
+          "ordinal": 3,
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s3"
+        },
+        {
+          "description": "Group category totals",
+          "kind": "action",
+          "label": "Group category totals",
+          "ordinal": 4,
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s5"
+        },
+        {
+          "description": "Render reconciled report",
+          "kind": "action",
+          "label": "Render reconciled report",
+          "ordinal": 5,
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s6"
+        }
+      ],
+      "objects": [
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Normalize expenses",
+          "location": null,
+          "object_id": "intake04-2:attempt:s1",
+          "object_type": "attempt",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Count rows",
+          "location": null,
+          "object_id": "intake04-2:attempt:s3",
+          "object_type": "attempt",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Group category totals",
+          "location": null,
+          "object_id": "intake04-2:attempt:s5",
+          "object_type": "attempt",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Render reconciled report",
+          "location": null,
+          "object_id": "intake04-2:attempt:s6",
+          "object_type": "attempt",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "End",
+          "location": null,
+          "object_id": "intake04-2:end",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Observed typed output",
+          "location": null,
+          "object_id": "intake04-2:evidence:s1",
+          "object_type": "evidence",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Observed typed output",
+          "location": null,
+          "object_id": "intake04-2:evidence:s3",
+          "object_type": "evidence",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Observed typed output",
+          "location": null,
+          "object_id": "intake04-2:evidence:s5",
+          "object_type": "evidence",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Observed typed output",
+          "location": null,
+          "object_id": "intake04-2:evidence:s6",
+          "object_type": "evidence",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "source fingerprint",
+          "location": null,
+          "object_id": "intake04-2:fact:source",
+          "object_type": "fact",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "source",
+          "location": null,
+          "object_id": "intake04-2:input:source",
+          "object_type": "artifact",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Prepare an expense report",
+          "location": null,
+          "object_id": "intake04-2:intent",
+          "object_type": "intent",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Normalize expenses",
+          "location": null,
+          "object_id": "intake04-2:n:s1",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Count rows",
+          "location": null,
+          "object_id": "intake04-2:n:s3",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Group category totals",
+          "location": null,
+          "object_id": "intake04-2:n:s5",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Render reconciled report",
+          "location": null,
+          "object_id": "intake04-2:n:s6",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Prepare an expense report",
+          "location": null,
+          "object_id": "intake04-2:plan",
+          "object_type": "plan",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Dependency DAG projection",
+          "location": null,
+          "object_id": "intake04-2:process",
+          "object_type": "process",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "source",
+          "location": null,
+          "object_id": "intake04-2:resource:source",
+          "object_type": "resource",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Start",
+          "location": null,
+          "object_id": "intake04-2:start",
+          "object_type": "process_node",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Normalize expenses",
+          "location": null,
+          "object_id": "intake04-2:t:s1",
+          "object_type": "ticket",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Count rows",
+          "location": null,
+          "object_id": "intake04-2:t:s3",
+          "object_type": "ticket",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Group category totals",
+          "location": null,
+          "object_id": "intake04-2:t:s5",
+          "object_type": "ticket",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Render reconciled report",
+          "location": null,
+          "object_id": "intake04-2:t:s6",
+          "object_type": "ticket",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Normalize expenses",
+          "location": null,
+          "object_id": "intake04-2:w:s1",
+          "object_type": "work_item",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Count rows",
+          "location": null,
+          "object_id": "intake04-2:w:s3",
+          "object_type": "work_item",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Group category totals",
+          "location": null,
+          "object_id": "intake04-2:w:s5",
+          "object_type": "work_item",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Render reconciled report",
+          "location": null,
+          "object_id": "intake04-2:w:s6",
+          "object_type": "work_item",
+          "run_id": "intake04-2"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "label": "Prepare an expense report",
+          "location": null,
+          "object_id": "intake04-2:work",
+          "object_type": "work_item",
+          "run_id": "intake04-2"
+        }
+      ],
+      "operations": [
+        {
+          "deterministic": 1,
+          "handler_ref": "local:normalize",
+          "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "csv": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "csv"
+            ],
+            "type": "object"
+          },
+          "name": "Normalize expenses",
+          "operation_id": "csv.normalize/v1",
+          "output_schema": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "output_type_id": "expense.rows/v1",
+          "validator_ref": "check_normalize",
+          "verification_status": "verified",
+          "version_no": 1
+        },
+        {
+          "deterministic": 1,
+          "handler_ref": "local:count",
+          "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "type": "object"
+          },
+          "name": "Count rows",
+          "operation_id": "rows.count/v1",
+          "output_schema": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "output_type_id": "expense.count/v1",
+          "validator_ref": "check_count",
+          "verification_status": "verified",
+          "version_no": 1
+        },
+        {
+          "deterministic": 1,
+          "handler_ref": "local:summarize",
+          "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "items": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "type": "object"
+          },
+          "name": "Group category totals",
+          "operation_id": "rows.summary/v1",
+          "output_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "amount_cents_by_category": {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              "row_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total_cents": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "amount_cents_by_category",
+              "row_count",
+              "total_cents"
+            ],
+            "type": "object"
+          },
+          "output_type_id": "expense.summary/v1",
+          "validator_ref": "check_summary",
+          "verification_status": "verified",
+          "version_no": 1
+        },
+        {
+          "deterministic": 1,
+          "handler_ref": "local:report",
+          "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "summary": {
+                "additionalProperties": false,
+                "properties": {
+                  "amount_cents_by_category": {
+                    "additionalProperties": {
+                      "type": "integer"
+                    },
+                    "type": "object"
+                  },
+                  "row_count": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "total_cents": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "amount_cents_by_category",
+                  "row_count",
+                  "total_cents"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "count",
+              "summary"
+            ],
+            "type": "object"
+          },
+          "name": "Render reconciled report",
+          "operation_id": "summary.report/v1",
+          "output_schema": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "output_type_id": "expense.report/v1",
+          "validator_ref": "check_report",
+          "verification_status": "verified",
+          "version_no": 1
+        }
+      ],
+      "output": {
+        "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents"
+      },
+      "outputs": [
+        {
+          "output_name": "result",
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s6"
+        }
+      ],
+      "plans": [
+        {
+          "intent_id": "intake04-2:intent",
+          "plan_id": "intake04-2:plan",
+          "revision_no": 1,
+          "run_id": "intake04-2",
+          "status": "approved",
+          "supersedes_id": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "description": "Supplied typed input",
+          "prerequisite_id": "intake04-2:pre:source",
+          "related_object_id": "intake04-2:resource:source",
+          "required": 1,
+          "resolution_ref": null,
+          "run_id": "intake04-2",
+          "source_ref": "intake04-2:input:source",
+          "status": "satisfied"
+        }
+      ],
+      "proof": [
+        {
+          "attempt_id": "intake04-2:attempt:s1",
+          "check_id": "intake04-2:t:s1:check",
+          "checked_at": "2026-12-04 22:29:09",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "evidence_id": "intake04-2:evidence:s1",
+          "requirement_id": "intake04-2:t:s1:proof",
+          "result": "pass",
+          "validator_ref": "check_normalize"
+        },
+        {
+          "attempt_id": "intake04-2:attempt:s3",
+          "check_id": "intake04-2:t:s3:check",
+          "checked_at": "2026-12-04 22:29:09",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "evidence_id": "intake04-2:evidence:s3",
+          "requirement_id": "intake04-2:t:s3:proof",
+          "result": "pass",
+          "validator_ref": "check_count"
+        },
+        {
+          "attempt_id": "intake04-2:attempt:s5",
+          "check_id": "intake04-2:t:s5:check",
+          "checked_at": "2026-12-04 22:29:09",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "evidence_id": "intake04-2:evidence:s5",
+          "requirement_id": "intake04-2:t:s5:proof",
+          "result": "pass",
+          "validator_ref": "check_summary"
+        },
+        {
+          "attempt_id": "intake04-2:attempt:s6",
+          "check_id": "intake04-2:t:s6:check",
+          "checked_at": "2026-12-04 22:29:09",
+          "details": {
+            "accepted": true,
+            "error": null
+          },
+          "evidence_id": "intake04-2:evidence:s6",
+          "requirement_id": "intake04-2:t:s6:proof",
+          "result": "pass",
+          "validator_ref": "check_report"
+        }
+      ],
+      "proof_requirements": [
+        {
+          "criteria": {
+            "required": true
+          },
+          "description": "Reconcile each normalized row with source CSV",
+          "required": 1,
+          "requirement_id": "intake04-2:t:s1:proof",
+          "ticket_id": "intake04-2:t:s1",
+          "validator_ref": "check_normalize"
+        },
+        {
+          "criteria": {
+            "required": true
+          },
+          "description": "Independent iteration count",
+          "required": 1,
+          "requirement_id": "intake04-2:t:s3:proof",
+          "ticket_id": "intake04-2:t:s3",
+          "validator_ref": "check_count"
+        },
+        {
+          "criteria": {
+            "required": true
+          },
+          "description": "Independently reconcile groups and total",
+          "required": 1,
+          "requirement_id": "intake04-2:t:s5:proof",
+          "ticket_id": "intake04-2:t:s5",
+          "validator_ref": "check_summary"
+        },
+        {
+          "criteria": {
+            "required": true
+          },
+          "description": "Verify independent count, total and rendered category lines",
+          "required": 1,
+          "requirement_id": "intake04-2:t:s6:proof",
+          "ticket_id": "intake04-2:t:s6",
+          "validator_ref": "check_report"
+        }
+      ],
+      "proposal": [
+        {
+          "fingerprint": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+          "proposal": {
+            "format": "pes/plan/v1",
+            "inputs": {
+              "source": {
+                "type": "expense.csv/v1",
+                "value": "category,amount_cents\nFood,1200\nFood,800\nTools,2500\nTools,-500\n"
+              }
+            },
+            "intent": "Prepare an expense report",
+            "outputs": {
+              "result": {
+                "step": "s6"
+              }
+            },
+            "steps": [
+              {
+                "bindings": {
+                  "csv": {
+                    "input": "source"
+                  }
+                },
+                "id": "s1",
+                "operation": "csv.normalize/v1"
+              },
+              {
+                "bindings": {
+                  "rows": {
+                    "step": "s1"
+                  }
+                },
+                "id": "s3",
+                "operation": "rows.count/v1"
+              },
+              {
+                "bindings": {
+                  "rows": {
+                    "step": "s1"
+                  }
+                },
+                "id": "s5",
+                "operation": "rows.summary/v1"
+              },
+              {
+                "bindings": {
+                  "count": {
+                    "step": "s3"
+                  },
+                  "summary": {
+                    "step": "s5"
+                  }
+                },
+                "id": "s6",
+                "operation": "summary.report/v1"
+              }
+            ]
+          },
+          "run_id": "intake04-2"
+        }
+      ],
+      "requirements": [
+        {
+          "description": "Declared plan outputs",
+          "intent_id": "intake04-2:intent",
+          "item_id": "intake04-2:goal",
+          "kind": "want",
+          "related_object_id": null,
+          "required": 1,
+          "source_message_id": "intake04-2:message",
+          "status": "confirmed",
+          "value": {
+            "result": {
+              "step": "s6"
+            }
+          }
+        },
+        {
+          "description": "source",
+          "intent_id": "intake04-2:intent",
+          "item_id": "intake04-2:has:source",
+          "kind": "has",
+          "related_object_id": null,
+          "required": 1,
+          "source_message_id": "intake04-2:message",
+          "status": "confirmed",
+          "value": {
+            "sha256": "85fac1a55ce8900f98c7796932a5bfc699a1fd6b2d04ace99c13cbcb18bf47ef",
+            "type": "expense.csv/v1"
+          }
+        }
+      ],
+      "resolutions": [],
+      "resources": [
+        {
+          "authorization": "authorized",
+          "availability": "available",
+          "checked_at": null,
+          "credential_ref": null,
+          "locator": "intake04-2:input:source",
+          "purpose": "expense.csv/v1",
+          "resource_id": "intake04-2:resource:source",
+          "resource_type": "data"
+        }
+      ],
+      "routing": [
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:0",
+          "from_name": "Start",
+          "from_node_id": "intake04-2:start",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "Normalize expenses",
+          "to_node_id": "intake04-2:n:s1"
+        },
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:1",
+          "from_name": "Normalize expenses",
+          "from_node_id": "intake04-2:n:s1",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "Count rows",
+          "to_node_id": "intake04-2:n:s3"
+        },
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:2",
+          "from_name": "Normalize expenses",
+          "from_node_id": "intake04-2:n:s1",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "Group category totals",
+          "to_node_id": "intake04-2:n:s5"
+        },
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:3",
+          "from_name": "Count rows",
+          "from_node_id": "intake04-2:n:s3",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "Render reconciled report",
+          "to_node_id": "intake04-2:n:s6"
+        },
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:4",
+          "from_name": "Group category totals",
+          "from_node_id": "intake04-2:n:s5",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "Render reconciled report",
+          "to_node_id": "intake04-2:n:s6"
+        },
+        {
+          "condition": null,
+          "flow_id": "intake04-2:flow:5",
+          "from_name": "Render reconciled report",
+          "from_node_id": "intake04-2:n:s6",
+          "is_default": 0,
+          "process_id": "intake04-2:process",
+          "to_name": "End",
+          "to_node_id": "intake04-2:end"
+        }
+      ],
+      "run": {
+        "created_at": "2026-12-04 22:29:09",
+        "finished_at": "2026-12-04 22:29:09",
+        "parent_run_id": null,
+        "run_id": "intake04-2",
+        "status": "completed",
+        "version_id": "PES-V2-DRAFT-01"
+      },
+      "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+      "state_updates": [
+        {
+          "after": [
+            [
+              "Food",
+              1200
+            ],
+            [
+              "Food",
+              800
+            ],
+            [
+              "Tools",
+              2500
+            ],
+            [
+              "Tools",
+              -500
+            ]
+          ],
+          "applied_at": "2026-12-04 22:29:09",
+          "before": null,
+          "event_id": 17,
+          "field_name": "accepted_output",
+          "target_id": "intake04-2:t:s1",
+          "update_id": "intake04-2:t:s1:state"
+        },
+        {
+          "after": 4,
+          "applied_at": "2026-12-04 22:29:09",
+          "before": null,
+          "event_id": 26,
+          "field_name": "accepted_output",
+          "target_id": "intake04-2:t:s3",
+          "update_id": "intake04-2:t:s3:state"
+        },
+        {
+          "after": {
+            "amount_cents_by_category": {
+              "Food": 2000,
+              "Tools": 2000
+            },
+            "row_count": 4,
+            "total_cents": 4000
+          },
+          "applied_at": "2026-12-04 22:29:09",
+          "before": null,
+          "event_id": 35,
+          "field_name": "accepted_output",
+          "target_id": "intake04-2:t:s5",
+          "update_id": "intake04-2:t:s5:state"
+        },
+        {
+          "after": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+          "applied_at": "2026-12-04 22:29:09",
+          "before": null,
+          "event_id": 44,
+          "field_name": "accepted_output",
+          "target_id": "intake04-2:t:s6",
+          "update_id": "intake04-2:t:s6:state"
+        }
+      ],
+      "stop_reason": null,
+      "tickets": [
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "current_state": "completed",
+          "destination_ref": "local:pure/v2",
+          "expected_output": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "idempotency_key": "intake04-2:t:s1",
+          "input": {
+            "csv": {
+              "artifact": "intake04-2:input:source"
+            }
+          },
+          "operation_id": "csv.normalize/v1",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s1",
+          "requirements": {
+            "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+            "pure_local": true
+          },
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s1",
+          "work_id": "intake04-2:w:s1"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "current_state": "completed",
+          "destination_ref": "local:pure/v2",
+          "expected_output": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "idempotency_key": "intake04-2:t:s3",
+          "input": {
+            "rows": {
+              "ticket": "intake04-2:t:s1"
+            }
+          },
+          "operation_id": "rows.count/v1",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s3",
+          "requirements": {
+            "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+            "pure_local": true
+          },
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s3",
+          "work_id": "intake04-2:w:s3"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "current_state": "completed",
+          "destination_ref": "local:pure/v2",
+          "expected_output": {
+            "additionalProperties": false,
+            "properties": {
+              "amount_cents_by_category": {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              "row_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "total_cents": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "amount_cents_by_category",
+              "row_count",
+              "total_cents"
+            ],
+            "type": "object"
+          },
+          "idempotency_key": "intake04-2:t:s5",
+          "input": {
+            "rows": {
+              "ticket": "intake04-2:t:s1"
+            }
+          },
+          "operation_id": "rows.summary/v1",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s5",
+          "requirements": {
+            "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+            "pure_local": true
+          },
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s5",
+          "work_id": "intake04-2:w:s5"
+        },
+        {
+          "created_at": "2026-12-04 22:29:09",
+          "current_state": "completed",
+          "destination_ref": "local:pure/v2",
+          "expected_output": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "idempotency_key": "intake04-2:t:s6",
+          "input": {
+            "count": {
+              "ticket": "intake04-2:t:s3"
+            },
+            "summary": {
+              "ticket": "intake04-2:t:s5"
+            }
+          },
+          "operation_id": "summary.report/v1",
+          "plan_id": "intake04-2:plan",
+          "process_node_id": "intake04-2:n:s6",
+          "requirements": {
+            "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+            "pure_local": true
+          },
+          "run_id": "intake04-2",
+          "ticket_id": "intake04-2:t:s6",
+          "work_id": "intake04-2:w:s6"
+        }
+      ],
+      "transitions": [
+        {
+          "event_id": 2,
+          "from_state": "intake",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "parsed",
+          "transition_id": 1
+        },
+        {
+          "event_id": 3,
+          "from_state": "parsed",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "validated",
+          "transition_id": 2
+        },
+        {
+          "event_id": 4,
+          "from_state": "validated",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "planned",
+          "transition_id": 3
+        },
+        {
+          "event_id": 5,
+          "from_state": "planned",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "structured",
+          "transition_id": 4
+        },
+        {
+          "event_id": 6,
+          "from_state": "structured",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "ticketed",
+          "transition_id": 5
+        },
+        {
+          "event_id": 7,
+          "from_state": "ticketed",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "ready",
+          "transition_id": 6
+        },
+        {
+          "event_id": 8,
+          "from_state": "ready",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "executing",
+          "transition_id": 7
+        },
+        {
+          "event_id": 9,
+          "from_state": "created",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "ready",
+          "transition_id": 8
+        },
+        {
+          "event_id": 10,
+          "from_state": "ready",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "sent",
+          "transition_id": 9
+        },
+        {
+          "event_id": 11,
+          "from_state": "sent",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "received",
+          "transition_id": 10
+        },
+        {
+          "event_id": 12,
+          "from_state": "received",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "executing",
+          "transition_id": 11
+        },
+        {
+          "event_id": 13,
+          "from_state": "executing",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "executed",
+          "transition_id": 12
+        },
+        {
+          "event_id": 14,
+          "from_state": "executed",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "proof_submitted",
+          "transition_id": 13
+        },
+        {
+          "event_id": 15,
+          "from_state": "proof_submitted",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "proof_checked",
+          "transition_id": 14
+        },
+        {
+          "event_id": 16,
+          "from_state": "proof_checked",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s1",
+          "to_state": "completed",
+          "transition_id": 15
+        },
+        {
+          "event_id": 18,
+          "from_state": "created",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "ready",
+          "transition_id": 16
+        },
+        {
+          "event_id": 19,
+          "from_state": "ready",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "sent",
+          "transition_id": 17
+        },
+        {
+          "event_id": 20,
+          "from_state": "sent",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "received",
+          "transition_id": 18
+        },
+        {
+          "event_id": 21,
+          "from_state": "received",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "executing",
+          "transition_id": 19
+        },
+        {
+          "event_id": 22,
+          "from_state": "executing",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "executed",
+          "transition_id": 20
+        },
+        {
+          "event_id": 23,
+          "from_state": "executed",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "proof_submitted",
+          "transition_id": 21
+        },
+        {
+          "event_id": 24,
+          "from_state": "proof_submitted",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "proof_checked",
+          "transition_id": 22
+        },
+        {
+          "event_id": 25,
+          "from_state": "proof_checked",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s3",
+          "to_state": "completed",
+          "transition_id": 23
+        },
+        {
+          "event_id": 27,
+          "from_state": "created",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "ready",
+          "transition_id": 24
+        },
+        {
+          "event_id": 28,
+          "from_state": "ready",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "sent",
+          "transition_id": 25
+        },
+        {
+          "event_id": 29,
+          "from_state": "sent",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "received",
+          "transition_id": 26
+        },
+        {
+          "event_id": 30,
+          "from_state": "received",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "executing",
+          "transition_id": 27
+        },
+        {
+          "event_id": 31,
+          "from_state": "executing",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "executed",
+          "transition_id": 28
+        },
+        {
+          "event_id": 32,
+          "from_state": "executed",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "proof_submitted",
+          "transition_id": 29
+        },
+        {
+          "event_id": 33,
+          "from_state": "proof_submitted",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "proof_checked",
+          "transition_id": 30
+        },
+        {
+          "event_id": 34,
+          "from_state": "proof_checked",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s5",
+          "to_state": "completed",
+          "transition_id": 31
+        },
+        {
+          "event_id": 36,
+          "from_state": "created",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "ready",
+          "transition_id": 32
+        },
+        {
+          "event_id": 37,
+          "from_state": "ready",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "sent",
+          "transition_id": 33
+        },
+        {
+          "event_id": 38,
+          "from_state": "sent",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "received",
+          "transition_id": 34
+        },
+        {
+          "event_id": 39,
+          "from_state": "received",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "executing",
+          "transition_id": 35
+        },
+        {
+          "event_id": 40,
+          "from_state": "executing",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "executed",
+          "transition_id": 36
+        },
+        {
+          "event_id": 41,
+          "from_state": "executed",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "proof_submitted",
+          "transition_id": 37
+        },
+        {
+          "event_id": 42,
+          "from_state": "proof_submitted",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "proof_checked",
+          "transition_id": 38
+        },
+        {
+          "event_id": 43,
+          "from_state": "proof_checked",
+          "machine": "ticket",
+          "object_ref": "intake04-2:t:s6",
+          "to_state": "completed",
+          "transition_id": 39
+        },
+        {
+          "event_id": 45,
+          "from_state": "executing",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "result",
+          "transition_id": 40
+        },
+        {
+          "event_id": 46,
+          "from_state": "result",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "proof_check",
+          "transition_id": 41
+        },
+        {
+          "event_id": 47,
+          "from_state": "proof_check",
+          "machine": "run",
+          "object_ref": "intake04-2",
+          "to_state": "completed",
+          "transition_id": 42
+        }
+      ],
+      "tree": [
+        {
+          "depth": 0,
+          "label": "Prepare an expense report",
+          "parent_work_id": null,
+          "path": "00000001",
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:work"
+        },
+        {
+          "depth": 1,
+          "label": "Normalize expenses",
+          "parent_work_id": "intake04-2:work",
+          "path": "00000001/00000002",
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s1"
+        },
+        {
+          "depth": 1,
+          "label": "Count rows",
+          "parent_work_id": "intake04-2:work",
+          "path": "00000001/00000003",
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s3"
+        },
+        {
+          "depth": 1,
+          "label": "Group category totals",
+          "parent_work_id": "intake04-2:work",
+          "path": "00000001/00000004",
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s5"
+        },
+        {
+          "depth": 1,
+          "label": "Render reconciled report",
+          "parent_work_id": "intake04-2:work",
+          "path": "00000001/00000005",
+          "plan_id": "intake04-2:plan",
+          "work_id": "intake04-2:w:s6"
+        }
+      ],
+      "validation": [
+        {
+          "check_name": "gate_decision",
+          "created_at": "2026-12-04 22:29:09",
+          "evidence": {
+            "reason": null
+          },
+          "gate": "intake",
+          "intent_id": "intake04-2:intent",
+          "result": "pass",
+          "validation_id": "intake04-2:validation"
+        }
+      ],
+      "workflow": "capability-plan/v1"
+    }
+  },
+  "health": {
+    "integrity": "ok",
+    "foreign_key_violations": [],
+    "unmapped_storage": [],
+    "coverage": [
+      {
+        "component_id": "PES-V2-DRAFT-01:ROOT",
+        "code": "ROOT",
+        "name": "PES V2",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0",
+        "code": "0",
+        "name": "System and prompt architecture",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.1",
+        "code": "0.1",
+        "name": "Master prompt architecture",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.2",
+        "code": "0.2",
+        "name": "Macro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.3",
+        "code": "0.3",
+        "name": "Micro prompts",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.4",
+        "code": "0.4",
+        "name": "Prompt index",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.5",
+        "code": "0.5",
+        "name": "Prompt hierarchy",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.6",
+        "code": "0.6",
+        "name": "Prompt-to-component relationships",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.7",
+        "code": "0.7",
+        "name": "Prompt-to-ticket relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.8",
+        "code": "0.8",
+        "name": "Prompt inputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.9",
+        "code": "0.9",
+        "name": "Prompt outputs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.10",
+        "code": "0.10",
+        "name": "Prompt transitions",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.11",
+        "code": "0.11",
+        "name": "Prompt rules",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.12",
+        "code": "0.12",
+        "name": "Prompt gates",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.13",
+        "code": "0.13",
+        "name": "Prompt failure paths",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:0.14",
+        "code": "0.14",
+        "name": "Complete A to Z prompt coverage",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1",
+        "code": "1",
+        "name": "Intake and validation",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.1",
+        "code": "1.1",
+        "name": "Conversational script",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.2",
+        "code": "1.2",
+        "name": "Intention parsing",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.3",
+        "code": "1.3",
+        "name": "Intent sorting and binning",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.4",
+        "code": "1.4",
+        "name": "What the person has",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.5",
+        "code": "1.5",
+        "name": "What the person wants",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.6",
+        "code": "1.6",
+        "name": "Intent to has relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:1.7",
+        "code": "1.7",
+        "name": "Validation gate",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2",
+        "code": "2",
+        "name": "Knowledge and resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.1",
+        "code": "2.1",
+        "name": "Knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.2",
+        "code": "2.2",
+        "name": "Resources",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.3",
+        "code": "2.3",
+        "name": "Resource mapping",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.4",
+        "code": "2.4",
+        "name": "Knowledge graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.5",
+        "code": "2.5",
+        "name": "Resource graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.6",
+        "code": "2.6",
+        "name": "Knowledge to resource relationship",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:2.7",
+        "code": "2.7",
+        "name": "Dependency discovery",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3",
+        "code": "3",
+        "name": "Execution pipeline and structural evolution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.1",
+        "code": "3.1",
+        "name": "List",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.2",
+        "code": "3.2",
+        "name": "Tree",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.3",
+        "code": "3.3",
+        "name": "Dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.4",
+        "code": "3.4",
+        "name": "Dependency graph",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.5",
+        "code": "3.5",
+        "name": "Graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.6",
+        "code": "3.6",
+        "name": "BPMN",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.7",
+        "code": "3.7",
+        "name": "Ticket generation",
+        "origin": "original",
+        "storage_count": 9,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.8",
+        "code": "3.8",
+        "name": "Ticket",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.9",
+        "code": "3.9",
+        "name": "Ticket routing",
+        "origin": "original",
+        "storage_count": 9,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.10",
+        "code": "3.10",
+        "name": "Ticket lifecycle",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.11",
+        "code": "3.11",
+        "name": "Middle Box execution",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.12",
+        "code": "3.12",
+        "name": "Logs",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.13",
+        "code": "3.13",
+        "name": "Proof",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.14",
+        "code": "3.14",
+        "name": "Update",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.15",
+        "code": "3.15",
+        "name": "Failure and troubleshooting",
+        "origin": "original",
+        "storage_count": 7,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:3.16",
+        "code": "3.16",
+        "name": "JSON payload",
+        "origin": "original",
+        "storage_count": 6,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4",
+        "code": "4",
+        "name": "System-wide connections",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.1",
+        "code": "4.1",
+        "name": "Component identity",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.2",
+        "code": "4.2",
+        "name": "Component relationships",
+        "origin": "original",
+        "storage_count": 1,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.3",
+        "code": "4.3",
+        "name": "Component location",
+        "origin": "original",
+        "storage_count": 8,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.4",
+        "code": "4.4",
+        "name": "Component connections",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.5",
+        "code": "4.5",
+        "name": "Ticket to dependency",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.6",
+        "code": "4.6",
+        "name": "Ticket to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.7",
+        "code": "4.7",
+        "name": "Ticket to log",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.8",
+        "code": "4.8",
+        "name": "Log to update",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.9",
+        "code": "4.9",
+        "name": "Update to knowledge",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.10",
+        "code": "4.10",
+        "name": "Update to resources",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.11",
+        "code": "4.11",
+        "name": "Update to graph",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.12",
+        "code": "4.12",
+        "name": "Update to state",
+        "origin": "original",
+        "storage_count": 4,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.13",
+        "code": "4.13",
+        "name": "State to dependencies",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.14",
+        "code": "4.14",
+        "name": "Dependencies to next work",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.15",
+        "code": "4.15",
+        "name": "Failure to new ticket to intake",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.16",
+        "code": "4.16",
+        "name": "Execution lifecycle to JSON payload",
+        "origin": "original",
+        "storage_count": 5,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.17",
+        "code": "4.17",
+        "name": "JSON payload to audit record",
+        "origin": "original",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:4.18",
+        "code": "4.18",
+        "name": "JSON payload to final output",
+        "origin": "original",
+        "storage_count": 2,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      },
+      {
+        "component_id": "PES-V2-DRAFT-01:DB",
+        "code": "DB",
+        "name": "Canonical database",
+        "origin": "agreed_direction",
+        "storage_count": 3,
+        "prompt_candidate_count": 1,
+        "verified_implementations": 0
+      }
+    ],
+    "queue_counts": {
+      "finished": 1
+    }
+  },
+  "overview": {
+    "version": "1.0",
+    "counts": {
+      "components": 69,
+      "capability_contracts": 11,
+      "intake_sessions": 1,
+      "runs": 1,
+      "control_jobs": 1,
+      "experience_patterns": 0,
+      "recovery_cases": 0,
+      "development_audits": 0
+    },
+    "sessions": [
+      {
+        "session_id": "demo",
+        "created_at": "2026-12-04 22:29:09"
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "job-63b2d60b5eae4de0a1ab9abe5e90a612",
+        "kind": "intake",
+        "target": "2",
+        "approval_sha": "11a9a3d6797542b4318b52340699933915077e52721a34187a633bd7635a47db",
+        "run_id": "intake04-2",
+        "state": "finished",
+        "result_sha": "626de7b8acf842d340cda0a7f1f932651712aafa2f3c0f3f5bf24b35a16b0766",
+        "reason": "completed"
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "intake04-2",
+        "version_id": "PES-V2-DRAFT-01",
+        "parent_run_id": null,
+        "status": "completed",
+        "created_at": "2026-12-04 22:29:09",
+        "finished_at": "2026-12-04 22:29:09"
+      }
+    ],
+    "recovery": [],
+    "development": []
+  }
+}

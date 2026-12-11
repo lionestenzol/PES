@@ -1,0 +1,73 @@
+{
+  "passed": 15,
+  "checks": [
+    {
+      "test": "architecture source coverage",
+      "result": "PASS"
+    },
+    {
+      "test": "all components mapped to valid schema objects",
+      "result": "PASS"
+    },
+    {
+      "test": "every component has storage and candidate prompt coverage",
+      "result": "PASS"
+    },
+    {
+      "test": "missing requirement blocks validation",
+      "result": "PASS",
+      "rejection": "intent gate not passed"
+    },
+    {
+      "test": "work dependency cycle rejected",
+      "result": "PASS",
+      "rejection": "work dependency cycle"
+    },
+    {
+      "test": "hierarchy cycle rejected",
+      "result": "PASS",
+      "rejection": "work hierarchy cycle"
+    },
+    {
+      "test": "list/tree share all 3 work identities",
+      "result": "PASS"
+    },
+    {
+      "test": "ticket dependency cycle rejected",
+      "result": "PASS",
+      "rejection": "ticket dependency cycle"
+    },
+    {
+      "test": "dependent ticket blocked",
+      "result": "PASS",
+      "rejection": "ticket prerequisites not met"
+    },
+    {
+      "test": "T1 completion without accepted proof rejected",
+      "result": "PASS",
+      "rejection": "required proof missing or rejected"
+    },
+    {
+      "test": "T2 unlocks after T1 proof and completion",
+      "result": "PASS"
+    },
+    {
+      "test": "T2 completion without accepted proof rejected",
+      "result": "PASS",
+      "rejection": "required proof missing or rejected"
+    },
+    {
+      "test": "audit event mutation rejected",
+      "result": "PASS",
+      "rejection": "events are append-only"
+    },
+    {
+      "test": "foreign key integrity",
+      "result": "PASS"
+    },
+    {
+      "test": "SQLite integrity",
+      "result": "PASS"
+    }
+  ]
+}

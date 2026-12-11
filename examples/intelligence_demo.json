@@ -1,0 +1,4176 @@
+{
+  "missing_input": {
+    "review_id": 1,
+    "decision": {
+      "format": "pes/intake-decision/v1",
+      "status": "clarification",
+      "goal": null,
+      "sources": [],
+      "question": "Supply the required typed input for expense.report/v1 (or explicitly select multiple compatible sources).",
+      "reason": "No single supplied source can produce this goal"
+    },
+    "plan": null,
+    "plan_sha256": null,
+    "requires_approval": false
+  },
+  "expense_review": {
+    "review_id": 2,
+    "decision": {
+      "format": "pes/intake-decision/v1",
+      "status": "proposed",
+      "goal": "expense.report/v1",
+      "sources": [
+        "source"
+      ],
+      "question": null,
+      "reason": "Catalog-compatible goal and sources; semantic approval required"
+    },
+    "plan": {
+      "format": "pes/plan/v1",
+      "intent": "Prepare an expense report",
+      "inputs": {
+        "source": {
+          "type": "expense.csv/v1",
+          "value": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n"
+        }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "operation": "csv.normalize/v1",
+          "bindings": {
+            "csv": {
+              "input": "source"
+            }
+          }
+        },
+        {
+          "id": "s3",
+          "operation": "rows.count/v1",
+          "bindings": {
+            "rows": {
+              "step": "s1"
+            }
+          }
+        },
+        {
+          "id": "s5",
+          "operation": "rows.summary/v1",
+          "bindings": {
+            "rows": {
+              "step": "s1"
+            }
+          }
+        },
+        {
+          "id": "s6",
+          "operation": "summary.report/v1",
+          "bindings": {
+            "summary": {
+              "step": "s5"
+            },
+            "count": {
+              "step": "s3"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "result": {
+          "step": "s6"
+        }
+      }
+    },
+    "plan_sha256": "c5114832be63127978e39828e5b42fc0ecc6026b73c1820f98b053d1bdf79f56",
+    "requires_approval": true
+  },
+  "expense_approval": {
+    "approved_review": 2,
+    "plan_sha256": "c5114832be63127978e39828e5b42fc0ecc6026b73c1820f98b053d1bdf79f56"
+  },
+  "expense_history": {
+    "session": "expense",
+    "dialogue": [
+      {
+        "session_id": "expense",
+        "ordinal": 1,
+        "role": "human",
+        "content": "Prepare an expense report",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "session_id": "expense",
+        "ordinal": 2,
+        "role": "system",
+        "content": "Supply the required typed input for expense.report/v1 (or explicitly select multiple compatible sources).",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "session_id": "expense",
+        "ordinal": 3,
+        "role": "system",
+        "content": "Catalog-compatible goal and sources; semantic approval required",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "sources": {
+      "source": {
+        "type": "expense.csv/v1",
+        "sha256": "6db972b719b180836528fc6fb8e36fb98c3c1d5dbec4b844421c3a4d00edf095"
+      }
+    },
+    "decisions": [
+      {
+        "decision_id": 1,
+        "session_id": "expense",
+        "context_sha256": "b4c93a555d12580cda2f39d662008da74f7608d77ab08371df60abb184cf5089",
+        "mechanism": "local-rules/v1",
+        "response_json": "{\"decision\":{\"format\":\"pes/intake-decision/v1\",\"goal\":null,\"question\":\"Supply the required typed input for expense.report/v1 (or explicitly select multiple compatible sources).\",\"reason\":\"No single supplied source can produce this goal\",\"sources\":[],\"status\":\"clarification\"},\"raw_response\":{\"format\":\"pes/intake-decision/v1\",\"goal\":null,\"question\":\"Supply the required typed input for expense.report/v1 (or explicitly select multiple compatible sources).\",\"reason\":\"No single supplied source can produce this goal\",\"sources\":[],\"status\":\"clarification\"}}",
+        "status": "clarification",
+        "created_at": "2026-12-03 21:08:25",
+        "plan_sha256": null,
+        "approved_at": null,
+        "run_id": null
+      },
+      {
+        "decision_id": 2,
+        "session_id": "expense",
+        "context_sha256": "1824f5538bf77f5ebb985179561f8732d3530319daebed961ad71f3daa1c69cc",
+        "mechanism": "local-rules/v1",
+        "response_json": "{\"decision\":{\"format\":\"pes/intake-decision/v1\",\"goal\":\"expense.report/v1\",\"question\":null,\"reason\":\"Catalog-compatible goal and sources; semantic approval required\",\"sources\":[\"source\"],\"status\":\"proposed\"},\"raw_response\":{\"format\":\"pes/intake-decision/v1\",\"goal\":\"expense.report/v1\",\"question\":null,\"reason\":\"Catalog-compatible goal and sources; semantic approval required\",\"sources\":[\"source\"],\"status\":\"proposed\"}}",
+        "status": "proposed",
+        "created_at": "2026-12-03 21:08:25",
+        "plan_sha256": "c5114832be63127978e39828e5b42fc0ecc6026b73c1820f98b053d1bdf79f56",
+        "approved_at": "2026-12-03 21:08:25",
+        "run_id": "intake04-2"
+      }
+    ]
+  },
+  "expense_receipt": {
+    "format": "pes/terminal-receipt/v2",
+    "workflow": "capability-plan/v1",
+    "run": {
+      "run_id": "intake04-2",
+      "version_id": "PES-V2-DRAFT-01",
+      "parent_run_id": null,
+      "status": "completed",
+      "created_at": "2026-12-03 21:08:25",
+      "finished_at": "2026-12-03 21:08:25"
+    },
+    "output": {
+      "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents"
+    },
+    "stop_reason": null,
+    "intake": [
+      {
+        "message_id": "intake04-2:message",
+        "run_id": "intake04-2",
+        "ordinal": 1,
+        "role": "human",
+        "content": "Prepare an expense report",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "intent": [
+      {
+        "intent_id": "intake04-2:intent",
+        "run_id": "intake04-2",
+        "parent_intent_id": null,
+        "source_message_id": "intake04-2:message",
+        "category_id": null,
+        "parsed_goal": "Prepare an expense report",
+        "status": "validated",
+        "revision_no": 1,
+        "supersedes_id": null
+      }
+    ],
+    "requirements": [
+      {
+        "item_id": "intake04-2:goal",
+        "intent_id": "intake04-2:intent",
+        "kind": "want",
+        "description": "Declared plan outputs",
+        "value": {
+          "result": {
+            "step": "s6"
+          }
+        },
+        "required": 1,
+        "status": "confirmed",
+        "related_object_id": null,
+        "source_message_id": "intake04-2:message"
+      },
+      {
+        "item_id": "intake04-2:has:source",
+        "intent_id": "intake04-2:intent",
+        "kind": "has",
+        "description": "source",
+        "value": {
+          "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+          "type": "expense.csv/v1"
+        },
+        "required": 1,
+        "status": "confirmed",
+        "related_object_id": null,
+        "source_message_id": "intake04-2:message"
+      }
+    ],
+    "validation": [
+      {
+        "validation_id": "intake04-2:validation",
+        "intent_id": "intake04-2:intent",
+        "gate": "intake",
+        "check_name": "gate_decision",
+        "result": "pass",
+        "evidence": {
+          "reason": null
+        },
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "context": [
+      {
+        "context_id": "intake04-2:ctx:source",
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:resource:source",
+        "snapshot": {
+          "authorization": "supplied for run",
+          "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+          "type": "expense.csv/v1"
+        },
+        "captured_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "knowledge": [
+      {
+        "fact_id": "intake04-2:fact:source",
+        "subject_id": "intake04-2:resource:source",
+        "predicate": "sha256",
+        "value": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+        "source_ref": "intake04-2:input:source",
+        "epistemic_status": "verified",
+        "supersedes_id": null,
+        "observed_at": null,
+        "recorded_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "resources": [
+      {
+        "resource_id": "intake04-2:resource:source",
+        "resource_type": "data",
+        "locator": "intake04-2:input:source",
+        "purpose": "expense.csv/v1",
+        "availability": "available",
+        "authorization": "authorized",
+        "credential_ref": null,
+        "checked_at": null
+      }
+    ],
+    "prerequisites": [
+      {
+        "prerequisite_id": "intake04-2:pre:source",
+        "run_id": "intake04-2",
+        "description": "Supplied typed input",
+        "related_object_id": "intake04-2:resource:source",
+        "required": 1,
+        "status": "satisfied",
+        "source_ref": "intake04-2:input:source",
+        "resolution_ref": null
+      }
+    ],
+    "plans": [
+      {
+        "plan_id": "intake04-2:plan",
+        "run_id": "intake04-2",
+        "intent_id": "intake04-2:intent",
+        "revision_no": 1,
+        "supersedes_id": null,
+        "status": "approved"
+      }
+    ],
+    "list": [
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:work",
+        "ordinal": 1,
+        "kind": "group",
+        "label": "Prepare an expense report",
+        "description": "Prepare an expense report"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s1",
+        "ordinal": 2,
+        "kind": "action",
+        "label": "Normalize expenses",
+        "description": "Normalize expenses"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s3",
+        "ordinal": 3,
+        "kind": "action",
+        "label": "Count rows",
+        "description": "Count rows"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s5",
+        "ordinal": 4,
+        "kind": "action",
+        "label": "Group category totals",
+        "description": "Group category totals"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s6",
+        "ordinal": 5,
+        "kind": "action",
+        "label": "Render reconciled report",
+        "description": "Render reconciled report"
+      }
+    ],
+    "tree": [
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:work",
+        "parent_work_id": null,
+        "depth": 0,
+        "path": "00000001",
+        "label": "Prepare an expense report"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s1",
+        "parent_work_id": "intake04-2:work",
+        "depth": 1,
+        "path": "00000001/00000002",
+        "label": "Normalize expenses"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s3",
+        "parent_work_id": "intake04-2:work",
+        "depth": 1,
+        "path": "00000001/00000003",
+        "label": "Count rows"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s5",
+        "parent_work_id": "intake04-2:work",
+        "depth": 1,
+        "path": "00000001/00000004",
+        "label": "Group category totals"
+      },
+      {
+        "plan_id": "intake04-2:plan",
+        "work_id": "intake04-2:w:s6",
+        "parent_work_id": "intake04-2:work",
+        "depth": 1,
+        "path": "00000001/00000005",
+        "label": "Render reconciled report"
+      }
+    ],
+    "dependencies": [
+      {
+        "scope": "work",
+        "context_id": "intake04-2:plan",
+        "predecessor_id": "intake04-2:w:s1",
+        "successor_id": "intake04-2:w:s3"
+      },
+      {
+        "scope": "work",
+        "context_id": "intake04-2:plan",
+        "predecessor_id": "intake04-2:w:s1",
+        "successor_id": "intake04-2:w:s5"
+      },
+      {
+        "scope": "work",
+        "context_id": "intake04-2:plan",
+        "predecessor_id": "intake04-2:w:s3",
+        "successor_id": "intake04-2:w:s6"
+      },
+      {
+        "scope": "work",
+        "context_id": "intake04-2:plan",
+        "predecessor_id": "intake04-2:w:s5",
+        "successor_id": "intake04-2:w:s6"
+      },
+      {
+        "scope": "ticket",
+        "context_id": "intake04-2",
+        "predecessor_id": "intake04-2:t:s1",
+        "successor_id": "intake04-2:t:s3"
+      },
+      {
+        "scope": "ticket",
+        "context_id": "intake04-2",
+        "predecessor_id": "intake04-2:t:s1",
+        "successor_id": "intake04-2:t:s5"
+      },
+      {
+        "scope": "ticket",
+        "context_id": "intake04-2",
+        "predecessor_id": "intake04-2:t:s3",
+        "successor_id": "intake04-2:t:s6"
+      },
+      {
+        "scope": "ticket",
+        "context_id": "intake04-2",
+        "predecessor_id": "intake04-2:t:s5",
+        "successor_id": "intake04-2:t:s6"
+      }
+    ],
+    "graph": [
+      {
+        "from_id": "intake04-2:fact:source",
+        "to_id": "intake04-2:resource:source",
+        "relation": "describes",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:resource:source",
+        "to_id": "intake04-2:input:source",
+        "relation": "contains",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s1",
+        "to_id": "intake04-2:resource:source",
+        "relation": "uses",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s1",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s3",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s5",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s6",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s1",
+        "to_id": "intake04-2:w:s1",
+        "relation": "implements",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s1",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s3",
+        "to_id": "intake04-2:w:s3",
+        "relation": "implements",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s3",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s5",
+        "to_id": "intake04-2:w:s5",
+        "relation": "implements",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s5",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s6",
+        "to_id": "intake04-2:w:s6",
+        "relation": "implements",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s6",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:work",
+        "to_id": "intake04-2:w:s1",
+        "relation": "parent_of",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:work",
+        "to_id": "intake04-2:w:s3",
+        "relation": "parent_of",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:work",
+        "to_id": "intake04-2:w:s5",
+        "relation": "parent_of",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:work",
+        "to_id": "intake04-2:w:s6",
+        "relation": "parent_of",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s1",
+        "to_id": "intake04-2:w:s3",
+        "relation": "requires_work",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s1",
+        "to_id": "intake04-2:w:s5",
+        "relation": "requires_work",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s3",
+        "to_id": "intake04-2:w:s6",
+        "relation": "requires_work",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:w:s5",
+        "to_id": "intake04-2:w:s6",
+        "relation": "requires_work",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s1",
+        "to_id": "intake04-2:t:s3",
+        "relation": "requires_ticket",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s1",
+        "to_id": "intake04-2:t:s5",
+        "relation": "requires_ticket",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s3",
+        "to_id": "intake04-2:t:s6",
+        "relation": "requires_ticket",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:t:s5",
+        "to_id": "intake04-2:t:s6",
+        "relation": "requires_ticket",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:start",
+        "to_id": "intake04-2:n:s1",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:n:s1",
+        "to_id": "intake04-2:n:s3",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:n:s1",
+        "to_id": "intake04-2:n:s5",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:n:s3",
+        "to_id": "intake04-2:n:s6",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:n:s5",
+        "to_id": "intake04-2:n:s6",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      },
+      {
+        "from_id": "intake04-2:n:s6",
+        "to_id": "intake04-2:end",
+        "relation": "process_flow",
+        "context_run_id": "intake04-2"
+      }
+    ],
+    "routing": [
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:0",
+        "from_node_id": "intake04-2:start",
+        "from_name": "Start",
+        "to_node_id": "intake04-2:n:s1",
+        "to_name": "Normalize expenses",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:1",
+        "from_node_id": "intake04-2:n:s1",
+        "from_name": "Normalize expenses",
+        "to_node_id": "intake04-2:n:s3",
+        "to_name": "Count rows",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:2",
+        "from_node_id": "intake04-2:n:s1",
+        "from_name": "Normalize expenses",
+        "to_node_id": "intake04-2:n:s5",
+        "to_name": "Group category totals",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:3",
+        "from_node_id": "intake04-2:n:s3",
+        "from_name": "Count rows",
+        "to_node_id": "intake04-2:n:s6",
+        "to_name": "Render reconciled report",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:4",
+        "from_node_id": "intake04-2:n:s5",
+        "from_name": "Group category totals",
+        "to_node_id": "intake04-2:n:s6",
+        "to_name": "Render reconciled report",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-2:process",
+        "flow_id": "intake04-2:flow:5",
+        "from_node_id": "intake04-2:n:s6",
+        "from_name": "Render reconciled report",
+        "to_node_id": "intake04-2:end",
+        "to_name": "End",
+        "condition": null,
+        "is_default": 0
+      }
+    ],
+    "tickets": [
+      {
+        "ticket_id": "intake04-2:t:s1",
+        "run_id": "intake04-2",
+        "plan_id": "intake04-2:plan",
+        "process_node_id": "intake04-2:n:s1",
+        "work_id": "intake04-2:w:s1",
+        "operation_id": "csv.normalize/v1",
+        "input": {
+          "csv": {
+            "artifact": "intake04-2:input:source"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+          "pure_local": true
+        },
+        "expected_output": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-2:t:s1",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "ticket_id": "intake04-2:t:s3",
+        "run_id": "intake04-2",
+        "plan_id": "intake04-2:plan",
+        "process_node_id": "intake04-2:n:s3",
+        "work_id": "intake04-2:w:s3",
+        "operation_id": "rows.count/v1",
+        "input": {
+          "rows": {
+            "ticket": "intake04-2:t:s1"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+          "pure_local": true
+        },
+        "expected_output": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-2:t:s3",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "ticket_id": "intake04-2:t:s5",
+        "run_id": "intake04-2",
+        "plan_id": "intake04-2:plan",
+        "process_node_id": "intake04-2:n:s5",
+        "work_id": "intake04-2:w:s5",
+        "operation_id": "rows.summary/v1",
+        "input": {
+          "rows": {
+            "ticket": "intake04-2:t:s1"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+          "pure_local": true
+        },
+        "expected_output": {
+          "additionalProperties": false,
+          "properties": {
+            "amount_cents_by_category": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "row_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "total_cents": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "amount_cents_by_category",
+            "row_count",
+            "total_cents"
+          ],
+          "type": "object"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-2:t:s5",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "ticket_id": "intake04-2:t:s6",
+        "run_id": "intake04-2",
+        "plan_id": "intake04-2:plan",
+        "process_node_id": "intake04-2:n:s6",
+        "work_id": "intake04-2:w:s6",
+        "operation_id": "summary.report/v1",
+        "input": {
+          "count": {
+            "ticket": "intake04-2:t:s3"
+          },
+          "summary": {
+            "ticket": "intake04-2:t:s5"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+          "pure_local": true
+        },
+        "expected_output": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-2:t:s6",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "assignments": [
+      {
+        "assignment_id": "intake04-2:t:s1:assignment",
+        "ticket_id": "intake04-2:t:s1",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      },
+      {
+        "assignment_id": "intake04-2:t:s3:assignment",
+        "ticket_id": "intake04-2:t:s3",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      },
+      {
+        "assignment_id": "intake04-2:t:s5:assignment",
+        "ticket_id": "intake04-2:t:s5",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      },
+      {
+        "assignment_id": "intake04-2:t:s6:assignment",
+        "ticket_id": "intake04-2:t:s6",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_id": "intake04-2:attempt:s1",
+        "ticket_id": "intake04-2:t:s1",
+        "assignment_id": "intake04-2:t:s1:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": [
+          [
+            "Food",
+            1299
+          ],
+          [
+            "Tools",
+            2500
+          ],
+          [
+            "Food",
+            701
+          ],
+          [
+            "Tools",
+            -500
+          ]
+        ],
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      },
+      {
+        "attempt_id": "intake04-2:attempt:s3",
+        "ticket_id": "intake04-2:t:s3",
+        "assignment_id": "intake04-2:t:s3:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": 4,
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      },
+      {
+        "attempt_id": "intake04-2:attempt:s5",
+        "ticket_id": "intake04-2:t:s5",
+        "assignment_id": "intake04-2:t:s5:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": {
+          "amount_cents_by_category": {
+            "Food": 2000,
+            "Tools": 2000
+          },
+          "row_count": 4,
+          "total_cents": 4000
+        },
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      },
+      {
+        "attempt_id": "intake04-2:attempt:s6",
+        "ticket_id": "intake04-2:t:s6",
+        "assignment_id": "intake04-2:t:s6:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      }
+    ],
+    "proof_requirements": [
+      {
+        "requirement_id": "intake04-2:t:s1:proof",
+        "ticket_id": "intake04-2:t:s1",
+        "description": "Reconcile each normalized row with source CSV",
+        "validator_ref": "check_normalize",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      },
+      {
+        "requirement_id": "intake04-2:t:s3:proof",
+        "ticket_id": "intake04-2:t:s3",
+        "description": "Independent iteration count",
+        "validator_ref": "check_count",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      },
+      {
+        "requirement_id": "intake04-2:t:s5:proof",
+        "ticket_id": "intake04-2:t:s5",
+        "description": "Independently reconcile groups and total",
+        "validator_ref": "check_summary",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      },
+      {
+        "requirement_id": "intake04-2:t:s6:proof",
+        "ticket_id": "intake04-2:t:s6",
+        "description": "Verify independent count, total and rendered category lines",
+        "validator_ref": "check_report",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      }
+    ],
+    "proof": [
+      {
+        "check_id": "intake04-2:t:s1:check",
+        "requirement_id": "intake04-2:t:s1:proof",
+        "attempt_id": "intake04-2:attempt:s1",
+        "evidence_id": "intake04-2:evidence:s1",
+        "result": "pass",
+        "validator_ref": "check_normalize",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      },
+      {
+        "check_id": "intake04-2:t:s3:check",
+        "requirement_id": "intake04-2:t:s3:proof",
+        "attempt_id": "intake04-2:attempt:s3",
+        "evidence_id": "intake04-2:evidence:s3",
+        "result": "pass",
+        "validator_ref": "check_count",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      },
+      {
+        "check_id": "intake04-2:t:s5:check",
+        "requirement_id": "intake04-2:t:s5:proof",
+        "attempt_id": "intake04-2:attempt:s5",
+        "evidence_id": "intake04-2:evidence:s5",
+        "result": "pass",
+        "validator_ref": "check_summary",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      },
+      {
+        "check_id": "intake04-2:t:s6:check",
+        "requirement_id": "intake04-2:t:s6:proof",
+        "attempt_id": "intake04-2:attempt:s6",
+        "evidence_id": "intake04-2:evidence:s6",
+        "result": "pass",
+        "validator_ref": "check_report",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "intake04-2:evidence:s1",
+        "attempt_id": "intake04-2:attempt:s1",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": [
+          [
+            "Food",
+            1299
+          ],
+          [
+            "Tools",
+            2500
+          ],
+          [
+            "Food",
+            701
+          ],
+          [
+            "Tools",
+            -500
+          ]
+        ],
+        "captured_at": "2026-12-03 21:08:25"
+      },
+      {
+        "evidence_id": "intake04-2:evidence:s3",
+        "attempt_id": "intake04-2:attempt:s3",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": 4,
+        "captured_at": "2026-12-03 21:08:25"
+      },
+      {
+        "evidence_id": "intake04-2:evidence:s5",
+        "attempt_id": "intake04-2:attempt:s5",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": {
+          "amount_cents_by_category": {
+            "Food": 2000,
+            "Tools": 2000
+          },
+          "row_count": 4,
+          "total_cents": 4000
+        },
+        "captured_at": "2026-12-03 21:08:25"
+      },
+      {
+        "evidence_id": "intake04-2:evidence:s6",
+        "attempt_id": "intake04-2:attempt:s6",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+        "captured_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "events": [
+      {
+        "event_id": 1,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "intake_received",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "fingerprint": "c5114832be63127978e39828e5b42fc0ecc6026b73c1820f98b053d1bdf79f56",
+          "workflow": "capability-plan/v1"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 2,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "intake",
+          "subject": "intake04-2",
+          "to_state": "parsed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 3,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "parsed",
+          "subject": "intake04-2",
+          "to_state": "validated"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 4,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "validated",
+          "subject": "intake04-2",
+          "to_state": "planned"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 5,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "planned",
+          "subject": "intake04-2",
+          "to_state": "structured"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 6,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "structured",
+          "subject": "intake04-2",
+          "to_state": "ticketed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 7,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ticketed",
+          "subject": "intake04-2",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 8,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-2",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 9,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-2:t:s1",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 10,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-2:t:s1",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 11,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-2:t:s1",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 12,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-2:t:s1",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 13,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-2:t:s1",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 14,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-2:t:s1",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 15,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-2:t:s1",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 16,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-2:t:s1",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 17,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s1",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-2:evidence:s1"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 18,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-2:t:s3",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 19,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-2:t:s3",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 20,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-2:t:s3",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 21,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-2:t:s3",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 22,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-2:t:s3",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 23,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-2:t:s3",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 24,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-2:t:s3",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 25,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-2:t:s3",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 26,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s3",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-2:evidence:s3"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 27,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-2:t:s5",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 28,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-2:t:s5",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 29,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-2:t:s5",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 30,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-2:t:s5",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 31,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-2:t:s5",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 32,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-2:t:s5",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 33,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-2:t:s5",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 34,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-2:t:s5",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 35,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s5",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-2:evidence:s5"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 36,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-2:t:s6",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 37,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-2:t:s6",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 38,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-2:t:s6",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 39,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-2:t:s6",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 40,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-2:t:s6",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 41,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-2:t:s6",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 42,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-2:t:s6",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 43,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-2:t:s6",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 44,
+        "run_id": "intake04-2",
+        "object_id": "intake04-2:t:s6",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-2:evidence:s6"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 45,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-2",
+          "to_state": "result"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 46,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "result",
+          "subject": "intake04-2",
+          "to_state": "proof_check"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 47,
+        "run_id": "intake04-2",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_check",
+          "subject": "intake04-2",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "transitions": [
+      {
+        "transition_id": 1,
+        "event_id": 2,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "intake",
+        "to_state": "parsed"
+      },
+      {
+        "transition_id": 2,
+        "event_id": 3,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "parsed",
+        "to_state": "validated"
+      },
+      {
+        "transition_id": 3,
+        "event_id": 4,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "validated",
+        "to_state": "planned"
+      },
+      {
+        "transition_id": 4,
+        "event_id": 5,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "planned",
+        "to_state": "structured"
+      },
+      {
+        "transition_id": 5,
+        "event_id": 6,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "structured",
+        "to_state": "ticketed"
+      },
+      {
+        "transition_id": 6,
+        "event_id": 7,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "ticketed",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 7,
+        "event_id": 8,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "ready",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 8,
+        "event_id": 9,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 9,
+        "event_id": 10,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 10,
+        "event_id": 11,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 11,
+        "event_id": 12,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 12,
+        "event_id": 13,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 13,
+        "event_id": 14,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 14,
+        "event_id": 15,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 15,
+        "event_id": 16,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s1",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 16,
+        "event_id": 18,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 17,
+        "event_id": 19,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 18,
+        "event_id": 20,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 19,
+        "event_id": 21,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 20,
+        "event_id": 22,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 21,
+        "event_id": 23,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 22,
+        "event_id": 24,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 23,
+        "event_id": 25,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s3",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 24,
+        "event_id": 27,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 25,
+        "event_id": 28,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 26,
+        "event_id": 29,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 27,
+        "event_id": 30,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 28,
+        "event_id": 31,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 29,
+        "event_id": 32,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 30,
+        "event_id": 33,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 31,
+        "event_id": 34,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s5",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 32,
+        "event_id": 36,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 33,
+        "event_id": 37,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 34,
+        "event_id": 38,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 35,
+        "event_id": 39,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 36,
+        "event_id": 40,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 37,
+        "event_id": 41,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 38,
+        "event_id": 42,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 39,
+        "event_id": 43,
+        "machine": "ticket",
+        "object_ref": "intake04-2:t:s6",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 40,
+        "event_id": 45,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "executing",
+        "to_state": "result"
+      },
+      {
+        "transition_id": 41,
+        "event_id": 46,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "result",
+        "to_state": "proof_check"
+      },
+      {
+        "transition_id": 42,
+        "event_id": 47,
+        "machine": "run",
+        "object_ref": "intake04-2",
+        "from_state": "proof_check",
+        "to_state": "completed"
+      }
+    ],
+    "state_updates": [
+      {
+        "update_id": "intake04-2:t:s1:state",
+        "event_id": 17,
+        "target_id": "intake04-2:t:s1",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": [
+          [
+            "Food",
+            1299
+          ],
+          [
+            "Tools",
+            2500
+          ],
+          [
+            "Food",
+            701
+          ],
+          [
+            "Tools",
+            -500
+          ]
+        ],
+        "applied_at": "2026-12-03 21:08:25"
+      },
+      {
+        "update_id": "intake04-2:t:s3:state",
+        "event_id": 26,
+        "target_id": "intake04-2:t:s3",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": 4,
+        "applied_at": "2026-12-03 21:08:25"
+      },
+      {
+        "update_id": "intake04-2:t:s5:state",
+        "event_id": 35,
+        "target_id": "intake04-2:t:s5",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": {
+          "amount_cents_by_category": {
+            "Food": 2000,
+            "Tools": 2000
+          },
+          "row_count": 4,
+          "total_cents": 4000
+        },
+        "applied_at": "2026-12-03 21:08:25"
+      },
+      {
+        "update_id": "intake04-2:t:s6:state",
+        "event_id": 44,
+        "target_id": "intake04-2:t:s6",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": "Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents",
+        "applied_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "failures": [],
+    "proposal": [
+      {
+        "run_id": "intake04-2",
+        "proposal": {
+          "format": "pes/plan/v1",
+          "inputs": {
+            "source": {
+              "type": "expense.csv/v1",
+              "value": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n"
+            }
+          },
+          "intent": "Prepare an expense report",
+          "outputs": {
+            "result": {
+              "step": "s6"
+            }
+          },
+          "steps": [
+            {
+              "bindings": {
+                "csv": {
+                  "input": "source"
+                }
+              },
+              "id": "s1",
+              "operation": "csv.normalize/v1"
+            },
+            {
+              "bindings": {
+                "rows": {
+                  "step": "s1"
+                }
+              },
+              "id": "s3",
+              "operation": "rows.count/v1"
+            },
+            {
+              "bindings": {
+                "rows": {
+                  "step": "s1"
+                }
+              },
+              "id": "s5",
+              "operation": "rows.summary/v1"
+            },
+            {
+              "bindings": {
+                "count": {
+                  "step": "s3"
+                },
+                "summary": {
+                  "step": "s5"
+                }
+              },
+              "id": "s6",
+              "operation": "summary.report/v1"
+            }
+          ]
+        },
+        "fingerprint": "c5114832be63127978e39828e5b42fc0ecc6026b73c1820f98b053d1bdf79f56"
+      }
+    ],
+    "objects": [
+      {
+        "object_id": "intake04-2:attempt:s1",
+        "object_type": "attempt",
+        "run_id": "intake04-2",
+        "label": "Normalize expenses",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:attempt:s3",
+        "object_type": "attempt",
+        "run_id": "intake04-2",
+        "label": "Count rows",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:attempt:s5",
+        "object_type": "attempt",
+        "run_id": "intake04-2",
+        "label": "Group category totals",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:attempt:s6",
+        "object_type": "attempt",
+        "run_id": "intake04-2",
+        "label": "Render reconciled report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:end",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "End",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:evidence:s1",
+        "object_type": "evidence",
+        "run_id": "intake04-2",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:evidence:s3",
+        "object_type": "evidence",
+        "run_id": "intake04-2",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:evidence:s5",
+        "object_type": "evidence",
+        "run_id": "intake04-2",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:evidence:s6",
+        "object_type": "evidence",
+        "run_id": "intake04-2",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:fact:source",
+        "object_type": "fact",
+        "run_id": "intake04-2",
+        "label": "source fingerprint",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:input:source",
+        "object_type": "artifact",
+        "run_id": "intake04-2",
+        "label": "source",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:intent",
+        "object_type": "intent",
+        "run_id": "intake04-2",
+        "label": "Prepare an expense report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:n:s1",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "Normalize expenses",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:n:s3",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "Count rows",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:n:s5",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "Group category totals",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:n:s6",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "Render reconciled report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:plan",
+        "object_type": "plan",
+        "run_id": "intake04-2",
+        "label": "Prepare an expense report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:process",
+        "object_type": "process",
+        "run_id": "intake04-2",
+        "label": "Dependency DAG projection",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:resource:source",
+        "object_type": "resource",
+        "run_id": "intake04-2",
+        "label": "source",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:start",
+        "object_type": "process_node",
+        "run_id": "intake04-2",
+        "label": "Start",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:t:s1",
+        "object_type": "ticket",
+        "run_id": "intake04-2",
+        "label": "Normalize expenses",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:t:s3",
+        "object_type": "ticket",
+        "run_id": "intake04-2",
+        "label": "Count rows",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:t:s5",
+        "object_type": "ticket",
+        "run_id": "intake04-2",
+        "label": "Group category totals",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:t:s6",
+        "object_type": "ticket",
+        "run_id": "intake04-2",
+        "label": "Render reconciled report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:w:s1",
+        "object_type": "work_item",
+        "run_id": "intake04-2",
+        "label": "Normalize expenses",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:w:s3",
+        "object_type": "work_item",
+        "run_id": "intake04-2",
+        "label": "Count rows",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:w:s5",
+        "object_type": "work_item",
+        "run_id": "intake04-2",
+        "label": "Group category totals",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:w:s6",
+        "object_type": "work_item",
+        "run_id": "intake04-2",
+        "label": "Render reconciled report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-2:work",
+        "object_type": "work_item",
+        "run_id": "intake04-2",
+        "label": "Prepare an expense report",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "intake04-2:input:source",
+        "media_type": "application/json",
+        "locator": null,
+        "content": "category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n",
+        "sha256": "9470584b3a2a058e48d93e25cfee7550e971eaf74e93c1a3ab7a44129c4a69a5",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "intake04-2:comparison:source",
+        "intent_id": "intake04-2:intent",
+        "want_item_id": "intake04-2:goal",
+        "has_item_id": "intake04-2:has:source",
+        "outcome": "partial",
+        "explanation": "Supplied input contributes to type-checked execution path"
+      }
+    ],
+    "resolutions": [],
+    "operations": [
+      {
+        "operation_id": "csv.normalize/v1",
+        "name": "Normalize expenses",
+        "handler_ref": "local:normalize",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "csv": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "csv"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "expense.rows/v1",
+        "validator_ref": "check_normalize",
+        "implementation_sha256": "fca4cc40ced4175a4a3539d1580f2d7c2cb885cc866efa08ea71e5908ee73863",
+        "verification_status": "verified"
+      },
+      {
+        "operation_id": "rows.count/v1",
+        "name": "Count rows",
+        "handler_ref": "local:count",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "rows": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "expense.count/v1",
+        "validator_ref": "check_count",
+        "implementation_sha256": "ce44dec8f3b8452a89ac0913ac3d99fc769bd7424e204e18c246b1543d8b8ce8",
+        "verification_status": "verified"
+      },
+      {
+        "operation_id": "rows.summary/v1",
+        "name": "Group category totals",
+        "handler_ref": "local:summarize",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "rows": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "amount_cents_by_category": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "row_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "total_cents": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "amount_cents_by_category",
+            "row_count",
+            "total_cents"
+          ],
+          "type": "object"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "expense.summary/v1",
+        "validator_ref": "check_summary",
+        "implementation_sha256": "c5bfc4ecab2dfac65582958225ffba3b4d6ffdb78206891017294daec1e2dc9a",
+        "verification_status": "verified"
+      },
+      {
+        "operation_id": "summary.report/v1",
+        "name": "Render reconciled report",
+        "handler_ref": "local:report",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "summary": {
+              "additionalProperties": false,
+              "properties": {
+                "amount_cents_by_category": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "type": "object"
+                },
+                "row_count": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "total_cents": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "amount_cents_by_category",
+                "row_count",
+                "total_cents"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "count",
+            "summary"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "expense.report/v1",
+        "validator_ref": "check_report",
+        "implementation_sha256": "b1fa4f16a055defdac871565a77215acebd1d727c703184cda7f75f9bb1b66d4",
+        "verification_status": "verified"
+      }
+    ],
+    "capability_ports": [
+      {
+        "operation_id": "csv.normalize/v1",
+        "port_name": "csv",
+        "type_id": "expense.csv/v1"
+      },
+      {
+        "operation_id": "rows.count/v1",
+        "port_name": "rows",
+        "type_id": "expense.rows/v1"
+      },
+      {
+        "operation_id": "rows.summary/v1",
+        "port_name": "rows",
+        "type_id": "expense.rows/v1"
+      },
+      {
+        "operation_id": "summary.report/v1",
+        "port_name": "count",
+        "type_id": "expense.count/v1"
+      },
+      {
+        "operation_id": "summary.report/v1",
+        "port_name": "summary",
+        "type_id": "expense.summary/v1"
+      }
+    ],
+    "outputs": [
+      {
+        "run_id": "intake04-2",
+        "output_name": "result",
+        "ticket_id": "intake04-2:t:s6"
+      }
+    ],
+    "event_high_water": 47,
+    "scope": "local typed DAG; sequential scheduler; no external side effects"
+  },
+  "text_review": {
+    "review_id": 3,
+    "decision": {
+      "format": "pes/intake-decision/v1",
+      "status": "proposed",
+      "goal": "text.count/v1",
+      "sources": [
+        "source"
+      ],
+      "question": null,
+      "reason": "Catalog-compatible goal and sources; semantic approval required"
+    },
+    "plan": {
+      "format": "pes/plan/v1",
+      "intent": "Please count the words",
+      "inputs": {
+        "source": {
+          "type": "text.raw/v1",
+          "value": "Alpha beta ALPHA gamma beta alpha"
+        }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "operation": "text.tokenize/v1",
+          "bindings": {
+            "text": {
+              "input": "source"
+            }
+          }
+        },
+        {
+          "id": "s2",
+          "operation": "words.count/v1",
+          "bindings": {
+            "words": {
+              "step": "s1"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "result": {
+          "step": "s2"
+        }
+      }
+    },
+    "plan_sha256": "159b774e700f732bdd3f834cc6bbf6c6988d8b3b8c5733b5a85c45b298f96365",
+    "requires_approval": true
+  },
+  "text_approval": {
+    "approved_review": 3,
+    "plan_sha256": "159b774e700f732bdd3f834cc6bbf6c6988d8b3b8c5733b5a85c45b298f96365"
+  },
+  "text_history": {
+    "session": "text",
+    "dialogue": [
+      {
+        "session_id": "text",
+        "ordinal": 1,
+        "role": "human",
+        "content": "Please count the words",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "session_id": "text",
+        "ordinal": 2,
+        "role": "system",
+        "content": "Catalog-compatible goal and sources; semantic approval required",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "sources": {
+      "source": {
+        "type": "text.raw/v1",
+        "sha256": "ae1048ba812eda86b5e2f5cbadb3de04a6b2ae8bb1216c042311d40b2a8bdc46"
+      }
+    },
+    "decisions": [
+      {
+        "decision_id": 3,
+        "session_id": "text",
+        "context_sha256": "208ee50a3264ee36a7a300b2c3bcfb7b391b864c3de3d9c24d67ead72e77e868",
+        "mechanism": "local-rules/v1",
+        "response_json": "{\"decision\":{\"format\":\"pes/intake-decision/v1\",\"goal\":\"text.count/v1\",\"question\":null,\"reason\":\"Catalog-compatible goal and sources; semantic approval required\",\"sources\":[\"source\"],\"status\":\"proposed\"},\"raw_response\":{\"format\":\"pes/intake-decision/v1\",\"goal\":\"text.count/v1\",\"question\":null,\"reason\":\"Catalog-compatible goal and sources; semantic approval required\",\"sources\":[\"source\"],\"status\":\"proposed\"}}",
+        "status": "proposed",
+        "created_at": "2026-12-03 21:08:25",
+        "plan_sha256": "159b774e700f732bdd3f834cc6bbf6c6988d8b3b8c5733b5a85c45b298f96365",
+        "approved_at": "2026-12-03 21:08:25",
+        "run_id": "intake04-3"
+      }
+    ]
+  },
+  "text_receipt": {
+    "format": "pes/terminal-receipt/v2",
+    "workflow": "capability-plan/v1",
+    "run": {
+      "run_id": "intake04-3",
+      "version_id": "PES-V2-DRAFT-01",
+      "parent_run_id": null,
+      "status": "completed",
+      "created_at": "2026-12-03 21:08:25",
+      "finished_at": "2026-12-03 21:08:25"
+    },
+    "output": {
+      "result": 6
+    },
+    "stop_reason": null,
+    "intake": [
+      {
+        "message_id": "intake04-3:message",
+        "run_id": "intake04-3",
+        "ordinal": 1,
+        "role": "human",
+        "content": "Please count the words",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "intent": [
+      {
+        "intent_id": "intake04-3:intent",
+        "run_id": "intake04-3",
+        "parent_intent_id": null,
+        "source_message_id": "intake04-3:message",
+        "category_id": null,
+        "parsed_goal": "Please count the words",
+        "status": "validated",
+        "revision_no": 1,
+        "supersedes_id": null
+      }
+    ],
+    "requirements": [
+      {
+        "item_id": "intake04-3:goal",
+        "intent_id": "intake04-3:intent",
+        "kind": "want",
+        "description": "Declared plan outputs",
+        "value": {
+          "result": {
+            "step": "s2"
+          }
+        },
+        "required": 1,
+        "status": "confirmed",
+        "related_object_id": null,
+        "source_message_id": "intake04-3:message"
+      },
+      {
+        "item_id": "intake04-3:has:source",
+        "intent_id": "intake04-3:intent",
+        "kind": "has",
+        "description": "source",
+        "value": {
+          "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+          "type": "text.raw/v1"
+        },
+        "required": 1,
+        "status": "confirmed",
+        "related_object_id": null,
+        "source_message_id": "intake04-3:message"
+      }
+    ],
+    "validation": [
+      {
+        "validation_id": "intake04-3:validation",
+        "intent_id": "intake04-3:intent",
+        "gate": "intake",
+        "check_name": "gate_decision",
+        "result": "pass",
+        "evidence": {
+          "reason": null
+        },
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "context": [
+      {
+        "context_id": "intake04-3:ctx:source",
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:resource:source",
+        "snapshot": {
+          "authorization": "supplied for run",
+          "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+          "type": "text.raw/v1"
+        },
+        "captured_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "knowledge": [
+      {
+        "fact_id": "intake04-3:fact:source",
+        "subject_id": "intake04-3:resource:source",
+        "predicate": "sha256",
+        "value": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+        "source_ref": "intake04-3:input:source",
+        "epistemic_status": "verified",
+        "supersedes_id": null,
+        "observed_at": null,
+        "recorded_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "resources": [
+      {
+        "resource_id": "intake04-3:resource:source",
+        "resource_type": "data",
+        "locator": "intake04-3:input:source",
+        "purpose": "text.raw/v1",
+        "availability": "available",
+        "authorization": "authorized",
+        "credential_ref": null,
+        "checked_at": null
+      }
+    ],
+    "prerequisites": [
+      {
+        "prerequisite_id": "intake04-3:pre:source",
+        "run_id": "intake04-3",
+        "description": "Supplied typed input",
+        "related_object_id": "intake04-3:resource:source",
+        "required": 1,
+        "status": "satisfied",
+        "source_ref": "intake04-3:input:source",
+        "resolution_ref": null
+      }
+    ],
+    "plans": [
+      {
+        "plan_id": "intake04-3:plan",
+        "run_id": "intake04-3",
+        "intent_id": "intake04-3:intent",
+        "revision_no": 1,
+        "supersedes_id": null,
+        "status": "approved"
+      }
+    ],
+    "list": [
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:work",
+        "ordinal": 1,
+        "kind": "group",
+        "label": "Please count the words",
+        "description": "Please count the words"
+      },
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:w:s1",
+        "ordinal": 2,
+        "kind": "action",
+        "label": "Tokenize text",
+        "description": "Tokenize text"
+      },
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:w:s2",
+        "ordinal": 3,
+        "kind": "action",
+        "label": "Count words",
+        "description": "Count words"
+      }
+    ],
+    "tree": [
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:work",
+        "parent_work_id": null,
+        "depth": 0,
+        "path": "00000001",
+        "label": "Please count the words"
+      },
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:w:s1",
+        "parent_work_id": "intake04-3:work",
+        "depth": 1,
+        "path": "00000001/00000002",
+        "label": "Tokenize text"
+      },
+      {
+        "plan_id": "intake04-3:plan",
+        "work_id": "intake04-3:w:s2",
+        "parent_work_id": "intake04-3:work",
+        "depth": 1,
+        "path": "00000001/00000003",
+        "label": "Count words"
+      }
+    ],
+    "dependencies": [
+      {
+        "scope": "work",
+        "context_id": "intake04-3:plan",
+        "predecessor_id": "intake04-3:w:s1",
+        "successor_id": "intake04-3:w:s2"
+      },
+      {
+        "scope": "ticket",
+        "context_id": "intake04-3",
+        "predecessor_id": "intake04-3:t:s1",
+        "successor_id": "intake04-3:t:s2"
+      }
+    ],
+    "graph": [
+      {
+        "from_id": "intake04-3:fact:source",
+        "to_id": "intake04-3:resource:source",
+        "relation": "describes",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:resource:source",
+        "to_id": "intake04-3:input:source",
+        "relation": "contains",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:w:s1",
+        "to_id": "intake04-3:resource:source",
+        "relation": "uses",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:w:s1",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:w:s2",
+        "to_id": "local:pure/v2",
+        "relation": "runs_on",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:t:s1",
+        "to_id": "intake04-3:w:s1",
+        "relation": "implements",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:t:s1",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:t:s2",
+        "to_id": "intake04-3:w:s2",
+        "relation": "implements",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:t:s2",
+        "to_id": "local:pure/v2",
+        "relation": "routed_to",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:work",
+        "to_id": "intake04-3:w:s1",
+        "relation": "parent_of",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:work",
+        "to_id": "intake04-3:w:s2",
+        "relation": "parent_of",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:w:s1",
+        "to_id": "intake04-3:w:s2",
+        "relation": "requires_work",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:t:s1",
+        "to_id": "intake04-3:t:s2",
+        "relation": "requires_ticket",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:start",
+        "to_id": "intake04-3:n:s1",
+        "relation": "process_flow",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:n:s1",
+        "to_id": "intake04-3:n:s2",
+        "relation": "process_flow",
+        "context_run_id": "intake04-3"
+      },
+      {
+        "from_id": "intake04-3:n:s2",
+        "to_id": "intake04-3:end",
+        "relation": "process_flow",
+        "context_run_id": "intake04-3"
+      }
+    ],
+    "routing": [
+      {
+        "process_id": "intake04-3:process",
+        "flow_id": "intake04-3:flow:0",
+        "from_node_id": "intake04-3:start",
+        "from_name": "Start",
+        "to_node_id": "intake04-3:n:s1",
+        "to_name": "Tokenize text",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-3:process",
+        "flow_id": "intake04-3:flow:1",
+        "from_node_id": "intake04-3:n:s1",
+        "from_name": "Tokenize text",
+        "to_node_id": "intake04-3:n:s2",
+        "to_name": "Count words",
+        "condition": null,
+        "is_default": 0
+      },
+      {
+        "process_id": "intake04-3:process",
+        "flow_id": "intake04-3:flow:2",
+        "from_node_id": "intake04-3:n:s2",
+        "from_name": "Count words",
+        "to_node_id": "intake04-3:end",
+        "to_name": "End",
+        "condition": null,
+        "is_default": 0
+      }
+    ],
+    "tickets": [
+      {
+        "ticket_id": "intake04-3:t:s1",
+        "run_id": "intake04-3",
+        "plan_id": "intake04-3:plan",
+        "process_node_id": "intake04-3:n:s1",
+        "work_id": "intake04-3:w:s1",
+        "operation_id": "text.tokenize/v1",
+        "input": {
+          "text": {
+            "artifact": "intake04-3:input:source"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+          "pure_local": true
+        },
+        "expected_output": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-3:t:s1",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "ticket_id": "intake04-3:t:s2",
+        "run_id": "intake04-3",
+        "plan_id": "intake04-3:plan",
+        "process_node_id": "intake04-3:n:s2",
+        "work_id": "intake04-3:w:s2",
+        "operation_id": "words.count/v1",
+        "input": {
+          "words": {
+            "ticket": "intake04-3:t:s1"
+          }
+        },
+        "requirements": {
+          "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+          "pure_local": true
+        },
+        "expected_output": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "destination_ref": "local:pure/v2",
+        "idempotency_key": "intake04-3:t:s2",
+        "current_state": "completed",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "assignments": [
+      {
+        "assignment_id": "intake04-3:t:s1:assignment",
+        "ticket_id": "intake04-3:t:s1",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      },
+      {
+        "assignment_id": "intake04-3:t:s2:assignment",
+        "ticket_id": "intake04-3:t:s2",
+        "executor_id": "local:pure/v2",
+        "assigned_at": "2026-12-03 21:08:25",
+        "received_at": "2026-12-03 21:08:25",
+        "status": "finished"
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_id": "intake04-3:attempt:s1",
+        "ticket_id": "intake04-3:t:s1",
+        "assignment_id": "intake04-3:t:s1:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": [
+          "alpha",
+          "beta",
+          "alpha",
+          "gamma",
+          "beta",
+          "alpha"
+        ],
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      },
+      {
+        "attempt_id": "intake04-3:attempt:s2",
+        "ticket_id": "intake04-3:t:s2",
+        "assignment_id": "intake04-3:t:s2:assignment",
+        "attempt_no": 1,
+        "status": "succeeded",
+        "started_at": "2026-12-03 21:08:25",
+        "finished_at": "2026-12-03 21:08:25",
+        "result": 6,
+        "error_code": null,
+        "stdout": null,
+        "stderr": null
+      }
+    ],
+    "proof_requirements": [
+      {
+        "requirement_id": "intake04-3:t:s1:proof",
+        "ticket_id": "intake04-3:t:s1",
+        "description": "Reconcile casefolded whitespace-delimited tokens",
+        "validator_ref": "check_tokens",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      },
+      {
+        "requirement_id": "intake04-3:t:s2:proof",
+        "ticket_id": "intake04-3:t:s2",
+        "description": "Independent iteration count",
+        "validator_ref": "check_word_count",
+        "criteria": {
+          "required": true
+        },
+        "required": 1
+      }
+    ],
+    "proof": [
+      {
+        "check_id": "intake04-3:t:s1:check",
+        "requirement_id": "intake04-3:t:s1:proof",
+        "attempt_id": "intake04-3:attempt:s1",
+        "evidence_id": "intake04-3:evidence:s1",
+        "result": "pass",
+        "validator_ref": "check_tokens",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      },
+      {
+        "check_id": "intake04-3:t:s2:check",
+        "requirement_id": "intake04-3:t:s2:proof",
+        "attempt_id": "intake04-3:attempt:s2",
+        "evidence_id": "intake04-3:evidence:s2",
+        "result": "pass",
+        "validator_ref": "check_word_count",
+        "details": {
+          "accepted": true,
+          "error": null
+        },
+        "checked_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "intake04-3:evidence:s1",
+        "attempt_id": "intake04-3:attempt:s1",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": [
+          "alpha",
+          "beta",
+          "alpha",
+          "gamma",
+          "beta",
+          "alpha"
+        ],
+        "captured_at": "2026-12-03 21:08:25"
+      },
+      {
+        "evidence_id": "intake04-3:evidence:s2",
+        "attempt_id": "intake04-3:attempt:s2",
+        "artifact_id": null,
+        "kind": "operation_result",
+        "payload": 6,
+        "captured_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "events": [
+      {
+        "event_id": 48,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "intake_received",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "fingerprint": "159b774e700f732bdd3f834cc6bbf6c6988d8b3b8c5733b5a85c45b298f96365",
+          "workflow": "capability-plan/v1"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 49,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "intake",
+          "subject": "intake04-3",
+          "to_state": "parsed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 50,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "parsed",
+          "subject": "intake04-3",
+          "to_state": "validated"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 51,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "validated",
+          "subject": "intake04-3",
+          "to_state": "planned"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 52,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "planned",
+          "subject": "intake04-3",
+          "to_state": "structured"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 53,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "structured",
+          "subject": "intake04-3",
+          "to_state": "ticketed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 54,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ticketed",
+          "subject": "intake04-3",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 55,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-3",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 56,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-3:t:s1",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 57,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-3:t:s1",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 58,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-3:t:s1",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 59,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-3:t:s1",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 60,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-3:t:s1",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 61,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-3:t:s1",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 62,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-3:t:s1",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 63,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-3:t:s1",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 64,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s1",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-3:evidence:s1"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 65,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "created",
+          "subject": "intake04-3:t:s2",
+          "to_state": "ready"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 66,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "ready",
+          "subject": "intake04-3:t:s2",
+          "to_state": "sent"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 67,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "sent",
+          "subject": "intake04-3:t:s2",
+          "to_state": "received"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 68,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "received",
+          "subject": "intake04-3:t:s2",
+          "to_state": "executing"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 69,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-3:t:s2",
+          "to_state": "executed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 70,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executed",
+          "subject": "intake04-3:t:s2",
+          "to_state": "proof_submitted"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 71,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_submitted",
+          "subject": "intake04-3:t:s2",
+          "to_state": "proof_checked"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 72,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_checked",
+          "subject": "intake04-3:t:s2",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 73,
+        "run_id": "intake04-3",
+        "object_id": "intake04-3:t:s2",
+        "event_type": "accepted_output",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "evidence_id": "intake04-3:evidence:s2"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 74,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "executing",
+          "subject": "intake04-3",
+          "to_state": "result"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 75,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "result",
+          "subject": "intake04-3",
+          "to_state": "proof_check"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      },
+      {
+        "event_id": 76,
+        "run_id": "intake04-3",
+        "object_id": null,
+        "event_type": "state_transition",
+        "actor_ref": "pes-local/v2",
+        "data": {
+          "from_state": "proof_check",
+          "subject": "intake04-3",
+          "to_state": "completed"
+        },
+        "occurred_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "transitions": [
+      {
+        "transition_id": 43,
+        "event_id": 49,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "intake",
+        "to_state": "parsed"
+      },
+      {
+        "transition_id": 44,
+        "event_id": 50,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "parsed",
+        "to_state": "validated"
+      },
+      {
+        "transition_id": 45,
+        "event_id": 51,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "validated",
+        "to_state": "planned"
+      },
+      {
+        "transition_id": 46,
+        "event_id": 52,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "planned",
+        "to_state": "structured"
+      },
+      {
+        "transition_id": 47,
+        "event_id": 53,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "structured",
+        "to_state": "ticketed"
+      },
+      {
+        "transition_id": 48,
+        "event_id": 54,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "ticketed",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 49,
+        "event_id": 55,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "ready",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 50,
+        "event_id": 56,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 51,
+        "event_id": 57,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 52,
+        "event_id": 58,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 53,
+        "event_id": 59,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 54,
+        "event_id": 60,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 55,
+        "event_id": 61,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 56,
+        "event_id": 62,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 57,
+        "event_id": 63,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s1",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 58,
+        "event_id": 65,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "created",
+        "to_state": "ready"
+      },
+      {
+        "transition_id": 59,
+        "event_id": 66,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "ready",
+        "to_state": "sent"
+      },
+      {
+        "transition_id": 60,
+        "event_id": 67,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "sent",
+        "to_state": "received"
+      },
+      {
+        "transition_id": 61,
+        "event_id": 68,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "received",
+        "to_state": "executing"
+      },
+      {
+        "transition_id": 62,
+        "event_id": 69,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "executing",
+        "to_state": "executed"
+      },
+      {
+        "transition_id": 63,
+        "event_id": 70,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "executed",
+        "to_state": "proof_submitted"
+      },
+      {
+        "transition_id": 64,
+        "event_id": 71,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "proof_submitted",
+        "to_state": "proof_checked"
+      },
+      {
+        "transition_id": 65,
+        "event_id": 72,
+        "machine": "ticket",
+        "object_ref": "intake04-3:t:s2",
+        "from_state": "proof_checked",
+        "to_state": "completed"
+      },
+      {
+        "transition_id": 66,
+        "event_id": 74,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "executing",
+        "to_state": "result"
+      },
+      {
+        "transition_id": 67,
+        "event_id": 75,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "result",
+        "to_state": "proof_check"
+      },
+      {
+        "transition_id": 68,
+        "event_id": 76,
+        "machine": "run",
+        "object_ref": "intake04-3",
+        "from_state": "proof_check",
+        "to_state": "completed"
+      }
+    ],
+    "state_updates": [
+      {
+        "update_id": "intake04-3:t:s1:state",
+        "event_id": 64,
+        "target_id": "intake04-3:t:s1",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": [
+          "alpha",
+          "beta",
+          "alpha",
+          "gamma",
+          "beta",
+          "alpha"
+        ],
+        "applied_at": "2026-12-03 21:08:25"
+      },
+      {
+        "update_id": "intake04-3:t:s2:state",
+        "event_id": 73,
+        "target_id": "intake04-3:t:s2",
+        "field_name": "accepted_output",
+        "before": null,
+        "after": 6,
+        "applied_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "failures": [],
+    "proposal": [
+      {
+        "run_id": "intake04-3",
+        "proposal": {
+          "format": "pes/plan/v1",
+          "inputs": {
+            "source": {
+              "type": "text.raw/v1",
+              "value": "Alpha beta ALPHA gamma beta alpha"
+            }
+          },
+          "intent": "Please count the words",
+          "outputs": {
+            "result": {
+              "step": "s2"
+            }
+          },
+          "steps": [
+            {
+              "bindings": {
+                "text": {
+                  "input": "source"
+                }
+              },
+              "id": "s1",
+              "operation": "text.tokenize/v1"
+            },
+            {
+              "bindings": {
+                "words": {
+                  "step": "s1"
+                }
+              },
+              "id": "s2",
+              "operation": "words.count/v1"
+            }
+          ]
+        },
+        "fingerprint": "159b774e700f732bdd3f834cc6bbf6c6988d8b3b8c5733b5a85c45b298f96365"
+      }
+    ],
+    "objects": [
+      {
+        "object_id": "intake04-3:attempt:s1",
+        "object_type": "attempt",
+        "run_id": "intake04-3",
+        "label": "Tokenize text",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:attempt:s2",
+        "object_type": "attempt",
+        "run_id": "intake04-3",
+        "label": "Count words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:end",
+        "object_type": "process_node",
+        "run_id": "intake04-3",
+        "label": "End",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:evidence:s1",
+        "object_type": "evidence",
+        "run_id": "intake04-3",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:evidence:s2",
+        "object_type": "evidence",
+        "run_id": "intake04-3",
+        "label": "Observed typed output",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:fact:source",
+        "object_type": "fact",
+        "run_id": "intake04-3",
+        "label": "source fingerprint",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:input:source",
+        "object_type": "artifact",
+        "run_id": "intake04-3",
+        "label": "source",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:intent",
+        "object_type": "intent",
+        "run_id": "intake04-3",
+        "label": "Please count the words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:n:s1",
+        "object_type": "process_node",
+        "run_id": "intake04-3",
+        "label": "Tokenize text",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:n:s2",
+        "object_type": "process_node",
+        "run_id": "intake04-3",
+        "label": "Count words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:plan",
+        "object_type": "plan",
+        "run_id": "intake04-3",
+        "label": "Please count the words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:process",
+        "object_type": "process",
+        "run_id": "intake04-3",
+        "label": "Dependency DAG projection",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:resource:source",
+        "object_type": "resource",
+        "run_id": "intake04-3",
+        "label": "source",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:start",
+        "object_type": "process_node",
+        "run_id": "intake04-3",
+        "label": "Start",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:t:s1",
+        "object_type": "ticket",
+        "run_id": "intake04-3",
+        "label": "Tokenize text",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:t:s2",
+        "object_type": "ticket",
+        "run_id": "intake04-3",
+        "label": "Count words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:w:s1",
+        "object_type": "work_item",
+        "run_id": "intake04-3",
+        "label": "Tokenize text",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:w:s2",
+        "object_type": "work_item",
+        "run_id": "intake04-3",
+        "label": "Count words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      },
+      {
+        "object_id": "intake04-3:work",
+        "object_type": "work_item",
+        "run_id": "intake04-3",
+        "label": "Please count the words",
+        "location": null,
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "intake04-3:input:source",
+        "media_type": "application/json",
+        "locator": null,
+        "content": "Alpha beta ALPHA gamma beta alpha",
+        "sha256": "a208235718234e54dc8ab342fd41679c21fa89ab654bd4670ea17c0cea026c51",
+        "created_at": "2026-12-03 21:08:25"
+      }
+    ],
+    "comparisons": [
+      {
+        "comparison_id": "intake04-3:comparison:source",
+        "intent_id": "intake04-3:intent",
+        "want_item_id": "intake04-3:goal",
+        "has_item_id": "intake04-3:has:source",
+        "outcome": "partial",
+        "explanation": "Supplied input contributes to type-checked execution path"
+      }
+    ],
+    "resolutions": [],
+    "operations": [
+      {
+        "operation_id": "text.tokenize/v1",
+        "name": "Tokenize text",
+        "handler_ref": "local:tokenize",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "text.words/v1",
+        "validator_ref": "check_tokens",
+        "implementation_sha256": "4f47f69f6ffac9133b6bc905c1e891cd354cc00bb75bf22deb01fe660681c4a5",
+        "verification_status": "verified"
+      },
+      {
+        "operation_id": "words.count/v1",
+        "name": "Count words",
+        "handler_ref": "local:word_count",
+        "input_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "words": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "words"
+          ],
+          "type": "object"
+        },
+        "output_schema": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "deterministic": 1,
+        "version_no": 1,
+        "output_type_id": "text.count/v1",
+        "validator_ref": "check_word_count",
+        "implementation_sha256": "7353a5962aa6be6e6dcda18824d3314dcfdf2435bbee95f1b585f4d80a864edc",
+        "verification_status": "verified"
+      }
+    ],
+    "capability_ports": [
+      {
+        "operation_id": "text.tokenize/v1",
+        "port_name": "text",
+        "type_id": "text.raw/v1"
+      },
+      {
+        "operation_id": "words.count/v1",
+        "port_name": "words",
+        "type_id": "text.words/v1"
+      }
+    ],
+    "outputs": [
+      {
+        "run_id": "intake04-3",
+        "output_name": "result",
+        "ticket_id": "intake04-3:t:s2"
+      }
+    ],
+    "event_high_water": 76,
+    "scope": "local typed DAG; sequential scheduler; no external side effects"
+  }
+}

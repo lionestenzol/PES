@@ -1,0 +1,1178 @@
+{
+  "format": "pes/terminal-receipt/v2",
+  "workflow": "capability-plan/v1",
+  "run": {
+    "run_id": "success",
+    "version_id": "PES-V2-DRAFT-01",
+    "parent_run_id": null,
+    "status": "completed",
+    "created_at": "2026-12-09 04:38:53",
+    "finished_at": "2026-12-09 04:38:53"
+  },
+  "output": {
+    "result": 42
+  },
+  "stop_reason": null,
+  "intake": [
+    {
+      "message_id": "success:message",
+      "run_id": "success",
+      "ordinal": 1,
+      "role": "human",
+      "content": "Double 21",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "intent": [
+    {
+      "intent_id": "success:intent",
+      "run_id": "success",
+      "parent_intent_id": null,
+      "source_message_id": "success:message",
+      "category_id": null,
+      "parsed_goal": "Double 21",
+      "status": "validated",
+      "revision_no": 1,
+      "supersedes_id": null
+    }
+  ],
+  "requirements": [
+    {
+      "item_id": "success:goal",
+      "intent_id": "success:intent",
+      "kind": "want",
+      "description": "Declared plan outputs",
+      "value": {
+        "result": {
+          "step": "s1"
+        }
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "success:message"
+    },
+    {
+      "item_id": "success:has:x",
+      "intent_id": "success:intent",
+      "kind": "has",
+      "description": "x",
+      "value": {
+        "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+        "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+      },
+      "required": 1,
+      "status": "confirmed",
+      "related_object_id": null,
+      "source_message_id": "success:message"
+    }
+  ],
+  "validation": [
+    {
+      "validation_id": "success:validation",
+      "intent_id": "success:intent",
+      "gate": "intake",
+      "check_name": "gate_decision",
+      "result": "pass",
+      "evidence": {
+        "reason": null
+      },
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "context": [
+    {
+      "context_id": "success:ctx:x",
+      "run_id": "success",
+      "object_id": "success:resource:x",
+      "snapshot": {
+        "authorization": "supplied for run",
+        "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+        "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+      },
+      "captured_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "success:fact:x",
+      "subject_id": "success:resource:x",
+      "predicate": "sha256",
+      "value": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+      "source_ref": "success:input:x",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:53"
+    },
+    {
+      "fact_id": "success:asserted:x",
+      "subject_id": "success:resource:x",
+      "predicate": "supplied_value",
+      "value": 21,
+      "source_ref": "success:message",
+      "epistemic_status": "asserted",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:53"
+    },
+    {
+      "fact_id": "success:output-fact:result",
+      "subject_id": "success:output-resource:result",
+      "predicate": "accepted_output",
+      "value": 42,
+      "source_ref": "success:t:s1",
+      "epistemic_status": "verified",
+      "supersedes_id": null,
+      "observed_at": null,
+      "recorded_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "success:resource:x",
+      "resource_type": "data",
+      "locator": "success:input:x",
+      "purpose": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": null
+    },
+    {
+      "resource_id": "success:output-resource:result",
+      "resource_type": "planned_output",
+      "locator": "success:output-artifact:result",
+      "purpose": "Declared output",
+      "availability": "available",
+      "authorization": "authorized",
+      "credential_ref": null,
+      "checked_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "prerequisites": [
+    {
+      "prerequisite_id": "success:pre:x",
+      "run_id": "success",
+      "description": "Supplied typed input",
+      "related_object_id": "success:resource:x",
+      "required": 1,
+      "status": "satisfied",
+      "source_ref": "success:input:x",
+      "resolution_ref": null
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "success:plan",
+      "run_id": "success",
+      "intent_id": "success:intent",
+      "revision_no": 1,
+      "supersedes_id": null,
+      "status": "approved"
+    }
+  ],
+  "list": [
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:work",
+      "ordinal": 1,
+      "kind": "group",
+      "label": "Double 21",
+      "description": "Double 21"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:w:s1",
+      "ordinal": 2,
+      "kind": "action",
+      "label": "double",
+      "description": "double"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:inventory-input:x",
+      "ordinal": 3,
+      "kind": "resource",
+      "label": "Input x",
+      "description": "x"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:inventory-output:result",
+      "ordinal": 4,
+      "kind": "output",
+      "label": "Output result",
+      "description": "result"
+    }
+  ],
+  "tree": [
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:work",
+      "parent_work_id": null,
+      "depth": 0,
+      "path": "00000001",
+      "label": "Double 21"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:w:s1",
+      "parent_work_id": "success:work",
+      "depth": 1,
+      "path": "00000001/00000002",
+      "label": "double"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:inventory-output:result",
+      "parent_work_id": "success:w:s1",
+      "depth": 2,
+      "path": "00000001/00000002/00000004",
+      "label": "Output result"
+    },
+    {
+      "plan_id": "success:plan",
+      "work_id": "success:inventory-input:x",
+      "parent_work_id": "success:work",
+      "depth": 1,
+      "path": "00000001/00000003",
+      "label": "Input x"
+    }
+  ],
+  "dependencies": [],
+  "graph": [
+    {
+      "from_id": "success:fact:x",
+      "to_id": "success:resource:x",
+      "relation": "describes",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:resource:x",
+      "to_id": "success:input:x",
+      "relation": "contains",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:asserted:x",
+      "to_id": "success:resource:x",
+      "relation": "describes",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:w:s1",
+      "to_id": "success:resource:x",
+      "relation": "uses",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:w:s1",
+      "to_id": "local:pure/v2",
+      "relation": "runs_on",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:inventory-input:x",
+      "to_id": "success:resource:x",
+      "relation": "represents",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:inventory-output:result",
+      "to_id": "success:output-resource:result",
+      "relation": "represents",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:t:s1",
+      "to_id": "success:w:s1",
+      "relation": "implements",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:t:s1",
+      "to_id": "local:pure/v2",
+      "relation": "routed_to",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:t:s1",
+      "to_id": "success:output-resource:result",
+      "relation": "produces",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:output-resource:result",
+      "to_id": "success:output-artifact:result",
+      "relation": "contains",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:output-fact:result",
+      "to_id": "success:output-resource:result",
+      "relation": "describes",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:w:s1",
+      "to_id": "success:inventory-output:result",
+      "relation": "parent_of",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:work",
+      "to_id": "success:w:s1",
+      "relation": "parent_of",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:work",
+      "to_id": "success:inventory-input:x",
+      "relation": "parent_of",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:start",
+      "to_id": "success:n:s1",
+      "relation": "process_flow",
+      "context_run_id": "success"
+    },
+    {
+      "from_id": "success:n:s1",
+      "to_id": "success:end",
+      "relation": "process_flow",
+      "context_run_id": "success"
+    }
+  ],
+  "routing": [
+    {
+      "process_id": "success:process",
+      "flow_id": "success:flow:0",
+      "from_node_id": "success:start",
+      "from_name": "Start",
+      "to_node_id": "success:n:s1",
+      "to_name": "double",
+      "condition": null,
+      "is_default": 0
+    },
+    {
+      "process_id": "success:process",
+      "flow_id": "success:flow:1",
+      "from_node_id": "success:n:s1",
+      "from_name": "double",
+      "to_node_id": "success:end",
+      "to_name": "End",
+      "condition": null,
+      "is_default": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "success:t:s1",
+      "run_id": "success",
+      "plan_id": "success:plan",
+      "process_node_id": "success:n:s1",
+      "work_id": "success:w:s1",
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "input": {
+        "x": {
+          "artifact": "success:input:x"
+        }
+      },
+      "requirements": {
+        "implementation_sha256": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+        "pure_local": true
+      },
+      "expected_output": {
+        "type": "integer"
+      },
+      "destination_ref": "local:pure/v2",
+      "idempotency_key": "success:t:s1",
+      "current_state": "completed",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "success:t:s1:assignment",
+      "ticket_id": "success:t:s1",
+      "executor_id": "local:pure/v2",
+      "assigned_at": "2026-12-09 04:38:53",
+      "received_at": "2026-12-09 04:38:53",
+      "status": "finished"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "success:attempt:s1",
+      "ticket_id": "success:t:s1",
+      "assignment_id": "success:t:s1:assignment",
+      "attempt_no": 1,
+      "status": "succeeded",
+      "started_at": "2026-12-09 04:38:53",
+      "finished_at": "2026-12-09 04:38:53",
+      "result": 42,
+      "error_code": null,
+      "stdout": null,
+      "stderr": null
+    }
+  ],
+  "proof_requirements": [
+    {
+      "requirement_id": "success:t:s1:proof",
+      "ticket_id": "success:t:s1",
+      "description": "Independent polynomial reconciliation",
+      "validator_ref": "verifier",
+      "criteria": {
+        "required": true
+      },
+      "required": 1
+    }
+  ],
+  "proof": [
+    {
+      "check_id": "success:t:s1:check",
+      "requirement_id": "success:t:s1:proof",
+      "attempt_id": "success:attempt:s1",
+      "evidence_id": "success:evidence:s1",
+      "result": "pass",
+      "validator_ref": "verifier",
+      "details": {
+        "accepted": true,
+        "error": null
+      },
+      "checked_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "success:evidence:s1",
+      "attempt_id": "success:attempt:s1",
+      "artifact_id": null,
+      "kind": "operation_result",
+      "payload": 42,
+      "captured_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 24,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "intake_received",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "fingerprint": "825b5f0c82ba55828057e66aa89f2555af7d34cfff45c4c1fe9d14cc72697d9b",
+        "workflow": "capability-plan/v1"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 25,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "intake",
+        "subject": "success",
+        "to_state": "parsed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 26,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "parsed",
+        "subject": "success",
+        "to_state": "validated"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 27,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "validated",
+        "subject": "success",
+        "to_state": "planned"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 28,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "planned",
+        "subject": "success",
+        "to_state": "structured"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 29,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "structured",
+        "subject": "success",
+        "to_state": "ticketed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 30,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ticketed",
+        "subject": "success",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 31,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "success",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 32,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "created",
+        "subject": "success:t:s1",
+        "to_state": "ready"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 33,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "ready",
+        "subject": "success:t:s1",
+        "to_state": "sent"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 34,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "sent",
+        "subject": "success:t:s1",
+        "to_state": "received"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 35,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "received",
+        "subject": "success:t:s1",
+        "to_state": "executing"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 36,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "success:t:s1",
+        "to_state": "executed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 37,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executed",
+        "subject": "success:t:s1",
+        "to_state": "proof_submitted"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 38,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_submitted",
+        "subject": "success:t:s1",
+        "to_state": "proof_checked"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 39,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_checked",
+        "subject": "success:t:s1",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 40,
+      "run_id": "success",
+      "object_id": "success:t:s1",
+      "event_type": "accepted_output",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "evidence_id": "success:evidence:s1"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 41,
+      "run_id": "success",
+      "object_id": "success:output-resource:result",
+      "event_type": "output_resource_available",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "ticket_id": "success:t:s1"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 42,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "executing",
+        "subject": "success",
+        "to_state": "result"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 43,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "result",
+        "subject": "success",
+        "to_state": "proof_check"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    },
+    {
+      "event_id": 44,
+      "run_id": "success",
+      "object_id": null,
+      "event_type": "state_transition",
+      "actor_ref": "pes-local/v2",
+      "data": {
+        "from_state": "proof_check",
+        "subject": "success",
+        "to_state": "completed"
+      },
+      "occurred_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": 19,
+      "event_id": 25,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "intake",
+      "to_state": "parsed"
+    },
+    {
+      "transition_id": 20,
+      "event_id": 26,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "parsed",
+      "to_state": "validated"
+    },
+    {
+      "transition_id": 21,
+      "event_id": 27,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "validated",
+      "to_state": "planned"
+    },
+    {
+      "transition_id": 22,
+      "event_id": 28,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "planned",
+      "to_state": "structured"
+    },
+    {
+      "transition_id": 23,
+      "event_id": 29,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "structured",
+      "to_state": "ticketed"
+    },
+    {
+      "transition_id": 24,
+      "event_id": 30,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "ticketed",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 25,
+      "event_id": 31,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "ready",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 26,
+      "event_id": 32,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "created",
+      "to_state": "ready"
+    },
+    {
+      "transition_id": 27,
+      "event_id": 33,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "ready",
+      "to_state": "sent"
+    },
+    {
+      "transition_id": 28,
+      "event_id": 34,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "sent",
+      "to_state": "received"
+    },
+    {
+      "transition_id": 29,
+      "event_id": 35,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "received",
+      "to_state": "executing"
+    },
+    {
+      "transition_id": 30,
+      "event_id": 36,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "executing",
+      "to_state": "executed"
+    },
+    {
+      "transition_id": 31,
+      "event_id": 37,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "executed",
+      "to_state": "proof_submitted"
+    },
+    {
+      "transition_id": 32,
+      "event_id": 38,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "proof_submitted",
+      "to_state": "proof_checked"
+    },
+    {
+      "transition_id": 33,
+      "event_id": 39,
+      "machine": "ticket",
+      "object_ref": "success:t:s1",
+      "from_state": "proof_checked",
+      "to_state": "completed"
+    },
+    {
+      "transition_id": 34,
+      "event_id": 42,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "executing",
+      "to_state": "result"
+    },
+    {
+      "transition_id": 35,
+      "event_id": 43,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "result",
+      "to_state": "proof_check"
+    },
+    {
+      "transition_id": 36,
+      "event_id": 44,
+      "machine": "run",
+      "object_ref": "success",
+      "from_state": "proof_check",
+      "to_state": "completed"
+    }
+  ],
+  "state_updates": [
+    {
+      "update_id": "success:t:s1:state",
+      "event_id": 40,
+      "target_id": "success:t:s1",
+      "field_name": "accepted_output",
+      "before": null,
+      "after": 42,
+      "applied_at": "2026-12-09 04:38:53"
+    },
+    {
+      "update_id": "success:output-resource:result:state",
+      "event_id": 41,
+      "target_id": "success:output-resource:result",
+      "field_name": "availability",
+      "before": "unknown",
+      "after": "available",
+      "applied_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "failures": [],
+  "proposal": [
+    {
+      "run_id": "success",
+      "proposal": {
+        "format": "pes/plan/v1",
+        "inputs": {
+          "x": {
+            "type": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x",
+            "value": 21
+          }
+        },
+        "intent": "Double 21",
+        "outputs": {
+          "result": {
+            "step": "s1"
+          }
+        },
+        "steps": [
+          {
+            "bindings": {
+              "x": {
+                "input": "x"
+              }
+            },
+            "id": "s1",
+            "operation": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397"
+          }
+        ]
+      },
+      "fingerprint": "825b5f0c82ba55828057e66aa89f2555af7d34cfff45c4c1fe9d14cc72697d9b"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "success:asserted:x",
+      "object_type": "fact",
+      "run_id": "success",
+      "label": "x supplied value",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:attempt:s1",
+      "object_type": "attempt",
+      "run_id": "success",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:end",
+      "object_type": "process_node",
+      "run_id": "success",
+      "label": "End",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:evidence:s1",
+      "object_type": "evidence",
+      "run_id": "success",
+      "label": "Observed typed output",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:fact:x",
+      "object_type": "fact",
+      "run_id": "success",
+      "label": "x fingerprint",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:input:x",
+      "object_type": "artifact",
+      "run_id": "success",
+      "label": "x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:intent",
+      "object_type": "intent",
+      "run_id": "success",
+      "label": "Double 21",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:inventory-input:x",
+      "object_type": "work_item",
+      "run_id": "success",
+      "label": "Input x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:inventory-output:result",
+      "object_type": "work_item",
+      "run_id": "success",
+      "label": "Output result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:n:s1",
+      "object_type": "process_node",
+      "run_id": "success",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:output-artifact:result",
+      "object_type": "artifact",
+      "run_id": "success",
+      "label": "result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:output-fact:result",
+      "object_type": "fact",
+      "run_id": "success",
+      "label": "Accepted output result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:output-resource:result",
+      "object_type": "resource",
+      "run_id": "success",
+      "label": "result",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:plan",
+      "object_type": "plan",
+      "run_id": "success",
+      "label": "Double 21",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:process",
+      "object_type": "process",
+      "run_id": "success",
+      "label": "Dependency DAG projection",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:resource:x",
+      "object_type": "resource",
+      "run_id": "success",
+      "label": "x",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:start",
+      "object_type": "process_node",
+      "run_id": "success",
+      "label": "Start",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:t:s1",
+      "object_type": "ticket",
+      "run_id": "success",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:w:s1",
+      "object_type": "work_item",
+      "run_id": "success",
+      "label": "double",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "object_id": "success:work",
+      "object_type": "work_item",
+      "run_id": "success",
+      "label": "Double 21",
+      "location": null,
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "success:input:x",
+      "media_type": "application/json",
+      "locator": null,
+      "content": 21,
+      "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+      "created_at": "2026-12-09 04:38:53"
+    },
+    {
+      "artifact_id": "success:output-artifact:result",
+      "media_type": "application/json",
+      "locator": null,
+      "content": 42,
+      "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "created_at": "2026-12-09 04:38:53"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "success:comparison:x",
+      "intent_id": "success:intent",
+      "want_item_id": "success:goal",
+      "has_item_id": "success:has:x",
+      "outcome": "partial",
+      "explanation": "Supplied input contributes to type-checked execution path"
+    }
+  ],
+  "resolutions": [],
+  "operations": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "name": "double",
+      "handler_ref": "local:handler",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "integer"
+      },
+      "deterministic": 1,
+      "version_no": 1,
+      "output_type_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:output",
+      "validator_ref": "verifier",
+      "implementation_sha256": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+      "verification_status": "verified"
+    }
+  ],
+  "capability_ports": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "port_name": "x",
+      "type_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397:input:x"
+    }
+  ],
+  "outputs": [
+    {
+      "run_id": "success",
+      "output_name": "result",
+      "ticket_id": "success:t:s1"
+    }
+  ],
+  "event_high_water": 44,
+  "scope": "typed DAG; sequential scheduler; approved read-only connectors or local handlers",
+  "connector_observations": [],
+  "connector_grants": [],
+  "registered_capabilities": [
+    {
+      "operation_id": "candidate:ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "verification_id": "ingest:e208bed2e658887432166d62634735b951ffd03bbcc521cb489c24616b9e4397",
+      "approved_by": "fixture operator",
+      "fingerprint": "27b625cca63c8a858dcf703124b2f49437fe674d32c887a100622cb8e3fdfb34",
+      "candidate_id": "ingest:66361c374eba0eb12eb2bbe72d0c7621ed1c3d2d6a015401afa6a8a914be7cb1",
+      "profile": "pure-integer-expression/v1",
+      "implementation_sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd",
+      "evidence_json": "{\"cases\":[{\"actual\":4,\"expected\":4,\"inputs\":{\"x\":2},\"pass\":true},{\"actual\":-6,\"expected\":-6,\"inputs\":{\"x\":-3},\"pass\":true}],\"execution_authorized\":false,\"expression\":[\"Mult\",[\"input\",\"x\"],[\"literal\",2]],\"invalid_input_rejected\":true,\"profile\":\"pure-integer-expression/v1\",\"spec\":{\"approved_by\":\"fixture operator\",\"cases\":[{\"expected\":4,\"inputs\":{\"x\":2}},{\"expected\":-6,\"inputs\":{\"x\":-3}}],\"inputs\":{\"x\":{\"type\":\"integer\"}},\"output\":{\"type\":\"integer\"},\"permission\":\"verification_only\"}}",
+      "status": "passed"
+    }
+  ],
+  "ingestion": []
+}
