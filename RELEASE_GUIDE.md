@@ -21,6 +21,31 @@ Open http://127.0.0.1:8081 on the same device. Enter the printed token. Stop the
 5. Create a new session. Attach a typed integer using the registered operation's input type from the catalog. Select the operation's exact output type, review, approve and execute. Registration never executes the source module. The supported profile interprets only bounded integer expressions.
 6. For a failed supported case, open Recovery. Diagnose the run. Supply corrected input if required. Review, approve and queue recovery. The original receipt remains historical.
 7. Open Experience to refresh observed patterns. Open Health to inspect database integrity and component index coverage. Health covers structure; to check that the recorded values are still the values the approved plan produces, run `reconcile` from the CLI.
+## Schedule a week from Path D
+Path D, in the separate September PES project, solves a week with CP-SAT. This runtime neither solves nor imports it. The contract is two JSON documents, validated here as `schedule.request/v1` and `schedule.plan/v1`. A CP-SAT solve is not reproducible across solver versions, thread counts and time limits, so the search is never re-run: feasibility is re-derived from the plan with an independent overlap scan and independent minute arithmetic, and that re-derivation is the proof. The solver proposes; this ledger proves.
+
+Export the week on the Path D side, with `PES_DB_PATH` naming its database:
+```sh
+PES_DB_PATH=path/to/pathd.db python -m pes.path_d.pes_v2_bridge 2026-08-03 --out handoff
+```
+That writes `request.json`, `plan.json` and `export_notes.txt`. The notes record how the weekly schedule limit became integer minutes and which solver version produced the blocks, so a receipt can be traced back to the solve that proposed it.
+
+Then run these request actions in order against a working database. `attach` carries the exported document itself as `value`, not a path, and `assess` must name both sources, because `schedule.check/v1` takes two and no single source can produce the goal:
+```json
+{"action":"start","session":"wk","text":"Plan my week"}
+{"action":"attach","session":"wk","name":"request","type":"schedule.request/v1","value":<contents of request.json>}
+{"action":"attach","session":"wk","name":"plan","type":"schedule.plan/v1","value":<contents of plan.json>}
+{"action":"assess","session":"wk","goal":"schedule.report/v1","sources":["request","plan"]}
+{"action":"approve","kind":"intake","target":"<review_id>","sha":"<plan_sha256>"}
+{"action":"enqueue","kind":"intake","target":"<review_id>"}
+{"action":"work"}
+```
+`assess` returns the `review_id` and the `plan_sha256`; `approve` must repeat that hash exactly. The same exported week always yields the same `plan_sha256`, so a repeated export that produces a different hash means the snapshot or the proposal changed. The receipt carries the rendered week, the blocks placed and the scheduled minutes against the limit, with one proof row per step.
+
+Finish with `reconcile`. It recomputes both steps from the approved plan, so a later rewrite of the stored blocks, the rendered week or the receipt is caught even when every digest beside them was re-stamped.
+
+A proposal that breaks a rule produces no output. The run is recorded as `failed` with no proof row, the render step is cancelled, and the recorded failure names the rule — for a card placed across a fixed event, `Schedule rejected: resource overlap for worker: fixed:MEET and C`. `reconcile` reports such a run as `pass`: it recomputes the rejection, checks it against the one on record, and checks the cancelled step behind it. Correcting the plan changes `plan_sha256`, so a rejected proposal cannot be approved as though it were the corrected one.
+
 ## CLI
 `python pes_release.py --db workspace.db catalog` lists available operations.
 `schedule.check/v1` and `schedule.render/v1` verify and render a proposed week. `schedule.check/v1` takes a `schedule.request/v1` snapshot (integer minutes) and a `schedule.plan/v1` block list, and either returns a `schedule.validated/v1` result or rejects the plan with the reasons it failed: duplicate or unknown cards, wrong durations, work outside the week or working hours, a start before a card's earliest start, an end past a hard limit, a resource double-booked against another block or a fixed event, a dependency scheduled out of order or unmet, excluded cards both placed, and the total exceeding the schedule limit. Its verifier re-derives the overlaps and the arithmetic independently. Neither operation solves anything; the solver runs outside PES and its proposal is what gets proved. Both take two sources, so intake needs them named explicitly: `{"action":"assess","session":"...","goal":"schedule.report/v1","sources":["request","plan"]}`.
@@ -29,7 +54,11 @@ Open http://127.0.0.1:8081 on the same device. Enter the printed token. Stop the
 
 The approved plan is the anchor. `intake_plan_reviews` is append-only and holds the plan with its inputs inline, the append-only `intake_received` event holds that plan's digest, and `intake_approvals` binds the same digest, so the inputs of a recorded run cannot be rewritten. Local capabilities are pure and pinned by `implementation_sha256`, so every value downstream of the plan can be recomputed. `artifacts`, `attempts` and `evidence` carry no append-only trigger, and each artifact's digest sits in the same row as its content; this command is what establishes that their contents still agree with the plan, including when a rewrite re-stamped the digest beside it.
 
-It exits 2 and reports `fail` when a stored attempt, evidence payload, output artifact or receipt disagrees with the recomputed value. It exits 0 otherwise. It writes nothing and invokes no connector. Runs driven straight through the engine persist no plan, so nothing can be recomputed for them; they are listed under `unanchored_runs` and are not counted as passing. A step whose operation is not a pure local capability is listed under `not_rederivable`, and its run reports `incomplete` rather than `pass`.
+It exits 2 and reports `fail` when a stored attempt, evidence payload, output artifact or receipt disagrees with the recomputed value. It exits 0 otherwise. It writes nothing and invokes no connector.
+
+A rejected proposal is a recorded outcome, not a disagreement. Where a handler refused the plan, the recorded rejection is checked against the one recomputation produces and listed under `rejected_as_recorded`, and the steps the run cancelled behind it are checked for being cancelled. So a stored attempt that records success for work the plan cannot produce is a failure, as is one that records a rejection the plan does not produce, and so is a receipt carrying output for a proposal the plan rejects.
+
+Three conditions report `incomplete` rather than `pass`, because the run cannot be checked rather than being wrong. A step whose operation is not a pure local capability is listed under `not_rederivable`. A step whose handler code no longer matches the fingerprint its ticket pinned is listed under `handler_code_changed`: `tickets` is append-only, so that fingerprint cannot be rewritten, and a mismatch means the module moved. Note the cost of that — once `capabilities.py` or `pes.py` changes, runs recorded before the change can no longer be recomputed, so tampering in them is no longer detectable; reconcile a working database before changing either module. Runs driven straight through the engine persist no plan, so nothing can be recomputed for them at all; they are listed under `unanchored_runs` and are not counted as passing.
 
 `python pes_release.py --db workspace.db request request.json` takes the same allowlisted JSON action objects as the workspace. Example: {"action":"overview"}. See workspace.py and test_release_workflows.py for complete executable examples. Do not use the CLI concurrently with the browser worker.
 ## Verify and preserve

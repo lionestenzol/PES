@@ -5,10 +5,10 @@ import pes,control as q,intelligence as i,reconcile_audit as ra,capabilities as 
 class ReconcileTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.path=Path(self.tmp.name)/'work.db';pes.initialize(self.path);self.c=pes.connect(self.path);self.addCleanup(self.c.close)
- def run_job(self,name='test',text='Please count the words',source=None):
+ def run_job(self,name='test',text='Please count the words',source=None,expect='completed'):
   i.create_session(self.c,name,text);i.attach(self.c,name,{'source':source or {'type':'text.raw/v1','value':'one two three'}})
   a=i.assess(self.c,name);i.approve(self.c,a['review_id'],a['plan_sha256']);q.enqueue(self.c,'intake',a['review_id'])
-  out=q.work(self.path);self.assertEqual(out['receipt']['run']['status'],'completed');return out['receipt']['run']['run_id']
+  out=q.work(self.path);self.assertEqual(out['receipt']['run']['status'],expect);return out['receipt']['run']['run_id']
  def rewrite(self,table,key_col,key,col,value):
   """Rewrite a mutable row the way a forger would, then re-stamp any digest beside it."""
   self.c.execute(f'UPDATE {table} SET {col}=? WHERE {key_col}=?',(value,key))
@@ -77,12 +77,50 @@ class ReconcileTests(unittest.TestCase):
    a=ra.audit(self.c)
   self.assertEqual(a['reconcile_status'],'incomplete');self.assertEqual(a['failed_runs'],[])
   self.assertTrue(any('not a pure local capability' in s['reason'] for s in a['runs'][0]['not_rederivable']))
- def test_handler_code_that_no_longer_matches_the_ticket_is_reported(self):
+ def test_handler_code_that_moved_is_unverifiable_not_a_failure(self):
+  """tickets is append-only, so a pinned fingerprint cannot be rewritten: a mismatch
+  means the module changed, which costs the ability to check the run, not that it is wrong."""
   self.run_job()
   with patch.object(cap.Capability,'fingerprint',lambda self:'0'*64):
    a=ra.audit(self.c)
-  self.assertEqual(a['reconcile_status'],'fail')
-  self.assertIn('handler code does not match the fingerprint the ticket pinned',[f['issue'] for f in a['runs'][0]['failures']])
+  self.assertEqual(a['reconcile_status'],'incomplete');self.assertEqual(a['failed_runs'],[])
+  r=a['runs'][0];self.assertEqual(r['failures'],[])
+  self.assertEqual([m['step'] for m in r['handler_code_changed']],[self.steps(r['run_id'])[0]])
+  self.assertEqual(r['handler_code_changed'][0]['actual'],'0'*64)
+ def failing_job(self,name='bad'):
+  """A supported goal whose input the handler refuses, so the run is recorded as failed."""
+  rid=self.run_job(name=name,text='Calculate net expenditure',
+                   source={'type':'expense.csv/v1','value':'category,amount_cents\nFood, 42 \nTools,-2\n'},
+                   expect='failed')
+  return rid
+ def test_a_rejected_proposal_reconciles_as_recorded(self):
+  rid=self.failing_job();a=ra.audit(self.c)
+  self.assertEqual(a['reconcile_status'],'pass');self.assertEqual(a['failed_runs'],[])
+  r=a['runs'][0];self.assertEqual(r['failures'],[]);self.assertEqual(r['not_rederivable'],[])
+  self.assertTrue(r['rejected_as_recorded'])
+  self.assertEqual(self.c.execute('SELECT COUNT(*) FROM proof_checks').fetchone()[0],0)
+ def test_steps_behind_a_rejected_step_are_checked_for_being_cancelled(self):
+  rid=self.failing_job();a=ra.audit(self.c);r=a['runs'][0]
+  self.assertTrue(r['cancelled_as_recorded'])
+  for sid in r['cancelled_as_recorded']:
+   self.assertEqual(self.c.execute('SELECT current_state FROM tickets WHERE ticket_id=?',(f'{rid}:t:{sid}',)).fetchone()[0],'cancelled')
+ def test_success_recorded_for_work_the_plan_rejects_is_caught(self):
+  rid=self.failing_job();sid=ra.audit(self.c)['runs'][0]['rejected_as_recorded'][0]['step']
+  self.c.execute("UPDATE attempts SET status='succeeded',result_json='4000' WHERE ticket_id=?",(f'{rid}:t:{sid}',));self.c.commit()
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'fail')
+  self.assertTrue(any('for work the plan cannot produce' in f['issue'] for f in a['runs'][0]['failures']))
+ def test_rejection_recorded_for_work_that_succeeds_is_caught(self):
+  rid=self.run_job();last=self.steps(rid)[-1]
+  self.c.execute("UPDATE attempts SET status='failed' WHERE ticket_id=?",(f'{rid}:t:{last}',));self.c.commit()
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'fail')
+  self.assertIn('stored attempt records a rejection the plan does not produce',[f['issue'] for f in a['runs'][0]['failures']])
+ def test_receipt_carrying_output_for_a_rejected_proposal_is_caught(self):
+  rid=self.failing_job()
+  row=self.c.execute('SELECT content_json FROM artifacts WHERE artifact_id=?',(f'{rid}:receipt',)).fetchone()
+  d=json.loads(row[0]);d['output']={'result':4000}
+  self.rewrite('artifacts','artifact_id',f'{rid}:receipt','content_json',pes.json_text(d))
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'fail')
+  self.assertIn('receipt carries output for a proposal the plan rejects',[f['issue'] for f in a['runs'][0]['failures']])
  def test_cli_exit_codes(self):
   rid=self.run_job()
   def run():return subprocess.run([sys.executable,'pes_release.py','--db',str(self.path),'reconcile'],capture_output=True,text=True)

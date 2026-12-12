@@ -6,71 +6,122 @@ and intake_approvals binds the same digest. Every local capability is pure and p
 by implementation_sha256, so each value downstream of the plan can be recomputed and
 checked against what the mutable tables hold. Nothing here writes to the database and
 nothing here invokes a connector; a step whose operation is not a pure local capability
-is reported as not re-derivable rather than as a failure.
+is reported as not re-derivable rather than as a failure, and so is a step whose handler
+code has changed since its ticket pinned it.
+
+A rejected proposal is a recorded outcome, not a disagreement. When a handler refuses
+the plan, the recorded rejection is checked against the one re-derivation produces, and
+the steps the run cancelled behind it are checked for being cancelled. A stored attempt
+that records success for work the plan cannot produce is therefore a failure, and so is
+a stored attempt that records a rejection the plan does not produce.
 """
 import json
 import pes, capabilities as cap
 
 SCOPE = ('Recomputes pure local capabilities from the approved plan and compares stored '
-         'attempts, evidence, output artifacts and receipts. Runs with no stored plan '
-         'cannot be re-derived and are listed separately, not counted as passing.')
+         'attempts, evidence, output artifacts, receipts and recorded rejections. Runs with '
+         'no stored plan cannot be re-derived and are listed separately, not counted as passing.')
 
 
-def _steps(plan):
-    return {s['id']: s for s in plan.get('steps') or []}
+def _recorded(c, ticket_id):
+    """What the run recorded for this ticket: (attempt status, the message it kept)."""
+    attempt = c.execute('SELECT status,stderr FROM attempts WHERE ticket_id=?', (ticket_id,)).fetchone()
+    failure = c.execute('SELECT description FROM failures WHERE affected_ticket_id=?', (ticket_id,)).fetchone()
+    if attempt is None:
+        return None, None
+    return attempt['status'], (failure['description'] if failure else attempt['stderr'])
 
 
-def _ready(bindings, derived, skipped):
-    """A step is ready once every upstream step it binds has been settled."""
+def _ready(bindings, derived, unknown, stopped):
+    """Settle a step once every upstream step it binds has been settled."""
     upstream = [b['step'] for b in bindings.values() if 'step' in b]
-    if any(s in skipped for s in upstream):
-        return 'skip'
+    if any(s in unknown for s in upstream):
+        return 'unknown'
+    if any(s in stopped for s in upstream):
+        return 'stopped'
     return 'go' if all(s in derived for s in upstream) else 'wait'
 
 
 def _derive(c, run_id, plan, fail):
-    """Recompute each step of the plan. Returns (values by step, steps not re-derivable)."""
+    """Recompute each step of the plan. Returns values, unknowns, rejections,
+    cancellations and steps whose handler code has moved since the ticket was issued."""
     inputs = {k: v['value'] for k, v in (plan.get('inputs') or {}).items() if 'value' in v}
-    steps = _steps(plan)
-    derived, skipped, pending, checks = {}, {}, list(steps), 0
+    steps = {s['id']: s for s in plan.get('steps') or []}
+    derived, unknown, rejected, cancelled, code_moved = {}, {}, {}, {}, {}
+    pending, checks = list(steps), 0
     while pending:
         moved = False
         for sid in list(pending):
             step = steps[sid]
             bindings = step.get('bindings') or {}
-            state = _ready(bindings, derived, skipped)
+            state = _ready(bindings, derived, unknown, rejected | cancelled)
             if state == 'wait':
                 continue
             pending.remove(sid)
             moved = True
-            operation = cap.CAPS.get(step.get('operation'))
-            if state == 'skip':
-                skipped[sid] = 'depends on a step that is not re-derivable'
+            ticket_id = '%s:t:%s' % (run_id, sid)
+            if state == 'unknown':
+                unknown[sid] = 'depends on a step that is not re-derivable'
                 continue
+            if state == 'stopped':
+                # The run should have cancelled this step behind the one that was rejected.
+                recorded_state = c.execute('SELECT current_state FROM tickets WHERE ticket_id=?',
+                                           (ticket_id,)).fetchone()
+                if recorded_state is not None:
+                    checks += 1
+                    if recorded_state['current_state'] != 'cancelled':
+                        fail(sid, 'step records state %r behind a rejected step, not cancelled'
+                             % recorded_state['current_state'])
+                cancelled[sid] = 'cancelled behind a rejected step, as recorded'
+                continue
+            operation = cap.CAPS.get(step.get('operation'))
             if operation is None:
-                skipped[sid] = 'operation %s is not a pure local capability' % step.get('operation')
+                unknown[sid] = 'operation %s is not a pure local capability' % step.get('operation')
                 continue
             missing = [b['input'] for b in bindings.values() if 'input' in b and b['input'] not in inputs]
             if missing:
-                skipped[sid] = 'plan does not carry input %s inline' % ','.join(sorted(missing))
+                unknown[sid] = 'plan does not carry input %s inline' % ','.join(sorted(missing))
                 continue
-            ticket_id = '%s:t:%s' % (run_id, sid)
             row = c.execute('SELECT requirements_json FROM tickets WHERE ticket_id=?', (ticket_id,)).fetchone()
             if row:
                 checks += 1
                 pinned = json.loads(row['requirements_json']).get('implementation_sha256')
                 if pinned != operation.fingerprint():
-                    fail(sid, 'handler code does not match the fingerprint the ticket pinned',
-                         {'pinned': pinned, 'actual': operation.fingerprint()})
-                    skipped[sid] = 'handler code changed since the ticket was issued'
+                    # tickets is append-only, so a pinned fingerprint cannot be rewritten: a
+                    # mismatch means the module changed, which makes the step unverifiable
+                    # rather than wrong. Kept out of failures so that fail keeps meaning
+                    # 'the stored record disagrees with what the plan produces'.
+                    code_moved[sid] = {'pinned': pinned, 'actual': operation.fingerprint()}
+                    unknown[sid] = 'handler code changed since the ticket was issued'
                     continue
             arguments = {port: (inputs[b['input']] if 'input' in b else derived[b['step']])
                          for port, b in bindings.items()}
+            status, message = _recorded(c, ticket_id)
             try:
                 value = operation.handler(arguments)
             except Exception as exc:
-                fail(sid, 'step does not re-derive from the plan', {'error': '%s: %s' % (type(exc).__name__, exc)})
-                skipped[sid] = 'handler raised'
+                checks += 1
+                refusal = str(exc)
+                if status is None:
+                    fail(sid, 'step does not re-derive from the plan and the run recorded no attempt',
+                         {'rederived_refusal': refusal})
+                    unknown[sid] = 'handler refused the plan'
+                elif status != 'failed':
+                    fail(sid, 'stored attempt records status %r for work the plan cannot produce' % status,
+                         {'rederived_refusal': refusal, 'recorded': message})
+                    unknown[sid] = 'handler refused the plan'
+                elif not message or refusal not in message:
+                    fail(sid, 'recorded rejection does not match the one the plan produces',
+                         {'recorded': message, 'rederived_refusal': refusal})
+                    unknown[sid] = 'handler refused the plan'
+                else:
+                    rejected[sid] = refusal
+                continue
+            if status == 'failed':
+                checks += 1
+                fail(sid, 'stored attempt records a rejection the plan does not produce',
+                     {'recorded': message})
+                unknown[sid] = 'recorded rejection does not re-derive'
                 continue
             checks += 1
             if not operation.verifier(arguments, value):
@@ -89,9 +140,9 @@ def _derive(c, run_id, plan, fail):
         if not moved:
             for sid in pending:
                 fail(sid, 'plan graph does not resolve', {'unsettled': sorted(pending)})
-                skipped[sid] = 'plan graph does not resolve'
+                unknown[sid] = 'plan graph does not resolve'
             break
-    return derived, skipped, checks
+    return derived, unknown, rejected, cancelled, code_moved, checks
 
 
 def _run(c, review_id, run_id):
@@ -120,7 +171,7 @@ def _run(c, review_id, run_id):
         fail(None, 'approval binds a different plan',
              {'approved': approval['plan_sha256'], 'plan': plan_sha256})
 
-    derived, skipped, step_checks = _derive(c, run_id, plan, fail)
+    derived, unknown, rejected, cancelled, code_moved, step_checks = _derive(c, run_id, plan, fail)
     checks += step_checks
     artifacts = {r['artifact_id']: r['content_json'] for r in
                  c.execute('SELECT artifact_id,content_json FROM artifacts WHERE artifact_id LIKE ?',
@@ -143,14 +194,25 @@ def _run(c, review_id, run_id):
         if pes.digest(receipt) != c.execute('SELECT sha256 FROM artifacts WHERE artifact_id=?',
                                             (run_id + ':receipt',)).fetchone()[0]:
             fail(None, 'receipt does not match its own stored digest')
-        if not skipped:
+        output = json.loads(receipt).get('output')
+        if rejected and not unknown:
+            # A rejected proposal produces nothing, so the receipt must carry no output.
             checks += 1
-            if json.loads(receipt).get('output') != expected:
+            if output not in (None, {}):
+                fail(None, 'receipt carries output for a proposal the plan rejects', {'stored': output})
+        elif not unknown:
+            checks += 1
+            if output != expected:
                 fail(None, 'receipt output does not equal the re-derived value',
-                     {'stored': json.loads(receipt).get('output'), 'rederived': expected})
+                     {'stored': output, 'rederived': expected})
+    status = 'fail' if failures else ('incomplete' if unknown else 'pass')
     return {'run_id': run_id, 'review_id': review_id, 'plan_sha256': plan_sha256, 'checks': checks,
-            'failures': failures, 'not_rederivable': [{'step': k, 'reason': v} for k, v in sorted(skipped.items())],
-            'status': 'fail' if failures else ('incomplete' if skipped else 'pass')}
+            'failures': failures,
+            'not_rederivable': [{'step': k, 'reason': v} for k, v in sorted(unknown.items())],
+            'rejected_as_recorded': [{'step': k, 'refusal': v} for k, v in sorted(rejected.items())],
+            'cancelled_as_recorded': sorted(cancelled),
+            'handler_code_changed': [dict({'step': k}, **v) for k, v in sorted(code_moved.items())],
+            'status': status}
 
 
 def audit(c):
