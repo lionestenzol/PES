@@ -2,7 +2,7 @@ import hashlib,json,sqlite3,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 import zipfile
-import pes,control as q,intelligence as i,reconcile_audit as ra,capabilities as cap
+import pes,pes_next as nxt,control as q,intelligence as i,reconcile_audit as ra,capabilities as cap
 import resilience as res,sqlite_discovery as d,repository_bridge as bridge,ingestion_runtime as ir
 import capability_mapping as mapping,capability_verification as verify,registered_candidates as reg
 class Harness(unittest.TestCase):
@@ -19,6 +19,11 @@ class Harness(unittest.TestCase):
   if table=='artifacts':self.c.execute('UPDATE artifacts SET sha256=? WHERE artifact_id=?',(hashlib.sha256(value.encode()).hexdigest(),key))
   self.c.commit()
  def steps(self,rid):return [r[0].split(':t:')[1] for r in self.c.execute('SELECT ticket_id FROM tickets WHERE run_id=? ORDER BY ticket_id',(rid,))]
+ def queued(self,name,text,sources,goal,expect='completed'):
+  i.create_session(self.c,name,text);i.attach(self.c,name,sources)
+  a=i.assess(self.c,name,lambda m:i.select_sources(m,goal,sorted(sources)),'human-selection/v1')
+  i.approve(self.c,a['review_id'],a['plan_sha256']);q.enqueue(self.c,'intake',a['review_id'])
+  out=q.work(self.path);self.assertEqual(out['receipt']['run']['status'],expect);return out['receipt']
 
 class ReconcileTests(Harness):
  def test_clean_run_reconciles(self):
@@ -177,11 +182,6 @@ class RegisteredReconcileTests(Harness):
   super().setUp();d.install(self.c);bridge.install(self.c);ir.install(self.c,repository=True)
   self.src=Path(self.tmp.name)/'repository.zip'
   with zipfile.ZipFile(self.src,'w') as z:z.writestr('maths.py','def double(x: int) -> int: return x*2\n')
- def queued(self,name,text,sources,goal,expect='completed'):
-  i.create_session(self.c,name,text);i.attach(self.c,name,sources)
-  a=i.assess(self.c,name,lambda m:i.select_sources(m,goal,sorted(sources)),'human-selection/v1')
-  i.approve(self.c,a['review_id'],a['plan_sha256']);q.enqueue(self.c,'intake',a['review_id'])
-  out=q.work(self.path);self.assertEqual(out['receipt']['run']['status'],expect);return out['receipt']
  def ingest(self):
   ref=bridge.grant(self.c,'repository',self.src,'test operator')
   return self.queued('ingest','Map repository',{'source':ref},bridge.OUT)['run']['run_id']
@@ -215,3 +215,47 @@ class RegisteredReconcileTests(Harness):
   a=ra.audit(self.c);self.assertEqual(a['failed_runs'],[])
   r=[x for x in a['runs'] if x['run_id']==rid][0];self.assertEqual(r['status'],'incomplete')
   self.assertIn('does not resolve',r['not_rederivable'][0]['reason'])
+
+class LongRefusalTests(Harness):
+ """A refusal longer than the ledger keeps must still reconcile as a rejection."""
+ def week(self,pairs):
+  """A week whose fixed events collide, so the refusal names one conflict per pair."""
+  events=[]
+  for n in range(pairs):
+   # One clashing pair per resource, so the refusal names exactly `pairs` conflicts.
+   events.append({'id':'morning-%03d'%n,'event_date':'2026-12-14','start_time':'09:00:00','end_time':'09:20:00','resource':'kevin-%03d'%n})
+   events.append({'id':'clash-%03d'%n,'event_date':'2026-12-14','start_time':'09:10:00','end_time':'09:30:00','resource':'kevin-%03d'%n})
+  return {'week_of':'2026-12-14','commitments':[],'fixed_events':events,
+          'capacity':{'schedule_limit_minutes':60},'links':[],'card_states':{}}
+ def rejected(self,pairs):
+  req=self.week(pairs)
+  r=self.queued('wk','Plan my week',
+                {'request':{'type':'schedule.request/v1','value':req},
+                 'plan':{'type':'schedule.plan/v1','value':[]}},
+                'schedule.report/v1',expect='failed')
+  rid=r['run']['run_id']
+  stored=self.c.execute('SELECT description FROM failures WHERE run_id=?',(rid,)).fetchone()[0]
+  full=len('; '.join(cap.schedule_errors(req,[])))+len('Schedule rejected: ')
+  return rid,stored,full
+
+ def test_short_refusal_reconciles(self):
+  rid,stored,full=self.rejected(2)
+  self.assertLess(full,nxt.MESSAGE_LIMIT)
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'pass');self.assertEqual(a['failed_runs'],[])
+  self.assertEqual([x['step'] for x in a['runs'][0]['rejected_as_recorded']],['s1'])
+ def test_refusal_longer_than_the_ledger_keeps_still_reconciles(self):
+  # Reconcile compared the whole recomputed refusal against the piece of it the
+  # ledger stores, so a correct rejection on a real week was reported as a mismatch.
+  rid,stored,full=self.rejected(40)
+  self.assertGreater(full,nxt.MESSAGE_LIMIT)
+  self.assertEqual(len(stored),nxt.MESSAGE_LIMIT)
+  a=ra.audit(self.c)
+  self.assertEqual(a['failed_runs'],[]);self.assertEqual(a['reconcile_status'],'pass')
+  self.assertEqual([x['step'] for x in a['runs'][0]['rejected_as_recorded']],['s1'])
+  self.assertEqual(a['runs'][0]['cancelled_as_recorded'],['s2'])
+ def test_a_substituted_rejection_is_still_caught(self):
+  rid,stored,full=self.rejected(40)
+  self.rewrite('failures','run_id',rid,'description','Schedule rejected: something else entirely')
+  a=ra.audit(self.c);self.assertEqual(a['failed_runs'],[rid])
+  self.assertIn('recorded rejection does not match the one the plan produces',
+                [f['issue'] for f in a['runs'][0]['failures']])

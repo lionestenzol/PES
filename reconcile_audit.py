@@ -21,7 +21,7 @@ that records success for work the plan cannot produce is therefore a failure, an
 a stored attempt that records a rejection the plan does not produce.
 """
 import json
-import pes, capabilities as cap, intelligence as intel, registered_candidates as reg
+import pes, pes_next as nxt, capabilities as cap, intelligence as intel, registered_candidates as reg
 
 SCOPE = ('Recomputes pure local capabilities from the approved plan and compares stored '
          'attempts, evidence, output artifacts, receipts and recorded rejections. Runs with '
@@ -129,7 +129,10 @@ def _derive(c, run_id, plan, fail):
                     fail(sid, 'stored attempt records status %r for work the plan cannot produce' % status,
                          {'rederived_refusal': refusal, 'recorded': message})
                     unknown[sid] = 'handler refused the plan'
-                elif not message or refusal not in message:
+                # The ledger keeps a refusal cut to MESSAGE_LIMIT, so the recomputed one is
+                # cut the same way before comparing. Comparing the whole of a long refusal
+                # against the stored piece of it reported a correct rejection as a mismatch.
+                elif not message or refusal[:nxt.MESSAGE_LIMIT] not in message:
                     fail(sid, 'recorded rejection does not match the one the plan produces',
                          {'recorded': message, 'rederived_refusal': refusal})
                     unknown[sid] = 'handler refused the plan'
