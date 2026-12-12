@@ -2,6 +2,7 @@ import json
 
 from pes.camunda import client
 from pes.camunda.services import register_user
+from pes.engine.constraint_engine import PES_ROLES
 from pes.database import get_db
 
 
@@ -27,7 +28,7 @@ def add_parser(subparsers) -> None:
     user = actions.add_parser("user", help="register a PES user and separated role")
     user.add_argument("user_id")
     user.add_argument("--role", required=True,
-                      choices=["worker", "operator", "model-author", "admin"])
+                      choices=sorted(PES_ROLES))
     actions.add_parser("users", help="list registered PES users")
 
 

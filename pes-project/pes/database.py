@@ -213,7 +213,7 @@ def init_db():
 
         CREATE TABLE IF NOT EXISTS pes_users (
             user_id TEXT PRIMARY KEY,
-            role TEXT NOT NULL CHECK(role IN ('worker','operator','model-author','admin')),
+            role TEXT NOT NULL CHECK(role IN ('worker','verifier','operator','model-author','admin')),
             active INTEGER NOT NULL DEFAULT 1,
             created_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
@@ -372,3 +372,20 @@ def _migrate(conn):
         conn.execute("DROP TABLE protocol_events_old")
         conn.execute("DROP TABLE protocol_runs_old")
         conn.execute("PRAGMA foreign_keys=ON")
+    users_sql = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='pes_users'"
+    ).fetchone()
+    if users_sql and "'verifier'" not in users_sql["sql"]:
+        # SQLite cannot alter a CHECK constraint, so the table is rebuilt to
+        # admit the verifier role. Every registered user is carried across as
+        # they stand; no role is reassigned, so an existing registry keeps
+        # saying exactly what it said, and nobody gains the right to certify
+        # by migration alone.
+        conn.execute("ALTER TABLE pes_users RENAME TO pes_users_old")
+        conn.execute("""CREATE TABLE pes_users (
+            user_id TEXT PRIMARY KEY,
+            role TEXT NOT NULL CHECK(role IN ('worker','verifier','operator','model-author','admin')),
+            active INTEGER NOT NULL DEFAULT 1,
+            created_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+        conn.execute("INSERT INTO pes_users SELECT * FROM pes_users_old")
+        conn.execute("DROP TABLE pes_users_old")

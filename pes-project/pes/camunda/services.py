@@ -9,7 +9,8 @@ import json
 from typing import Any, Callable
 
 from pes.database import get_db, init_db
-from pes.engine.constraint_engine import guard_ready, guard_separation_of_duties
+from pes.engine.constraint_engine import (
+    PES_ROLES, WORK_ROLES, guard_ready, guard_separation_of_duties)
 from pes.engine.time_engine import schedule_limit_minutes
 
 
@@ -18,13 +19,10 @@ VALID_STATES = {
     "Verified", "Done", "Paused", "Blocked", "Canceled",
 }
 
-WORK_ROLES = {"worker", "admin"}
-
-
 def register_user(user_id: str, role: str) -> None:
     if not user_id.strip():
         raise ValueError("user_id is required")
-    if role not in {"worker", "operator", "model-author", "admin"}:
+    if role not in PES_ROLES:
         raise ValueError("invalid PES role")
     init_db()
     conn = get_db()

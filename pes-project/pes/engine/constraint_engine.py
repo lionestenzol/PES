@@ -1,4 +1,5 @@
 import datetime
+import sqlite3
 
 from pes.engine.time_engine import schedule_limit_minutes
 
@@ -6,6 +7,22 @@ from pes.engine.time_engine import schedule_limit_minutes
 #: separation-of-duties gates all read the same threshold, so raising or
 #: lowering it moves every one of them together.
 HIGH_PRIORITY = 80
+
+#: Every role a PES user may hold. Declared here, beside the gates that read
+#: it, so the registry, its CLI and the separation-of-duties check cannot
+#: disagree about which roles exist.
+PES_ROLES = {"worker", "verifier", "operator", "model-author", "admin"}
+
+#: Roles that may be assigned work. A verifier is deliberately absent: someone
+#: whose job is to certify work should not also be handed it.
+WORK_ROLES = {"worker", "admin"}
+
+#: Roles that may certify finished work. A worker is deliberately absent, which
+#: is the whole rule in one line: the hands do not check the hands. A
+#: model-author writes capability models rather than reviewing commitments. An
+#: admin is in both sets, so an admin who verifies their own work still owes a
+#: recorded reason, exactly like anybody else.
+VERIFY_ROLES = {"verifier", "operator", "admin"}
 
 
 def is_high_stakes(card):
@@ -129,6 +146,34 @@ def guard_completion(conn, card):
         raise ValueError("Completion gate failed: verify facts are not valid")
 
 
+def _verifier_standing(conn, user_id):
+    """What PES has on file about the person named as verifier.
+
+    Returns ``(role, active)`` when PES knows them and ``None`` when it does
+    not. Not knowing them is not an error. Path A has no identity system of its
+    own, a database written before the registry existed has no table to read,
+    and the gate has to behave the same in both. An unknown name is therefore
+    trusted exactly as it was before roles existed, and registering someone is
+    what makes the claim checkable — which also means that registering a person
+    as a worker is how you forbid them from certifying.
+
+    Read positionally so a connection without ``row_factory`` works too: the
+    gate is called from four paths and should not care how they opened the
+    database.
+    """
+    if conn is None:
+        return None
+    try:
+        row = conn.execute(
+            "SELECT role, active FROM pes_users WHERE user_id = ?", (user_id,)
+        ).fetchone()
+    except sqlite3.Error:
+        return None
+    if row is None:
+        return None
+    return row[0], bool(row[1])
+
+
 def guard_separation_of_duties(conn, card, verified_by=None, self_verify_reason=None):
     """The owner of high-stakes work may not quietly certify it themselves.
 
@@ -152,6 +197,20 @@ def guard_separation_of_duties(conn, card, verified_by=None, self_verify_reason=
         raise ValueError(
             f"Separation of duties: {card['id']} is high-priority or high-risk, "
             "so verification must name who certified it (verified_by)")
+
+    standing = _verifier_standing(conn, verifier)
+    if standing is not None:
+        role, active = standing
+        if not active:
+            raise ValueError(
+                f"Separation of duties: {verifier} is not an active PES user and "
+                f"cannot certify {card['id']}")
+        if role not in VERIFY_ROLES:
+            raise ValueError(
+                f"Separation of duties: {verifier} is registered as {role}, a role "
+                f"that does not certify work, so cannot verify {card['id']}; the "
+                f"certifying roles are {', '.join(sorted(VERIFY_ROLES))} "
+                f"(pes path-c user {verifier} --role verifier)")
 
     owner = str(card["owner"]).strip() if card["owner"] else ""
     if verifier != owner:

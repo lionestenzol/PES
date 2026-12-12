@@ -32,6 +32,62 @@ pes verify BIG --verified-by reviewer
 pes verify BIG --verified-by user --self-verify-reason "solo operator, no reviewer available"
 ```
 
+## Who may certify
+
+Naming a verifier was not the same as naming somebody allowed to verify. The
+gate took whatever string `--verified-by` carried, so the name of the person
+registered to do the work passed as readily as a reviewer's.
+
+PES has a fifth role, `verifier`, and the gate reads the registry:
+
+| Role | Assigned work | Certifies work |
+| --- | --- | --- |
+| `worker` | yes | **no** |
+| `verifier` | **no** | yes |
+| `operator` | no | yes |
+| `model-author` | no | no |
+| `admin` | yes | yes |
+
+`WORK_ROLES` and `VERIFY_ROLES` sit beside `HIGH_PRIORITY` in
+`pes/engine/constraint_engine.py`, and the rule reads straight off them: the
+hands do not check the hands. `admin` is in both sets, which is the honest
+answer for a one-person system — an admin may certify, and when the work is
+their own they still owe a recorded reason.
+
+Three things the role check deliberately does not do.
+
+**A name PES has never seen still passes.** Path A takes the verifier off the
+command line and has no identity system of its own, and a database written
+before Path C existed has no registry to read. Refusing unknown names would
+mean every high-stakes card in such a database suddenly cannot be verified at
+all. So an unknown name behaves exactly as it did before roles existed, and
+*registering* somebody is what makes the claim checkable — which also means
+that registering a person as a `worker` is how you forbid them from signing off.
+
+**It does not replace the self-verify waiver.** Holding the role does not make
+you independent of yourself: a registered `verifier` certifying their own
+high-stakes card still has to say why. It does not work the other way either. A
+recorded reason excuses verifying your own work, not verifying when your role
+does not certify at all.
+
+**It does not engage on ordinary work.** Stakes are read first, so a `worker`
+may still be named on a low-priority, low-risk card.
+
+Taking somebody off the register also means something now: a deactivated user is
+refused whatever role they hold.
+
+```powershell
+pes path-c user reviewer-1 --role verifier
+pes verify BIG --verified-by reviewer-1
+```
+
+`pes_users` is one table shared by every path, so a role registered through
+Path C's CLI governs a Path A verification, a Temporal activity and a Camunda
+projection alike. SQLite cannot alter a `CHECK` constraint, so `_migrate`
+rebuilds the table to admit the new role, carrying every registered user across
+as they stand. No role is reassigned, and nobody gains the right to certify by
+migration alone.
+
 ## Why self-verification is permitted at all
 
 PES is run by one person. A rule of the form "another human must sign off"
@@ -123,6 +179,18 @@ PES V2 would reject a plan PES itself had accepted.
 `pes/engine/time_engine.py` now holds `schedule_limit_minutes`, the one
 conversion, and it floors: flooring can only tighten the limit, so every guard
 refuses at the same minute. See `tests/test_schedule_limit.py`.
+
+`tests/test_verifier_role.py` — 27 tests covering the role vocabulary, that
+work and certification separate cleanly with `admin` the only overlap, that the
+`CHECK` constraint and `PES_ROLES` cannot drift apart, that every declared role
+registers and an undeclared one is refused, that a verifier is never handed a
+work task, that each certifying role passes and each non-certifying role is
+refused with a message naming the roles that do certify, that a deactivated user
+is refused, that a reason does not buy a worker the right to certify and the
+role does not excuse self-verification, that an unknown name and a database
+with no registry at all both behave as they did before, that Paths B and C
+refuse the same worker through their own routes, and that an existing registry
+survives the rebuild with every role and timestamp intact.
 
 ## Tests
 

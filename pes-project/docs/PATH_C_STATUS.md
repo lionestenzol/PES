@@ -30,7 +30,8 @@ the remaining team/failure scenarios are still time- or evidence-gated.
 - Two-week Path C operational evidence tracker
 - Monotonic projections across Pause/Resume, Block, and proof loops
 - Authoritative-assignee completion listeners on every human task
-- Separated worker, operator, model-author, and admin role checks
+- Separated worker, verifier, operator, model-author, and admin role checks,
+  gating both who may be assigned work and who may certify it
 - Idempotent timestamped human-task audit records
 - Distinct end-of-day and weekly timer paths with guarded review records
 - Repeat-series model with unique cycle IDs, child processes, and durable timer

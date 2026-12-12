@@ -28,12 +28,19 @@ pes path-c user worker-1 --role worker
 pes path-c user worker-2 --role worker
 pes path-c user operator-1 --role operator
 pes path-c user model-author-1 --role model-author
+pes path-c user reviewer-1 --role verifier
 pes path-c users
 ```
 
 Completing listeners use Camunda's authoritative assignee. Normal human tasks
-accept active `worker` or `admin` roles and deny unknown, operator-only, and
-model-author-only identities. Each accepted completion stores actor, task,
+accept active `worker` or `admin` roles and deny unknown, operator-only,
+model-author-only and verifier-only identities.
+
+The registry also gates verification, not only work. A `verifier` certifies
+high-stakes cards but is never assigned one; a `worker` is assigned work but
+cannot certify it. That mirrors the `pes-workers` and `pes-verifiers` groups
+above into PES's own data, so the separation Camunda is configured for is the
+separation PES enforces. See `docs/SEPARATION_OF_DUTIES.md`. Each accepted completion stores actor, task,
 process instance, and time in `camunda_audit`.
 
 Never commit credentials. Set them in each PowerShell window:
