@@ -38,7 +38,7 @@ Export the week on the Path D side, with `PES_DB_PATH` naming its database:
 ```sh
 PES_DB_PATH=path/to/pathd.db python -m pes.path_d.pes_v2_bridge 2026-08-03 --out handoff
 ```
-That writes `request.json`, `plan.json` and `export_notes.txt`. The notes record how the weekly schedule limit became integer minutes and which solver version produced the blocks, so a receipt can be traced back to the solve that proposed it.
+That writes `request.json`, `plan.json` and `export_notes.txt`. The notes record how the weekly schedule limit became integer minutes and which solver version produced the blocks, so a receipt can be traced back to the solve that proposed it. September stores that limit as REAL hours and converts it in one place, flooring: flooring can only tighten the limit, so the solver cannot propose a week whose minutes this runtime would then refuse. A limit that is not a whole number of minutes is reported in the notes as floored.
 
 Then run these request actions in order against a working database. `attach` carries the exported document itself as `value`, not a path, and `assess` must name both sources, because `schedule.check/v1` takes two and no single source can produce the goal:
 ```json
