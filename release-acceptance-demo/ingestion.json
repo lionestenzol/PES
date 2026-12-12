@@ -4,12 +4,12 @@
       "artifact_id": "intake04-1:input:source",
       "content": {
         "grant_id": "repository",
-        "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951"
+        "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a"
       },
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "locator": null,
       "media_type": "application/json",
-      "sha256": "068d53e3e046a7a8217574bd94d089a13b80b3b1f03c2792ab96cd7de5f55b08"
+      "sha256": "773c5e64f2e4ee3658ea5994239e8aad04e208e629a3d0883dc22eaf17139857"
     },
     {
       "artifact_id": "intake04-1:output-artifact:result",
@@ -25,7 +25,7 @@
           "sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd"
         }
       ],
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "locator": null,
       "media_type": "application/json",
       "sha256": "67c7a3990e13b14ed5e6cf334ef5da06ecc8f0ff5a9a3c4fd55a37248cac5cbc"
@@ -33,10 +33,10 @@
   ],
   "assignments": [
     {
-      "assigned_at": "2026-12-12 09:39:52",
+      "assigned_at": "2026-12-12 17:25:49",
       "assignment_id": "intake04-1:t:s1:assignment",
       "executor_id": "external:python-repository/v1",
-      "received_at": "2026-12-12 09:39:52",
+      "received_at": "2026-12-12 17:25:49",
       "status": "finished",
       "ticket_id": "intake04-1:t:s1"
     }
@@ -47,7 +47,7 @@
       "attempt_id": "intake04-1:attempt:s1",
       "attempt_no": 1,
       "error_code": null,
-      "finished_at": "2026-12-12 09:39:52",
+      "finished_at": "2026-12-12 17:25:49",
       "result": [
         {
           "calls": [],
@@ -60,7 +60,7 @@
           "sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd"
         }
       ],
-      "started_at": "2026-12-12 09:39:52",
+      "started_at": "2026-12-12 17:25:49",
       "status": "succeeded",
       "stderr": null,
       "stdout": null,
@@ -87,25 +87,25 @@
   "connector_grants": [
     {
       "approved_by": "fixture operator",
-      "expected_sha256": "5e5cd5afe3667cea583355613cd960839712ea16ec470febf89f9846c991cc57",
+      "expected_sha256": "efc8011fe83948bba877fe5bd02f894de0f83d68d52faa1883ec535d396de0b1",
       "grant_id": "repository",
       "kind": "file",
       "max_bytes": 262144,
-      "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951"
+      "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a"
     }
   ],
   "connector_observations": [
     {
       "attempt_id": "intake04-1:attempt:s1",
-      "body_sha256": "5e5cd5afe3667cea583355613cd960839712ea16ec470febf89f9846c991cc57",
+      "body_sha256": "efc8011fe83948bba877fe5bd02f894de0f83d68d52faa1883ec535d396de0b1",
       "byte_count": 152,
       "error": null,
       "grant_id": "repository",
       "http_status": null,
       "kind": "file",
       "observation_id": 1,
-      "observed_at": "2026-12-12 09:39:52",
-      "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951",
+      "observed_at": "2026-12-12 17:25:49",
+      "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a",
       "run_id": "intake04-1",
       "status": "observed",
       "ticket_id": "intake04-1:t:s1"
@@ -113,13 +113,13 @@
   ],
   "context": [
     {
-      "captured_at": "2026-12-12 09:39:52",
+      "captured_at": "2026-12-12 17:25:49",
       "context_id": "intake04-1:ctx:source",
       "object_id": "intake04-1:resource:source",
       "run_id": "intake04-1",
       "snapshot": {
         "authorization": "supplied for run",
-        "sha256": "068d53e3e046a7a8217574bd94d089a13b80b3b1f03c2792ab96cd7de5f55b08",
+        "sha256": "773c5e64f2e4ee3658ea5994239e8aad04e208e629a3d0883dc22eaf17139857",
         "type": "connector.python.repository.grant/v1"
       }
     }
@@ -130,13 +130,13 @@
     {
       "actor_ref": "pes-local/v2",
       "data": {
-        "fingerprint": "037a4792aacee21bb253439d14b4bd2ac02b629900ffdf3358c46576b04a348a",
+        "fingerprint": "124903d8130a661ede4c8aec4aff20cb723b3f33386aad9f0ceaa26c8e102524",
         "workflow": "capability-plan/v1"
       },
       "event_id": 1,
       "event_type": "intake_received",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -149,7 +149,7 @@
       "event_id": 2,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -162,7 +162,7 @@
       "event_id": 3,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -175,7 +175,7 @@
       "event_id": 4,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -188,7 +188,7 @@
       "event_id": 5,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -201,7 +201,7 @@
       "event_id": 6,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -214,7 +214,7 @@
       "event_id": 7,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -227,7 +227,7 @@
       "event_id": 8,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -240,7 +240,7 @@
       "event_id": 9,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -253,7 +253,7 @@
       "event_id": 10,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -266,7 +266,7 @@
       "event_id": 11,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -279,7 +279,7 @@
       "event_id": 12,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -292,7 +292,7 @@
       "event_id": 13,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -305,7 +305,7 @@
       "event_id": 14,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -318,7 +318,7 @@
       "event_id": 15,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -329,8 +329,8 @@
       },
       "event_id": 16,
       "event_type": "repository_ingested",
-      "object_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
-      "occurred_at": "2026-12-12 09:39:52",
+      "object_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -343,7 +343,7 @@
       "event_id": 17,
       "event_type": "state_transition",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -354,7 +354,7 @@
       "event_id": 18,
       "event_type": "accepted_output",
       "object_id": "intake04-1:t:s1",
-      "occurred_at": "2026-12-12 09:39:52",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -365,7 +365,7 @@
       "event_id": 19,
       "event_type": "output_resource_available",
       "object_id": "intake04-1:output-resource:result",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -376,7 +376,7 @@
       "event_id": 20,
       "event_type": "source_revision_observed",
       "object_id": "ingest:c60651a56a3851b9733a602638f95a1940901cb3a4af9e9ea8ebad6533897ae1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -389,7 +389,7 @@
       "event_id": 21,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -402,7 +402,7 @@
       "event_id": 22,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     },
     {
@@ -415,7 +415,7 @@
       "event_id": 23,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-1"
     }
   ],
@@ -423,7 +423,7 @@
     {
       "artifact_id": null,
       "attempt_id": "intake04-1:attempt:s1",
-      "captured_at": "2026-12-12 09:39:52",
+      "captured_at": "2026-12-12 17:25:49",
       "evidence_id": "intake04-1:evidence:s1",
       "kind": "operation_result",
       "payload": [
@@ -499,15 +499,15 @@
     },
     {
       "context_run_id": "intake04-1",
-      "from_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
+      "from_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
       "relation": "declares_file",
-      "to_id": "ingest:347dc34fa4ea1c70b306a64f23e8db2ecba0dc198c54f02ca04005712352bfb6"
+      "to_id": "ingest:0e56450eac647f3c379c96f131e94ec180c438516f86e3d71553567535ad1da2"
     },
     {
       "context_run_id": "intake04-1",
-      "from_id": "ingest:347dc34fa4ea1c70b306a64f23e8db2ecba0dc198c54f02ca04005712352bfb6",
+      "from_id": "ingest:0e56450eac647f3c379c96f131e94ec180c438516f86e3d71553567535ad1da2",
       "relation": "declares_functions",
-      "to_id": "ingest:cfced2d6f22dfb35a74430409f54d6a7130427c04795b8e336c0b226d8bd96f6"
+      "to_id": "ingest:426479e790dea146d79d53c7918d3b1bb4317f8535d490e51d2133df8ec89d1e"
     },
     {
       "context_run_id": "intake04-1",
@@ -529,15 +529,15 @@
     },
     {
       "context_run_id": "intake04-1",
-      "from_id": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b",
+      "from_id": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f",
       "relation": "describes",
       "to_id": "ingest:c60651a56a3851b9733a602638f95a1940901cb3a4af9e9ea8ebad6533897ae1"
     },
     {
       "context_run_id": "intake04-1",
-      "from_id": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b",
+      "from_id": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f",
       "relation": "observes",
-      "to_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118"
+      "to_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173"
     },
     {
       "context_run_id": "intake04-1",
@@ -575,18 +575,18 @@
       "grant_id": "repository",
       "operation_id": "connector.python.repository/v1",
       "resource_type": "python_repository_snapshot",
-      "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951",
+      "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a",
       "run_id": "intake04-1",
       "schema_sha256": "67c7a3990e13b14ed5e6cf334ef5da06ecc8f0ff5a9a3c4fd55a37248cac5cbc",
-      "snapshot_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
-      "source_sha256": "5e5cd5afe3667cea583355613cd960839712ea16ec470febf89f9846c991cc57",
+      "snapshot_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
+      "source_sha256": "efc8011fe83948bba877fe5bd02f894de0f83d68d52faa1883ec535d396de0b1",
       "ticket_id": "intake04-1:t:s1"
     }
   ],
   "intake": [
     {
       "content": "Map repository",
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "message_id": "intake04-1:message",
       "ordinal": 1,
       "role": "human",
@@ -612,34 +612,34 @@
       "fact_id": "intake04-1:fact:source",
       "observed_at": null,
       "predicate": "sha256",
-      "recorded_at": "2026-12-12 09:39:52",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:input:source",
       "subject_id": "intake04-1:resource:source",
       "supersedes_id": null,
-      "value": "068d53e3e046a7a8217574bd94d089a13b80b3b1f03c2792ab96cd7de5f55b08"
+      "value": "773c5e64f2e4ee3658ea5994239e8aad04e208e629a3d0883dc22eaf17139857"
     },
     {
       "epistemic_status": "asserted",
       "fact_id": "intake04-1:asserted:source",
       "observed_at": null,
       "predicate": "supplied_value",
-      "recorded_at": "2026-12-12 09:39:52",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:message",
       "subject_id": "intake04-1:resource:source",
       "supersedes_id": null,
       "value": {
         "grant_id": "repository",
-        "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951"
+        "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a"
       }
     },
     {
       "epistemic_status": "verified",
-      "fact_id": "ingest:347dc34fa4ea1c70b306a64f23e8db2ecba0dc198c54f02ca04005712352bfb6",
+      "fact_id": "ingest:0e56450eac647f3c379c96f131e94ec180c438516f86e3d71553567535ad1da2",
       "observed_at": null,
       "predicate": "python.file",
-      "recorded_at": "2026-12-12 09:39:52",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:t:s1",
-      "subject_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
+      "subject_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
       "supersedes_id": null,
       "value": {
         "calls": [],
@@ -654,12 +654,12 @@
     },
     {
       "epistemic_status": "verified",
-      "fact_id": "ingest:cfced2d6f22dfb35a74430409f54d6a7130427c04795b8e336c0b226d8bd96f6",
+      "fact_id": "ingest:426479e790dea146d79d53c7918d3b1bb4317f8535d490e51d2133df8ec89d1e",
       "observed_at": null,
       "predicate": "python.functions",
-      "recorded_at": "2026-12-12 09:39:52",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:t:s1",
-      "subject_id": "ingest:347dc34fa4ea1c70b306a64f23e8db2ecba0dc198c54f02ca04005712352bfb6",
+      "subject_id": "ingest:0e56450eac647f3c379c96f131e94ec180c438516f86e3d71553567535ad1da2",
       "supersedes_id": null,
       "value": {
         "name": "double",
@@ -671,7 +671,7 @@
       "fact_id": "intake04-1:output-fact:result",
       "observed_at": null,
       "predicate": "accepted_output",
-      "recorded_at": "2026-12-12 09:39:53",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:t:s1",
       "subject_id": "intake04-1:output-resource:result",
       "supersedes_id": null,
@@ -690,17 +690,17 @@
     },
     {
       "epistemic_status": "verified",
-      "fact_id": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b",
+      "fact_id": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f",
       "observed_at": null,
       "predicate": "observed_source_revision",
-      "recorded_at": "2026-12-12 09:39:53",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-1:t:s1",
       "subject_id": "ingest:c60651a56a3851b9733a602638f95a1940901cb3a4af9e9ea8ebad6533897ae1",
       "supersedes_id": null,
       "value": {
-        "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951",
-        "sha256": "5e5cd5afe3667cea583355613cd960839712ea16ec470febf89f9846c991cc57",
-        "snapshot_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118"
+        "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a",
+        "sha256": "efc8011fe83948bba877fe5bd02f894de0f83d68d52faa1883ec535d396de0b1",
+        "snapshot_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173"
       }
     }
   ],
@@ -740,39 +740,39 @@
   ],
   "objects": [
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "maths.py",
       "location": null,
-      "object_id": "ingest:347dc34fa4ea1c70b306a64f23e8db2ecba0dc198c54f02ca04005712352bfb6",
+      "object_id": "ingest:0e56450eac647f3c379c96f131e94ec180c438516f86e3d71553567535ad1da2",
       "object_type": "fact",
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
+      "label": "double",
+      "location": null,
+      "object_id": "ingest:426479e790dea146d79d53c7918d3b1bb4317f8535d490e51d2133df8ec89d1e",
+      "object_type": "fact",
+      "run_id": "intake04-1"
+    },
+    {
+      "created_at": "2026-12-12 17:25:49",
       "label": "Python repository snapshot",
       "location": null,
-      "object_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
+      "object_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
       "object_type": "resource",
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Observed source revision",
       "location": null,
-      "object_id": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b",
+      "object_id": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f",
       "object_type": "fact",
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
-      "label": "double",
-      "location": null,
-      "object_id": "ingest:cfced2d6f22dfb35a74430409f54d6a7130427c04795b8e336c0b226d8bd96f6",
-      "object_type": "fact",
-      "run_id": "intake04-1"
-    },
-    {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "source supplied value",
       "location": null,
       "object_id": "intake04-1:asserted:source",
@@ -780,7 +780,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map Python repository without execution",
       "location": null,
       "object_id": "intake04-1:attempt:s1",
@@ -788,7 +788,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "End",
       "location": null,
       "object_id": "intake04-1:end",
@@ -796,7 +796,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Observed typed output",
       "location": null,
       "object_id": "intake04-1:evidence:s1",
@@ -804,7 +804,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "source fingerprint",
       "location": null,
       "object_id": "intake04-1:fact:source",
@@ -812,7 +812,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "source",
       "location": null,
       "object_id": "intake04-1:input:source",
@@ -820,7 +820,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map repository",
       "location": null,
       "object_id": "intake04-1:intent",
@@ -828,7 +828,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Input source",
       "location": null,
       "object_id": "intake04-1:inventory-input:source",
@@ -836,7 +836,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Output result",
       "location": null,
       "object_id": "intake04-1:inventory-output:result",
@@ -844,7 +844,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map Python repository without execution",
       "location": null,
       "object_id": "intake04-1:n:s1",
@@ -852,7 +852,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "result",
       "location": null,
       "object_id": "intake04-1:output-artifact:result",
@@ -860,7 +860,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Accepted output result",
       "location": null,
       "object_id": "intake04-1:output-fact:result",
@@ -868,7 +868,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "result",
       "location": null,
       "object_id": "intake04-1:output-resource:result",
@@ -876,7 +876,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map repository",
       "location": null,
       "object_id": "intake04-1:plan",
@@ -884,7 +884,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Dependency DAG projection",
       "location": null,
       "object_id": "intake04-1:process",
@@ -892,7 +892,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "source",
       "location": null,
       "object_id": "intake04-1:resource:source",
@@ -900,7 +900,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Start",
       "location": null,
       "object_id": "intake04-1:start",
@@ -908,7 +908,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map Python repository without execution",
       "location": null,
       "object_id": "intake04-1:t:s1",
@@ -916,7 +916,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map Python repository without execution",
       "location": null,
       "object_id": "intake04-1:w:s1",
@@ -924,7 +924,7 @@
       "run_id": "intake04-1"
     },
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Map repository",
       "location": null,
       "object_id": "intake04-1:work",
@@ -936,7 +936,7 @@
     {
       "deterministic": 0,
       "handler_ref": "connector:python-repository",
-      "implementation_sha256": "01615e629076a6a9fe0c9c0a403a3ba8945c888c1275bf8110abb67974e586e8",
+      "implementation_sha256": "540b98a164d94da95cf06c6be899374cb7611cabec2f6882d0a2a9affd9d90f0",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -1066,7 +1066,7 @@
     {
       "attempt_id": "intake04-1:attempt:s1",
       "check_id": "intake04-1:t:s1:check",
-      "checked_at": "2026-12-12 09:39:52",
+      "checked_at": "2026-12-12 17:25:49",
       "details": {
         "accepted": true,
         "error": null
@@ -1091,7 +1091,7 @@
   ],
   "proposal": [
     {
-      "fingerprint": "037a4792aacee21bb253439d14b4bd2ac02b629900ffdf3358c46576b04a348a",
+      "fingerprint": "124903d8130a661ede4c8aec4aff20cb723b3f33386aad9f0ceaa26c8e102524",
       "proposal": {
         "format": "pes/plan/v1",
         "inputs": {
@@ -1099,7 +1099,7 @@
             "type": "connector.python.repository.grant/v1",
             "value": {
               "grant_id": "repository",
-              "revision": "19de5bdcb74bea94a03dc476b31914784417186d36b6f9407563d1e3e3003951"
+              "revision": "ef88dc8c1151731d59db1a9ff35c71a6da86589a0e16f96a4055c7c95b6b2c3a"
             }
           }
         },
@@ -1150,7 +1150,7 @@
       "source_message_id": "intake04-1:message",
       "status": "confirmed",
       "value": {
-        "sha256": "068d53e3e046a7a8217574bd94d089a13b80b3b1f03c2792ab96cd7de5f55b08",
+        "sha256": "773c5e64f2e4ee3658ea5994239e8aad04e208e629a3d0883dc22eaf17139857",
         "type": "connector.python.repository.grant/v1"
       }
     }
@@ -1170,7 +1170,7 @@
     {
       "authorization": "authorized",
       "availability": "available",
-      "checked_at": "2026-12-12 09:39:53",
+      "checked_at": "2026-12-12 17:25:49",
       "credential_ref": null,
       "locator": "intake04-1:output-artifact:result",
       "purpose": "Declared output",
@@ -1184,7 +1184,7 @@
       "credential_ref": null,
       "locator": "/tmp/claude-0/s/775029493156/scratchpad/v2canon/release-acceptance-demo/repository.zip",
       "purpose": "Static code metadata",
-      "resource_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
+      "resource_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
       "resource_type": "python_repository_snapshot"
     }
   ],
@@ -1211,8 +1211,8 @@
     }
   ],
   "run": {
-    "created_at": "2026-12-12 09:39:52",
-    "finished_at": "2026-12-12 09:39:53",
+    "created_at": "2026-12-12 17:25:49",
+    "finished_at": "2026-12-12 17:25:49",
     "parent_run_id": null,
     "run_id": "intake04-1",
     "status": "completed",
@@ -1225,11 +1225,11 @@
         "schema_sha256": "67c7a3990e13b14ed5e6cf334ef5da06ecc8f0ff5a9a3c4fd55a37248cac5cbc",
         "ticket_id": "intake04-1:t:s1"
       },
-      "applied_at": "2026-12-12 09:39:52",
+      "applied_at": "2026-12-12 17:25:49",
       "before": null,
       "event_id": 16,
       "field_name": "repository_snapshot",
-      "target_id": "ingest:466880c1ea711067badc6ba2c5f3de22c4566a2745e252027b98f30be5c5a118",
+      "target_id": "ingest:8c591442bc8f270811d96b753c007b00ab39833a0c9b7e85f9dafa91f7afe173",
       "update_id": "intake04-1:t:s1:ingestion"
     },
     {
@@ -1245,7 +1245,7 @@
           "sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd"
         }
       ],
-      "applied_at": "2026-12-12 09:39:52",
+      "applied_at": "2026-12-12 17:25:49",
       "before": null,
       "event_id": 18,
       "field_name": "accepted_output",
@@ -1254,7 +1254,7 @@
     },
     {
       "after": "available",
-      "applied_at": "2026-12-12 09:39:53",
+      "applied_at": "2026-12-12 17:25:49",
       "before": "unknown",
       "event_id": 19,
       "field_name": "availability",
@@ -1262,19 +1262,19 @@
       "update_id": "intake04-1:output-resource:result:state"
     },
     {
-      "after": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b",
-      "applied_at": "2026-12-12 09:39:53",
+      "after": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f",
+      "applied_at": "2026-12-12 17:25:49",
       "before": null,
       "event_id": 20,
       "field_name": "observed_revision",
       "target_id": "ingest:c60651a56a3851b9733a602638f95a1940901cb3a4af9e9ea8ebad6533897ae1",
-      "update_id": "ingest:5d2812b0a5d87ae6eaa42ecff0722465df233aff86ad57fcb229e02577b1a67b:state"
+      "update_id": "ingest:fc565f298c598afa5e7c7e7e8dea7f6d5fc892a58ceb43cd01db7d63de717f8f:state"
     }
   ],
   "stop_reason": null,
   "tickets": [
     {
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "current_state": "completed",
       "destination_ref": "external:python-repository/v1",
       "expected_output": {
@@ -1334,7 +1334,7 @@
       "plan_id": "intake04-1:plan",
       "process_node_id": "intake04-1:n:s1",
       "requirements": {
-        "implementation_sha256": "01615e629076a6a9fe0c9c0a403a3ba8945c888c1275bf8110abb67974e586e8",
+        "implementation_sha256": "540b98a164d94da95cf06c6be899374cb7611cabec2f6882d0a2a9affd9d90f0",
         "pure_local": false
       },
       "run_id": "intake04-1",
@@ -1525,7 +1525,7 @@
   "validation": [
     {
       "check_name": "gate_decision",
-      "created_at": "2026-12-12 09:39:52",
+      "created_at": "2026-12-12 17:25:49",
       "evidence": {
         "reason": null
       },

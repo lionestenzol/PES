@@ -246,16 +246,65 @@ class LongRefusalTests(Harness):
  def test_refusal_longer_than_the_ledger_keeps_still_reconciles(self):
   # Reconcile compared the whole recomputed refusal against the piece of it the
   # ledger stores, so a correct rejection on a real week was reported as a mismatch.
-  rid,stored,full=self.rejected(40)
+  rid,stored,full=self.rejected(nxt.MESSAGE_LIMIT//50)   # enough pairs to overrun the limit
   self.assertGreater(full,nxt.MESSAGE_LIMIT)
   self.assertEqual(len(stored),nxt.MESSAGE_LIMIT)
+  self.assertTrue(stored.endswith(nxt.TRUNCATED),stored[-40:])
   a=ra.audit(self.c)
   self.assertEqual(a['failed_runs'],[]);self.assertEqual(a['reconcile_status'],'pass')
   self.assertEqual([x['step'] for x in a['runs'][0]['rejected_as_recorded']],['s1'])
   self.assertEqual(a['runs'][0]['cancelled_as_recorded'],['s2'])
  def test_a_substituted_rejection_is_still_caught(self):
-  rid,stored,full=self.rejected(40)
+  rid,stored,full=self.rejected(nxt.MESSAGE_LIMIT//50)
   self.rewrite('failures','run_id',rid,'description','Schedule rejected: something else entirely')
   a=ra.audit(self.c);self.assertEqual(a['failed_runs'],[rid])
   self.assertIn('recorded rejection does not match the one the plan produces',
                 [f['issue'] for f in a['runs'][0]['failures']])
+
+class ConflictListTests(unittest.TestCase):
+ """Every overlapping pair is named, not only the neighbouring ones."""
+ def week(self,events):
+  return {'week_of':'2026-12-14','commitments':[],'fixed_events':events,
+          'capacity':{'schedule_limit_minutes':60},'links':[],'card_states':{}}
+ def ev(self,eid,start,end,resource='kevin'):
+  return {'id':eid,'event_date':'2026-12-14','start_time':start,'end_time':end,'resource':resource}
+ def errors(self,events):
+  return [e for e in cap.schedule_errors(self.week(events),[]) if 'resource overlap' in e]
+
+ def test_a_long_event_colliding_past_its_neighbour_is_named(self):
+  # long runs past short and into after; scanning neighbours alone never named
+  # 'long and after', because short sits between them once sorted by start.
+  errs=self.errors([self.ev('long','09:00:00','10:00:00'),
+                    self.ev('short','09:10:00','09:20:00'),
+                    self.ev('after','09:30:00','09:40:00')])
+  self.assertEqual(errs,['resource overlap for kevin: fixed:long and fixed:after',
+                         'resource overlap for kevin: fixed:long and fixed:short'])
+ def test_every_pair_of_a_three_way_pileup_is_named(self):
+  errs=self.errors([self.ev('a','09:00:00','09:40:00'),
+                    self.ev('b','09:10:00','09:50:00'),
+                    self.ev('c','09:20:00','10:00:00')])
+  self.assertEqual(len(errs),3)
+  self.assertEqual(errs,['resource overlap for kevin: fixed:a and fixed:b','resource overlap for kevin: fixed:a and fixed:c',
+                         'resource overlap for kevin: fixed:b and fixed:c'])
+ def test_touching_events_do_not_collide(self):
+  self.assertEqual(self.errors([self.ev('a','09:00:00','09:30:00'),self.ev('b','09:30:00','10:00:00')]),[])
+ def test_other_resources_are_not_compared(self):
+  self.assertEqual(self.errors([self.ev('a','09:00:00','10:00:00','kevin'),
+                                self.ev('b','09:10:00','09:20:00','someone-else')]),[])
+ def test_the_scan_agrees_with_an_independent_full_comparison(self):
+  """Settles that the sweep's early stop drops nothing: compare it against every pair."""
+  import datetime as dt, itertools, random
+  rnd=random.Random(20261212)
+  for trial in range(200):
+   events=[]
+   for n in range(rnd.randint(2,9)):
+    start=rnd.randrange(9*60,16*60); span=rnd.choice((10,15,30,45,60,90))
+    events.append(self.ev('e%d'%n,'%02d:%02d:00'%divmod(start,60),'%02d:%02d:00'%divmod(start+span,60)))
+   got=set(self.errors(events))
+   want=set()
+   for x,y in itertools.combinations(events,2):
+    s1,e1=x['start_time'],x['end_time']; s2,e2=y['start_time'],y['end_time']
+    if s1<e2 and s2<e1:
+     first,second=sorted(((s1,e1,x['id']),(s2,e2,y['id'])))
+     want.add('resource overlap for kevin: fixed:%s and fixed:%s'%(first[2],second[2]))
+   self.assertEqual(got,want,'trial %d: %s'%(trial,events))

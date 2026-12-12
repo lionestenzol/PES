@@ -8,10 +8,15 @@ import registered_candidates as con
 
 MAX_STEPS=64
 MAX_INPUT=256*1024
-# How much of a refusal is kept in attempts.stderr and failures.description. A
-# rejection longer than this is stored cut to length, so anything that compares a
-# recomputed refusal against the record must cut it the same way before comparing.
-MESSAGE_LIMIT=1000
+# How much of a refusal is kept in attempts.stderr and failures.description. The
+# bound stops an unbounded exception message filling the ledger; it is wide enough
+# to hold every conflict a real week names. A message that does not fit is stored
+# marked, so a cut list never reads as the whole list, and anything comparing a
+# recomputed message against the record must put it through cut() first.
+MESSAGE_LIMIT=4096
+TRUNCATED=' ... [message truncated]'
+def cut(text):
+    return text if len(text)<=MESSAGE_LIMIT else text[:MESSAGE_LIMIT-len(TRUNCATED)]+TRUNCATED
 FORMAT='pes/plan/v1'
 
 def name(s):
@@ -251,13 +256,13 @@ class Engine(pes.Run):
             values=self.input_values(t);cap.validate(values,op.input_schema());result=con.read(op,self.c,self.run_id,uid,attempt,values) if isinstance(op,con.Connector) else op.handler(copy.deepcopy(values));cap.validate(result,cap.TYPES[op.output][1]);serialized=pes.json_text(result)
         except Exception as e:
             code='invalid_input' if isinstance(e,pes.DataError) else 'contract_violation' if isinstance(e,cap.ContractError) else 'handler_exception'
-            self.execute("UPDATE attempts SET status='failed',finished_at=CURRENT_TIMESTAMP,error_code=?,stderr=? WHERE attempt_id=?",code,type(e).__name__+': '+str(e)[:MESSAGE_LIMIT],attempt);self.execute("UPDATE assignments SET status='finished' WHERE assignment_id=?",a);self.transition('failed',uid)
-            return self.failure(uid,attempt,code,str(e)[:MESSAGE_LIMIT])
+            self.execute("UPDATE attempts SET status='failed',finished_at=CURRENT_TIMESTAMP,error_code=?,stderr=? WHERE attempt_id=?",code,type(e).__name__+': '+cut(str(e)),attempt);self.execute("UPDATE assignments SET status='finished' WHERE assignment_id=?",a);self.transition('failed',uid)
+            return self.failure(uid,attempt,code,cut(str(e)))
         self.execute("UPDATE attempts SET status='succeeded',finished_at=CURRENT_TIMESTAMP,result_json=? WHERE attempt_id=?",serialized,attempt);self.execute("UPDATE assignments SET status='finished' WHERE assignment_id=?",a);self.transition('executed',uid)
         ev=self.obj('evidence:'+uid.split(':')[-1],'evidence','Observed typed output');self.execute("INSERT INTO evidence(evidence_id,attempt_id,kind,payload_json) VALUES(?,?,'operation_result',?)",ev,attempt,serialized);self.transition('proof_submitted',uid)
         error=None
         try: passed=(con.verify(op,self.c,attempt,values,result) if isinstance(op,con.Connector) else op.verifier(copy.deepcopy(values),copy.deepcopy(result))) is True
-        except Exception as e:passed=False;error=type(e).__name__+': '+str(e)[:MESSAGE_LIMIT]
+        except Exception as e:passed=False;error=type(e).__name__+': '+cut(str(e))
         self.execute('INSERT INTO proof_checks(check_id,requirement_id,attempt_id,evidence_id,result,validator_ref,details_json) VALUES(?,?,?,?,?,?,?)',uid+':check',uid+':proof',attempt,ev,'pass' if passed else 'fail',op.verifier.__name__,pes.json_text({'accepted':passed,'error':error}));self.transition('proof_checked',uid)
         if not passed:self.transition('failed',uid);return self.failure(uid,attempt,'validator_exception' if error else 'proof_rejected',error or 'Validator rejected output',ev)
         import ingestion_runtime as ir

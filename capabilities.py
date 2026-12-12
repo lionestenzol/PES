@@ -130,9 +130,15 @@ def schedule_errors(request, plan):
             (_at(event['event_date'], event['start_time']), _at(event['event_date'], event['end_time']), 'fixed:'+event['id']))
     for resource, values in intervals.items():
         values.sort()
-        for left, right in zip(values, values[1:]):
-            if left[1] > right[0]:
-                errors.append('resource overlap for '+resource+': '+left[2]+' and '+right[2])
+        # Every overlapping pair, not only neighbouring ones. A long interval can run
+        # past the interval after it and collide with the one beyond, which a scan of
+        # neighbours alone never names. Sorted by start, nothing beginning at or after
+        # this interval's end can overlap it, so the inner scan stops there and the
+        # work stays proportional to the conflicts reported.
+        for i, (start, end, label) in enumerate(values):
+            for other_start, other_end, other in values[i+1:]:
+                if other_start >= end: break
+                errors.append('resource overlap for '+resource+': '+label+' and '+other)
     placed = {b['card_id']: b for b in plan if b['card_id'] in cards}
     for link in request['links']:
         source, target, kind = link['from_id'], link['to_id'], link['link_type']

@@ -3,7 +3,7 @@
     {
       "artifact_id": "intake04-2:input:x",
       "content": 21,
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "locator": null,
       "media_type": "application/json",
       "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443"
@@ -11,7 +11,7 @@
     {
       "artifact_id": "intake04-2:output-artifact:result",
       "content": 42,
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "locator": null,
       "media_type": "application/json",
       "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
@@ -19,10 +19,10 @@
   ],
   "assignments": [
     {
-      "assigned_at": "2026-12-12 09:39:53",
+      "assigned_at": "2026-12-12 17:25:49",
       "assignment_id": "intake04-2:t:s1:assignment",
       "executor_id": "local:pure/v2",
-      "received_at": "2026-12-12 09:39:53",
+      "received_at": "2026-12-12 17:25:49",
       "status": "finished",
       "ticket_id": "intake04-2:t:s1"
     }
@@ -33,9 +33,9 @@
       "attempt_id": "intake04-2:attempt:s1",
       "attempt_no": 1,
       "error_code": null,
-      "finished_at": "2026-12-12 09:39:53",
+      "finished_at": "2026-12-12 17:25:49",
       "result": 42,
-      "started_at": "2026-12-12 09:39:53",
+      "started_at": "2026-12-12 17:25:49",
       "status": "succeeded",
       "stderr": null,
       "stdout": null,
@@ -44,9 +44,9 @@
   ],
   "capability_ports": [
     {
-      "operation_id": "candidate:ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd",
+      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
       "port_name": "x",
-      "type_id": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:input:x"
+      "type_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
     }
   ],
   "comparisons": [
@@ -63,14 +63,14 @@
   "connector_observations": [],
   "context": [
     {
-      "captured_at": "2026-12-12 09:39:53",
+      "captured_at": "2026-12-12 17:25:49",
       "context_id": "intake04-2:ctx:x",
       "object_id": "intake04-2:resource:x",
       "run_id": "intake04-2",
       "snapshot": {
         "authorization": "supplied for run",
         "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
-        "type": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:input:x"
+        "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
       }
     }
   ],
@@ -80,13 +80,13 @@
     {
       "actor_ref": "pes-local/v2",
       "data": {
-        "fingerprint": "a95ecbdf785e3d7ad9f87899acf4135424dfae7971d98c418e7c97360bb2a054",
+        "fingerprint": "904afe0130c5e28be97854843c47b22fc2d13d465d259c1051c439389f1a656d",
         "workflow": "capability-plan/v1"
       },
       "event_id": 24,
       "event_type": "intake_received",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -99,7 +99,7 @@
       "event_id": 25,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -112,7 +112,7 @@
       "event_id": 26,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -125,7 +125,7 @@
       "event_id": 27,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -138,7 +138,7 @@
       "event_id": 28,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -151,7 +151,7 @@
       "event_id": 29,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -164,7 +164,7 @@
       "event_id": 30,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -177,7 +177,7 @@
       "event_id": 31,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -190,7 +190,7 @@
       "event_id": 32,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -203,7 +203,7 @@
       "event_id": 33,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -216,7 +216,7 @@
       "event_id": 34,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -229,7 +229,7 @@
       "event_id": 35,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -242,7 +242,7 @@
       "event_id": 36,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -255,7 +255,7 @@
       "event_id": 37,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -268,7 +268,7 @@
       "event_id": 38,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -281,7 +281,7 @@
       "event_id": 39,
       "event_type": "state_transition",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -292,7 +292,7 @@
       "event_id": 40,
       "event_type": "accepted_output",
       "object_id": "intake04-2:t:s1",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -303,7 +303,7 @@
       "event_id": 41,
       "event_type": "output_resource_available",
       "object_id": "intake04-2:output-resource:result",
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -316,7 +316,7 @@
       "event_id": 42,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -329,7 +329,7 @@
       "event_id": 43,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     },
     {
@@ -342,7 +342,7 @@
       "event_id": 44,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 09:39:53",
+      "occurred_at": "2026-12-12 17:25:49",
       "run_id": "intake04-2"
     }
   ],
@@ -350,7 +350,7 @@
     {
       "artifact_id": null,
       "attempt_id": "intake04-2:attempt:s1",
-      "captured_at": "2026-12-12 09:39:53",
+      "captured_at": "2026-12-12 17:25:49",
       "evidence_id": "intake04-2:evidence:s1",
       "kind": "operation_result",
       "payload": 42
@@ -466,7 +466,7 @@
   "intake": [
     {
       "content": "Double 21",
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "message_id": "intake04-2:message",
       "ordinal": 1,
       "role": "human",
@@ -492,7 +492,7 @@
       "fact_id": "intake04-2:fact:x",
       "observed_at": null,
       "predicate": "sha256",
-      "recorded_at": "2026-12-12 09:39:53",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-2:input:x",
       "subject_id": "intake04-2:resource:x",
       "supersedes_id": null,
@@ -503,7 +503,7 @@
       "fact_id": "intake04-2:asserted:x",
       "observed_at": null,
       "predicate": "supplied_value",
-      "recorded_at": "2026-12-12 09:39:53",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-2:message",
       "subject_id": "intake04-2:resource:x",
       "supersedes_id": null,
@@ -514,7 +514,7 @@
       "fact_id": "intake04-2:output-fact:result",
       "observed_at": null,
       "predicate": "accepted_output",
-      "recorded_at": "2026-12-12 09:39:53",
+      "recorded_at": "2026-12-12 17:25:49",
       "source_ref": "intake04-2:t:s1",
       "subject_id": "intake04-2:output-resource:result",
       "supersedes_id": null,
@@ -557,7 +557,7 @@
   ],
   "objects": [
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "x supplied value",
       "location": null,
       "object_id": "intake04-2:asserted:x",
@@ -565,7 +565,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "double",
       "location": null,
       "object_id": "intake04-2:attempt:s1",
@@ -573,7 +573,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "End",
       "location": null,
       "object_id": "intake04-2:end",
@@ -581,7 +581,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Observed typed output",
       "location": null,
       "object_id": "intake04-2:evidence:s1",
@@ -589,7 +589,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "x fingerprint",
       "location": null,
       "object_id": "intake04-2:fact:x",
@@ -597,7 +597,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "x",
       "location": null,
       "object_id": "intake04-2:input:x",
@@ -605,7 +605,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Double 21",
       "location": null,
       "object_id": "intake04-2:intent",
@@ -613,7 +613,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Input x",
       "location": null,
       "object_id": "intake04-2:inventory-input:x",
@@ -621,7 +621,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Output result",
       "location": null,
       "object_id": "intake04-2:inventory-output:result",
@@ -629,7 +629,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "double",
       "location": null,
       "object_id": "intake04-2:n:s1",
@@ -637,7 +637,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "result",
       "location": null,
       "object_id": "intake04-2:output-artifact:result",
@@ -645,7 +645,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Accepted output result",
       "location": null,
       "object_id": "intake04-2:output-fact:result",
@@ -653,7 +653,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "result",
       "location": null,
       "object_id": "intake04-2:output-resource:result",
@@ -661,7 +661,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Double 21",
       "location": null,
       "object_id": "intake04-2:plan",
@@ -669,7 +669,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Dependency DAG projection",
       "location": null,
       "object_id": "intake04-2:process",
@@ -677,7 +677,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "x",
       "location": null,
       "object_id": "intake04-2:resource:x",
@@ -685,7 +685,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Start",
       "location": null,
       "object_id": "intake04-2:start",
@@ -693,7 +693,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "double",
       "location": null,
       "object_id": "intake04-2:t:s1",
@@ -701,7 +701,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "double",
       "location": null,
       "object_id": "intake04-2:w:s1",
@@ -709,7 +709,7 @@
       "run_id": "intake04-2"
     },
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "label": "Double 21",
       "location": null,
       "object_id": "intake04-2:work",
@@ -721,7 +721,7 @@
     {
       "deterministic": 1,
       "handler_ref": "local:handler",
-      "implementation_sha256": "e76ce0a2939fed1f8787a43264fcee655e0351dda8348b17416ff5bddcb5cc50",
+      "implementation_sha256": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -735,11 +735,11 @@
         "type": "object"
       },
       "name": "double",
-      "operation_id": "candidate:ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd",
+      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
       "output_schema": {
         "type": "integer"
       },
-      "output_type_id": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:output",
+      "output_type_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:output",
       "validator_ref": "verifier",
       "verification_status": "verified",
       "version_no": 1
@@ -781,7 +781,7 @@
     {
       "attempt_id": "intake04-2:attempt:s1",
       "check_id": "intake04-2:t:s1:check",
-      "checked_at": "2026-12-12 09:39:53",
+      "checked_at": "2026-12-12 17:25:49",
       "details": {
         "accepted": true,
         "error": null
@@ -806,12 +806,12 @@
   ],
   "proposal": [
     {
-      "fingerprint": "a95ecbdf785e3d7ad9f87899acf4135424dfae7971d98c418e7c97360bb2a054",
+      "fingerprint": "904afe0130c5e28be97854843c47b22fc2d13d465d259c1051c439389f1a656d",
       "proposal": {
         "format": "pes/plan/v1",
         "inputs": {
           "x": {
-            "type": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:input:x",
+            "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x",
             "value": 21
           }
         },
@@ -829,7 +829,7 @@
               }
             },
             "id": "s1",
-            "operation": "candidate:ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd"
+            "operation": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7"
           }
         ]
       },
@@ -839,14 +839,14 @@
   "registered_capabilities": [
     {
       "approved_by": "fixture operator",
-      "candidate_id": "ingest:0405383029da6ab1b5a827142409cfed65f7cd73933516bfb7966e2a855cb807",
+      "candidate_id": "ingest:9b19371f07f536e6bb57ae7567f9cd12816c48d4b451bf1c68d5fb10cd2ae93c",
       "evidence_json": "{\"cases\":[{\"actual\":4,\"expected\":4,\"inputs\":{\"x\":2},\"pass\":true},{\"actual\":-6,\"expected\":-6,\"inputs\":{\"x\":-3},\"pass\":true}],\"execution_authorized\":false,\"expression\":[\"Mult\",[\"input\",\"x\"],[\"literal\",2]],\"invalid_input_rejected\":true,\"profile\":\"pure-integer-expression/v1\",\"spec\":{\"approved_by\":\"fixture operator\",\"cases\":[{\"expected\":4,\"inputs\":{\"x\":2}},{\"expected\":-6,\"inputs\":{\"x\":-3}}],\"inputs\":{\"x\":{\"type\":\"integer\"}},\"output\":{\"type\":\"integer\"},\"permission\":\"verification_only\"}}",
-      "fingerprint": "e76ce0a2939fed1f8787a43264fcee655e0351dda8348b17416ff5bddcb5cc50",
+      "fingerprint": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
       "implementation_sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd",
-      "operation_id": "candidate:ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd",
+      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
       "profile": "pure-integer-expression/v1",
       "status": "passed",
-      "verification_id": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd"
+      "verification_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7"
     }
   ],
   "requirements": [
@@ -876,7 +876,7 @@
       "status": "confirmed",
       "value": {
         "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
-        "type": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:input:x"
+        "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
       }
     }
   ],
@@ -888,14 +888,14 @@
       "checked_at": null,
       "credential_ref": null,
       "locator": "intake04-2:input:x",
-      "purpose": "ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd:input:x",
+      "purpose": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x",
       "resource_id": "intake04-2:resource:x",
       "resource_type": "data"
     },
     {
       "authorization": "authorized",
       "availability": "available",
-      "checked_at": "2026-12-12 09:39:53",
+      "checked_at": "2026-12-12 17:25:49",
       "credential_ref": null,
       "locator": "intake04-2:output-artifact:result",
       "purpose": "Declared output",
@@ -926,8 +926,8 @@
     }
   ],
   "run": {
-    "created_at": "2026-12-12 09:39:53",
-    "finished_at": "2026-12-12 09:39:53",
+    "created_at": "2026-12-12 17:25:49",
+    "finished_at": "2026-12-12 17:25:49",
     "parent_run_id": null,
     "run_id": "intake04-2",
     "status": "completed",
@@ -937,7 +937,7 @@
   "state_updates": [
     {
       "after": 42,
-      "applied_at": "2026-12-12 09:39:53",
+      "applied_at": "2026-12-12 17:25:49",
       "before": null,
       "event_id": 40,
       "field_name": "accepted_output",
@@ -946,7 +946,7 @@
     },
     {
       "after": "available",
-      "applied_at": "2026-12-12 09:39:53",
+      "applied_at": "2026-12-12 17:25:49",
       "before": "unknown",
       "event_id": 41,
       "field_name": "availability",
@@ -957,7 +957,7 @@
   "stop_reason": null,
   "tickets": [
     {
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "current_state": "completed",
       "destination_ref": "local:pure/v2",
       "expected_output": {
@@ -969,11 +969,11 @@
           "artifact": "intake04-2:input:x"
         }
       },
-      "operation_id": "candidate:ingest:45dde62f1504419d375cc55cafaefecc7180affa1ff042c60b6167ad6b51cfdd",
+      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
       "plan_id": "intake04-2:plan",
       "process_node_id": "intake04-2:n:s1",
       "requirements": {
-        "implementation_sha256": "e76ce0a2939fed1f8787a43264fcee655e0351dda8348b17416ff5bddcb5cc50",
+        "implementation_sha256": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
         "pure_local": true
       },
       "run_id": "intake04-2",
@@ -1164,7 +1164,7 @@
   "validation": [
     {
       "check_name": "gate_decision",
-      "created_at": "2026-12-12 09:39:53",
+      "created_at": "2026-12-12 17:25:49",
       "evidence": {
         "reason": null
       },

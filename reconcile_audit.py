@@ -129,10 +129,11 @@ def _derive(c, run_id, plan, fail):
                     fail(sid, 'stored attempt records status %r for work the plan cannot produce' % status,
                          {'rederived_refusal': refusal, 'recorded': message})
                     unknown[sid] = 'handler refused the plan'
-                # The ledger keeps a refusal cut to MESSAGE_LIMIT, so the recomputed one is
-                # cut the same way before comparing. Comparing the whole of a long refusal
-                # against the stored piece of it reported a correct rejection as a mismatch.
-                elif not message or refusal[:nxt.MESSAGE_LIMIT] not in message:
+                # The ledger stores a long refusal cut and marked, so the recomputed one
+                # goes through the same cut before comparing. Comparing the whole of a long
+                # refusal against the stored piece of it reported a correct rejection as a
+                # mismatch; the stored text must still be the recomputed one as far as it goes.
+                elif not message or nxt.cut(refusal) not in message:
                     fail(sid, 'recorded rejection does not match the one the plan produces',
                          {'recorded': message, 'rederived_refusal': refusal})
                     unknown[sid] = 'handler refused the plan'
