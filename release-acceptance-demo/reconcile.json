@@ -1,0 +1,70 @@
+{
+  "runs": [
+    {
+      "run_id": "intake04-1",
+      "anchored_by": "intake",
+      "review_id": 1,
+      "plan_sha256": "bb6033c5a6555dc04884b0d1a101d38fed6040dca8f859db12a7719941958f0a",
+      "checks": 3,
+      "failures": [],
+      "not_rederivable": [
+        {
+          "step": "s1",
+          "reason": "operation connector.python.repository/v1 is not a pure local capability"
+        }
+      ],
+      "rejected_as_recorded": [],
+      "cancelled_as_recorded": [],
+      "handler_code_changed": [],
+      "status": "incomplete"
+    },
+    {
+      "run_id": "intake04-2",
+      "anchored_by": "intake",
+      "review_id": 2,
+      "plan_sha256": "bd157d2b9dd4b76a95bc0204363e6eb854805ed12e28c9840b22ded0631d297c",
+      "checks": 9,
+      "failures": [],
+      "not_rederivable": [],
+      "rejected_as_recorded": [],
+      "cancelled_as_recorded": [],
+      "handler_code_changed": [],
+      "status": "pass"
+    },
+    {
+      "run_id": "intake04-3",
+      "anchored_by": "intake",
+      "review_id": 3,
+      "plan_sha256": "5d50b991da44523511c15d93969f9aa039a16e1d6edb97c11b1d3560e36160b5",
+      "checks": 6,
+      "failures": [],
+      "not_rederivable": [],
+      "rejected_as_recorded": [
+        {
+          "step": "s1",
+          "refusal": "Input limit"
+        }
+      ],
+      "cancelled_as_recorded": [],
+      "handler_code_changed": [],
+      "status": "pass"
+    },
+    {
+      "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run",
+      "anchored_by": "recovery",
+      "review_id": "recovery-624c32019ec339d1c37690ec1bf98b2a",
+      "plan_sha256": "0fe6597a7a828a790c9695d831567cb93dcf9dcf989c86b4f2371b00299d4fc2",
+      "checks": 10,
+      "failures": [],
+      "not_rederivable": [],
+      "rejected_as_recorded": [],
+      "cancelled_as_recorded": [],
+      "handler_code_changed": [],
+      "status": "pass"
+    }
+  ],
+  "reconcile_status": "incomplete",
+  "failed_runs": [],
+  "unanchored_runs": [],
+  "scope": "Recomputes pure local capabilities from the approved plan and compares stored attempts, evidence, output artifacts, receipts and recorded rejections. Runs with no stored plan cannot be re-derived and are listed separately, not counted as passing."
+}

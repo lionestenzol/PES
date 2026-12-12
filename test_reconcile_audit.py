@@ -1,8 +1,12 @@
 import hashlib,json,sqlite3,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
+import zipfile
 import pes,control as q,intelligence as i,reconcile_audit as ra,capabilities as cap
-class ReconcileTests(unittest.TestCase):
+import resilience as res,sqlite_discovery as d,repository_bridge as bridge,ingestion_runtime as ir
+import capability_mapping as mapping,capability_verification as verify,registered_candidates as reg
+class Harness(unittest.TestCase):
+ """One empty database per test, plus the queue path every run is driven through."""
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.path=Path(self.tmp.name)/'work.db';pes.initialize(self.path);self.c=pes.connect(self.path);self.addCleanup(self.c.close)
  def run_job(self,name='test',text='Please count the words',source=None,expect='completed'):
@@ -16,6 +20,7 @@ class ReconcileTests(unittest.TestCase):
   self.c.commit()
  def steps(self,rid):return [r[0].split(':t:')[1] for r in self.c.execute('SELECT ticket_id FROM tickets WHERE run_id=? ORDER BY ticket_id',(rid,))]
 
+class ReconcileTests(Harness):
  def test_clean_run_reconciles(self):
   rid=self.run_job();a=ra.audit(self.c)
   self.assertEqual(a['reconcile_status'],'pass');self.assertEqual(a['failed_runs'],[]);self.assertEqual(a['unanchored_runs'],[])
@@ -132,3 +137,81 @@ class ReconcileTests(unittest.TestCase):
   rid=self.run_job();self.rewrite('attempts','ticket_id',f'{rid}:t:{self.steps(rid)[-1]}','result_json','999999')
   self.assertEqual(q.audit(self.c)['integrity'],'ok');self.assertEqual(ra.audit(self.c)['reconcile_status'],'fail')
 if __name__=='__main__':unittest.main()
+
+BAD='category,amount_cents\nFood, 42 \nTools,-2\n'
+class RecoveryReconcileTests(Harness):
+ """A recovery run is anchored by its append-only case, not by an intake review."""
+ def recovered(self):
+  rid=self.run_job(name='bad',text='Calculate net expenditure',source={'type':'expense.csv/v1','value':BAD},expect='failed')
+  p=res.propose(self.c,rid);res.approve(self.c,p['case_id'],p['review_sha256'],'test operator')
+  q.enqueue(self.c,'recovery',p['case_id']);out=q.work(self.path)
+  self.assertEqual(out['receipt']['output'],{'result':40});return rid,p,out['receipt']['run']['run_id']
+ def child(self,rid):return [r for r in ra.audit(self.c)['runs'] if r['run_id']==rid][0]
+
+ def test_recovery_run_is_anchored_and_reconciles(self):
+  parent,p,child=self.recovered();a=ra.audit(self.c)
+  self.assertEqual(a['unanchored_runs'],[]);self.assertEqual(a['reconcile_status'],'pass')
+  r=self.child(child);self.assertEqual(r['anchored_by'],'recovery');self.assertEqual(r['review_id'],p['case_id'])
+  self.assertEqual(r['failures'],[]);self.assertEqual(r['not_rederivable'],[]);self.assertGreater(r['checks'],4)
+  self.assertEqual(self.child(parent)['anchored_by'],'intake')
+ def test_recovery_digest_anchors_its_event_and_approval(self):
+  parent,p,child=self.recovered();r=self.child(child)
+  self.assertEqual(r['plan_sha256'],p['review_sha256'])
+  ev=json.loads(self.c.execute("SELECT data_json FROM events WHERE run_id=? AND event_type='recovery_reentry'",(child,)).fetchone()[0])
+  self.assertEqual(r['plan_sha256'],ev['review_sha256'])
+  self.assertEqual(r['plan_sha256'],self.c.execute('SELECT review_sha256 FROM recovery_approvals WHERE case_id=?',(p['case_id'],)).fetchone()[0])
+ def test_forged_recovery_attempt_is_caught(self):
+  parent,p,child=self.recovered();last=self.steps(child)[-1]
+  self.rewrite('attempts','ticket_id',f'{child}:t:{last}','result_json','{"result": 999999}')
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'fail');self.assertEqual(a['failed_runs'],[child])
+  self.assertIn('stored attempts does not equal the re-derived value',[f['issue'] for f in self.child(child)['failures']])
+ def test_unexecuted_recovery_case_is_not_reported_as_a_run(self):
+  rid=self.run_job(name='bad',text='Calculate net expenditure',source={'type':'expense.csv/v1','value':BAD},expect='failed')
+  p=res.propose(self.c,rid);a=ra.audit(self.c)
+  self.assertNotIn(p['diagnosis']['root_run_id']+'-x',[r['run_id'] for r in a['runs']])
+  self.assertEqual([r['run_id'] for r in a['runs']],[rid]);self.assertEqual(a['unanchored_runs'],[])
+
+class RegisteredReconcileTests(Harness):
+ """A capability registered from a verified candidate re-derives through its registry."""
+ def setUp(self):
+  super().setUp();d.install(self.c);bridge.install(self.c);ir.install(self.c,repository=True)
+  self.src=Path(self.tmp.name)/'repository.zip'
+  with zipfile.ZipFile(self.src,'w') as z:z.writestr('maths.py','def double(x: int) -> int: return x*2\n')
+ def queued(self,name,text,sources,goal,expect='completed'):
+  i.create_session(self.c,name,text);i.attach(self.c,name,sources)
+  a=i.assess(self.c,name,lambda m:i.select_sources(m,goal,sorted(sources)),'human-selection/v1')
+  i.approve(self.c,a['review_id'],a['plan_sha256']);q.enqueue(self.c,'intake',a['review_id'])
+  out=q.work(self.path);self.assertEqual(out['receipt']['run']['status'],expect);return out['receipt']
+ def ingest(self):
+  ref=bridge.grant(self.c,'repository',self.src,'test operator')
+  return self.queued('ingest','Map repository',{'source':ref},bridge.OUT)['run']['run_id']
+ def operation(self):
+  rows=mapping.map_run(self.c,self.ingest())
+  spec={'inputs':{'x':{'type':'integer'}},'output':{'type':'integer'},'cases':[{'inputs':{'x':2},'expected':4},{'inputs':{'x':-3},'expected':-6}],'approved_by':'test operator','permission':'verification_only'}
+  v=verify.verify(self.c,rows[0]['candidate_id'],spec)
+  return reg.register(self.c,v['verification_id'],'test operator')
+
+ def test_connector_step_is_incomplete_not_failed(self):
+  rid=self.ingest();a=ra.audit(self.c)
+  self.assertEqual(a['reconcile_status'],'incomplete');self.assertEqual(a['failed_runs'],[]);self.assertEqual(a['unanchored_runs'],[])
+  r=[x for x in a['runs'] if x['run_id']==rid][0];self.assertEqual(r['failures'],[])
+  self.assertIn('is not a pure local capability',r['not_rederivable'][0]['reason'])
+ def test_registered_operation_rederives(self):
+  op=self.operation()
+  rid=self.queued('double','Double 21',{'x':{'type':op.ports['x'],'value':21}},op.output)['run']['run_id']
+  r=[x for x in ra.audit(self.c)['runs'] if x['run_id']==rid][0]
+  self.assertEqual(r['status'],'pass');self.assertEqual(r['not_rederivable'],[]);self.assertGreater(r['checks'],4)
+ def test_forged_registered_attempt_is_caught(self):
+  op=self.operation()
+  rid=self.queued('double','Double 21',{'x':{'type':op.ports['x'],'value':21}},op.output)['run']['run_id']
+  last=self.steps(rid)[-1];self.rewrite('attempts','ticket_id',f'{rid}:t:{last}','result_json','999999')
+  a=ra.audit(self.c);self.assertEqual(a['reconcile_status'],'fail');self.assertEqual(a['failed_runs'],[rid])
+ def test_dropped_registration_is_not_rederivable_not_failed(self):
+  op=self.operation()
+  rid=self.queued('double','Double 21',{'x':{'type':op.ports['x'],'value':21}},op.output)['run']['run_id']
+  # The registry row is what makes the operation resolvable; without it the step is
+  # unverifiable rather than wrong, exactly like a handler whose code has moved.
+  self.c.execute('DROP TABLE registered_candidates');self.c.commit()
+  a=ra.audit(self.c);self.assertEqual(a['failed_runs'],[])
+  r=[x for x in a['runs'] if x['run_id']==rid][0];self.assertEqual(r['status'],'incomplete')
+  self.assertIn('does not resolve',r['not_rederivable'][0]['reason'])

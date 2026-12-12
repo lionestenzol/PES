@@ -6,5 +6,7 @@
   "receipt_reconciliation": "pass",
   "integrity": "ok",
   "foreign_key_violations": 0,
+  "reconcile_status": "incomplete",
+  "unanchored_runs": 0,
   "scope": "restricted integer expression, explicit typed goal and fixture approvals"
 }
