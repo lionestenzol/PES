@@ -44,6 +44,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from pes.database import get_db
+from pes.engine.time_engine import schedule_limit_minutes
 from pes.path_d.service import _blocks_time, _snapshot, solve_week
 
 #: Statuses whose blocks are worth exporting. INFEASIBLE and UNKNOWN carry no
@@ -71,12 +72,13 @@ class BridgeError(ValueError):
 
 def _minutes(hours, notes):
     """Convert REAL hours to integer minutes, flooring and recording any loss."""
-    if hours is None:
-        raise BridgeError("capacity.schedule_limit is NULL; set the week's schedule limit")
-    exact = Decimal(str(hours)) * 60
-    floored = int(exact.to_integral_value(rounding="ROUND_FLOOR"))
-    if floored < 0:
-        raise BridgeError(f"capacity.schedule_limit is negative: {hours}")
+    # The arithmetic itself lives in pes.engine.time_engine, so this bridge, the
+    # solver and every other guard refuse at the same minute.
+    try:
+        floored = schedule_limit_minutes(hours)
+    except ValueError as exc:
+        raise BridgeError(str(exc)) from None
+    exact = Decimal(str(float(hours))) * 60
     if exact != floored:
         notes.append(
             f"schedule_limit {hours}h is not a whole number of minutes; "

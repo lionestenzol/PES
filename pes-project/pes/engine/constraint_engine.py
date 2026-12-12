@@ -1,5 +1,7 @@
 import datetime
 
+from pes.engine.time_engine import schedule_limit_minutes
+
 #: A card is high-stakes above this priority. The Ready, Blocked and
 #: separation-of-duties gates all read the same threshold, so raising or
 #: lowering it moves every one of them together.
@@ -43,9 +45,13 @@ def guard_schedule(conn, card):
           AND planned_date BETWEEN ? AND ?
     """, (week_monday.isoformat(), week_end.isoformat())).fetchall()
     total_minutes = sum(r['planned_duration'] for r in rows if r['planned_duration'] is not None)
-    total_hours = (total_minutes + duration) / 60.0
-    if total_hours > cap['schedule_limit']:
-        raise ValueError(f"Weekly limit {cap['schedule_limit']}h exceeded ({total_hours:.1f}h)")
+    # Whole minutes, not float hours: dividing by 60 and comparing reals refused a
+    # different minute than the solver and the bridge did.
+    wanted = total_minutes + duration
+    limit = schedule_limit_minutes(cap['schedule_limit'])
+    if wanted > limit:
+        raise ValueError(
+            f"Weekly limit {cap['schedule_limit']}h ({limit} min) exceeded ({wanted} min)")
 
     _guard_dependencies(conn, card['id'])
 

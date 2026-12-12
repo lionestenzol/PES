@@ -10,6 +10,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from pes.database import get_db
+from pes.engine.time_engine import schedule_limit_minutes
 
 
 SOLVER_NAME = "OR-Tools CP-SAT"
@@ -212,7 +213,7 @@ def solve_week(week: str, *, time_limit: float = 10.0, seed: int = 1,
             end = _minute(monday, f"{event['event_date']}T{event['end_time']}")
             resource_intervals.setdefault(event["resource"], []).append(model.NewFixedSizeIntervalVar(start, end-start, f"fixed_{event['id']}"))
         for intervals in resource_intervals.values(): model.AddNoOverlap(intervals)
-        model.Add(sum(v["duration"] * v["present"] for v in vars_.values()) <= round(float(snapshot["capacity"]["schedule_limit"]) * 60))
+        model.Add(sum(v["duration"] * v["present"] for v in vars_.values()) <= schedule_limit_minutes(snapshot["capacity"]["schedule_limit"]))
         for link in snapshot["links"]:
             source, target, kind = link["from_id"], link["to_id"], link["link_type"]
             if kind in ("blocks", "requires") and source in vars_ and target in vars_:
@@ -318,7 +319,7 @@ def _validate_proposal(snapshot: dict[str, Any], output: dict[str, Any]) -> list
             if limit and end > dt.datetime.fromisoformat(limit): errors.append(f"{card_id}: ends after hard limit")
             intervals.setdefault(block["owner"],[]).append((start,end,card_id)); total += duration
         except (KeyError,ValueError) as exc: errors.append(f"{card_id}: malformed proposed block: {exc}")
-    if snapshot.get("capacity") and total > round(float(snapshot["capacity"]["schedule_limit"])*60): errors.append("proposal exceeds PES schedule limit")
+    if snapshot.get("capacity") and total > schedule_limit_minutes(snapshot["capacity"]["schedule_limit"]): errors.append("proposal exceeds PES schedule limit")
     for event in snapshot["fixed_events"]:
         if not _blocks_time(event): continue
         start=dt.datetime.fromisoformat(f"{event['event_date']}T{event['start_time']}"); end=dt.datetime.fromisoformat(f"{event['event_date']}T{event['end_time']}")

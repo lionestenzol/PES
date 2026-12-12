@@ -10,6 +10,7 @@ from typing import Any, Callable
 
 from pes.database import get_db, init_db
 from pes.engine.constraint_engine import guard_ready
+from pes.engine.time_engine import schedule_limit_minutes
 
 
 VALID_STATES = {
@@ -257,8 +258,10 @@ def reserve_schedule(job_key: str, process_key: str, data: dict[str, Any]) -> di
             "WHERE card_id<>? AND planned_date BETWEEN ? AND ?",
             (card_id, monday.isoformat(), sunday.isoformat()),
         ).fetchone()[0]
-        if (used + duration) / 60 > capacity["schedule_limit"]:
-            return {"schedule_passed": False, "schedule_reason": f"weekly limit {capacity['schedule_limit']}h exceeded"}
+        limit = schedule_limit_minutes(capacity["schedule_limit"])
+        if used + duration > limit:
+            return {"schedule_passed": False,
+                    "schedule_reason": f"weekly limit {capacity['schedule_limit']}h ({limit} min) exceeded"}
         conn.execute(
             "INSERT INTO schedule_reservations(card_id,planned_date,planned_duration,workflow_id) "
             "VALUES (?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "

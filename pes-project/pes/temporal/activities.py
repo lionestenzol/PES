@@ -9,6 +9,7 @@ from temporalio import activity
 from temporalio.exceptions import ApplicationError
 
 from pes import database
+from pes.engine.time_engine import schedule_limit_minutes
 from pes.temporal.models import (
     CommitmentState, ProjectionEvent, ReviewRequest, ReviewResult,
 )
@@ -129,9 +130,11 @@ def reserve_capacity(state: CommitmentState) -> str:
             "WHERE card_id<>? AND planned_date BETWEEN ? AND ?",
             (state.card_id, monday.isoformat(), sunday.isoformat()),
         ).fetchone()[0]
-        if (used + state.planned_duration) / 60 > cap["schedule_limit"]:
+        limit = schedule_limit_minutes(cap["schedule_limit"])
+        if used + state.planned_duration > limit:
             raise ApplicationError(
-                f"weekly limit {cap['schedule_limit']}h exceeded", non_retryable=True
+                f"weekly limit {cap['schedule_limit']}h ({limit} min) exceeded",
+                non_retryable=True,
             )
         blockers = conn.execute(
             "SELECT l.from_id,c.state FROM links l JOIN commitments c ON c.id=l.from_id "
