@@ -51,6 +51,8 @@ class CommitmentState:
     owner: str = "user"
     priority: int = 0
     risk_level: str = "Low"
+    verified_by: str | None = None
+    self_verify_reason: str | None = None
     desired_result_made: bool = False
     proof_exists: bool = False
     proof_stored: bool = False

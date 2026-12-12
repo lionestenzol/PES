@@ -9,7 +9,7 @@ import json
 from typing import Any, Callable
 
 from pes.database import get_db, init_db
-from pes.engine.constraint_engine import guard_ready
+from pes.engine.constraint_engine import guard_ready, guard_separation_of_duties
 from pes.engine.time_engine import schedule_limit_minutes
 
 
@@ -176,10 +176,24 @@ def completion_gate(data: dict[str, Any]) -> dict[str, Any]:
         data["desired_result_made"] and data["proof_exists"]
         and data["proof_stored"] and not data["required_action_remains"]
     )
-    return {
-        "completion_passed": passed,
-        "completion_reason": "verified" if passed else "completion evidence is incomplete",
-    }
+    if not passed:
+        return {"completion_passed": False,
+                "completion_reason": "completion evidence is incomplete"}
+    # Separation of duties, when the caller supplies the card's stakes. The gate
+    # itself lives in pes.engine, so this service and the projection that applies
+    # the move cannot drift apart. The service stays pure and reports a reason;
+    # project_state is what actually refuses the write.
+    if all(name in data for name in ("card_id", "owner", "priority", "risk_level")):
+        try:
+            guard_separation_of_duties(
+                None,
+                {"id": data["card_id"], "owner": data["owner"],
+                 "priority": int(data["priority"]), "risk_level": data["risk_level"]},
+                verified_by=data.get("verified_by"),
+                self_verify_reason=data.get("self_verify_reason"))
+        except ValueError as exc:
+            return {"completion_passed": False, "completion_reason": str(exc)}
+    return {"completion_passed": True, "completion_reason": "verified"}
 
 
 def _idempotent(job_key: str, job_type: str, card_id: str | None,
@@ -332,11 +346,28 @@ def project_state(job_key: str, process_key: str, data: dict[str, Any]) -> dict[
                  data["owner"], int(data.get("priority", 0)), data.get("risk_level", "Low"),
                  f"camunda/{process_key}", version),
             )
+            if state == "Verified":
+                guard_separation_of_duties(
+                    conn,
+                    {"id": card_id, "owner": data["owner"],
+                     "priority": int(data.get("priority", 0)),
+                     "risk_level": data.get("risk_level", "Low")},
+                    verified_by=data.get("verified_by"),
+                    self_verify_reason=data.get("self_verify_reason"))
             old_state = None
         elif current["projection_version"] >= version:
             return {"projection_status": "stale", "pes_state": current["state"]}
         else:
             old_state = current["state"]
+            if state == "Verified" and old_state != "Verified":
+                # The same gate Path A applies on this move, reading the same
+                # threshold from pes.engine. A Camunda process cannot certify
+                # high-stakes work without naming a verifier, whatever its BPMN
+                # says, because this is the write that makes the card Verified.
+                guard_separation_of_duties(
+                    conn, current,
+                    verified_by=data.get("verified_by"),
+                    self_verify_reason=data.get("self_verify_reason"))
             fields = {
                 "state": state, "projection_version": version,
             }
@@ -370,11 +401,14 @@ def project_state(job_key: str, process_key: str, data: dict[str, Any]) -> dict[
                          (card_id, old_state, state, f"Camunda process {process_key}"))
         if state in ("Verified", "Done") and data.get("result") and data.get("proof_location"):
             conn.execute(
-                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at) VALUES (?,?,?,?,?) "
+                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
+                "verified_by,self_verify_reason) VALUES (?,?,?,?,?,?,?) "
                 "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result,proof_location=excluded.proof_location,"
-                "verified=1,verified_at=excluded.verified_at",
+                "verified=1,verified_at=excluded.verified_at,verified_by=excluded.verified_by,"
+                "self_verify_reason=excluded.self_verify_reason",
                 (card_id, data["result"], data["proof_location"], 1,
-                 datetime.datetime.now(datetime.UTC).isoformat()),
+                 datetime.datetime.now(datetime.UTC).isoformat(),
+                 data.get("verified_by"), data.get("self_verify_reason")),
             )
         conn.execute(
             "INSERT OR IGNORE INTO camunda_audit(event_key,card_id,process_instance_key,event_type,"

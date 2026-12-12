@@ -241,6 +241,14 @@ class CommitmentWorkflow:
                         "required_action_remains"):
                 if key in data:
                     setattr(self.state, key, bool(data[key]))
+            # Who certified it, and any reason for signing off on your own work.
+            # Separation of duties is enforced in the store_proof activity, not
+            # here: the gate reads PES's own threshold from pes.engine, which does
+            # not belong inside a workflow sandbox. The activity runs before the
+            # state becomes Verified, so a refusal leaves the card Completed.
+            for key in ("verified_by", "self_verify_reason"):
+                if key in data:
+                    setattr(self.state, key, data[key])
             if not (
                 self.state.result and self.state.proof_location
                 and self.state.desired_result_made and self.state.proof_exists

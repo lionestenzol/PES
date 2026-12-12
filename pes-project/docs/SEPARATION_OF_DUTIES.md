@@ -66,30 +66,78 @@ proof is lost.
 | A (CLI) | yes, through `move_card` | **enforced** | `pes/commands/verify.py:44` |
 | E (HTTP) | yes, through `move_card` | **enforced** | `pes/path_e/core.py:174` forwards move facts, so an API client may send `verified_by` in the move body |
 | D (OR-Tools) | **no** | not applicable | `pes/path_d/service.py:349` and `:359` are its only state writes, and they set `Scheduled` and `Ready` |
-| B (Temporal) | yes, its own state machine | **not enforced** | `pes/temporal/workflow.py:251` sets `Verified` directly; `:276` is its own `_ready_guard` |
-| C (Camunda) | yes, its own projection | **not enforced** | `pes/camunda/services.py:355` writes state through a dynamic UPDATE; it imports only `guard_ready` (`:12`) |
+| B (Temporal) | yes, its own state machine | **enforced** | `pes/temporal/activities.py` `store_proof` calls the gate before the workflow sets `Verified` |
+| C (Camunda) | yes, its own projection | **enforced** | `pes/camunda/services.py` `project_state` calls the gate on the move to `Verified` |
 
-Only `pes/commands/*` and `pes/path_e/core.py` call `move_card`, which is the
-door the gate sits behind. Path D never writes `Verified` at all, so the rule
-is not bypassed there, it simply has nothing to act on.
+Path A and Path E share one door, `move_card`, and the gate sits behind it.
+Path D never writes `Verified` at all, so the rule is not bypassed there, it
+simply has nothing to act on.
 
-Paths B and C do reach `Verified` through their own state machines, so the gate
-does not see them. Proof rows they write leave `verified_by` NULL, which reads
-as "verifier unknown" rather than as independent review. Closing those two
-would mean teaching each of those state machines the same rule, and is not done
-here.
+Paths B and C reach `Verified` through their own state machines, so each had to
+be taught the rule — but not a copy of it. Both import
+`guard_separation_of_duties` from `pes/engine/constraint_engine.py`, so the
+threshold and the rule are still declared once and all three paths move
+together.
 
-## A related risk this exposed
+### Where each path enforces it, and why there
 
-The weekly schedule limit is enforced in three independent places, one per
-path family: `pes/engine/constraint_engine.py:47`, `pes/camunda/services.py:260`
-and `pes/path_d/service.py:199`/`:305`. They do not agree on arithmetic -- the
-first compares float hours, the others compare integer minutes -- so a limit
-that is not a whole number of minutes can be read differently depending on
-which path is asked. That is the same class of drift as the high-stakes
-threshold being written out three times, and it is not addressed here.
+The gate goes on the write that makes a card `Verified`, not on whatever
+decision preceded it, because that write is the thing no process can route
+around.
+
+- **Path C** enforces in `project_state`, the Camunda job that applies the
+  move. `_idempotent` wraps it in `BEGIN IMMEDIATE` and rolls back on any
+  exception, so a refused verification leaves the card `Completed` and writes
+  no proof row. A card projected straight to `Verified` with no prior row is
+  gated too, from the payload's own `owner`, `priority` and `risk_level`.
+- **Path C's decision service** `completion_gate` answers the same question
+  without raising, for a process that wants a reason before it tries. It calls
+  the same gate and converts the refusal to a `completion_reason`. It stays
+  pure: the caller supplies `card_id`, `owner`, `priority` and `risk_level`,
+  and a caller that supplies only the four completion facts gets exactly its
+  old answer.
+- **Path B** enforces in the `store_proof` activity, not in the workflow. The
+  gate reads PES's own threshold from `pes.engine`, which does not belong
+  inside a Temporal workflow sandbox. The workflow puts `verified_by` and
+  `self_verify_reason` on the durable state and awaits `store_proof` *before*
+  setting `Verified`, so a refusal leaves the card `Completed`. The refusal is
+  raised `non_retryable`, because no amount of retrying supplies a verifier.
+- **Path B's projection** `project_event` replays an event the workflow already
+  gated, so it does not apply the rule again. It carries the two fields through,
+  which is what stops `pes temporal rebuild` from losing who certified the work.
+
+`CommitmentState` gains `verified_by` and `self_verify_reason` as nullable
+fields with defaults, so existing durable workflow histories deserialize
+unchanged.
+
+## A related risk this exposed, since fixed
+
+The weekly schedule limit was enforced in six independent places and they did
+not agree on arithmetic: the Path A/B/C guards divided minutes by 60 and
+compared floats, the CP-SAT solver rounded hours to minutes, and the PES V2
+bridge floored them. Round and floor differ by a minute whenever the limit is
+not whole minutes, and Path D plans in 15-minute units, so a limit of 11.245h
+let the solver plan 675 minutes against a cap the bridge exported as 674 — and
+PES V2 would reject a plan PES itself had accepted.
+
+`pes/engine/time_engine.py` now holds `schedule_limit_minutes`, the one
+conversion, and it floors: flooring can only tighten the limit, so every guard
+refuses at the same minute. See `tests/test_schedule_limit.py`.
 
 ## Tests
+
+`tests/test_separation_of_duties_paths_b_c.py` — 19 tests covering Paths B and
+C: every refusal and every pass on each path, that a refused move writes no
+proof row and leaves the card `Completed`, that a Camunda card projected
+straight to `Verified` is gated from its payload, that replaying a projection
+stays idempotent rather than starting to refuse, that the decision service
+reports the same refusal without raising and still answers callers that supply
+only the four completion facts, that a Temporal rebuild keeps the verifier, and
+that none of the three paths restates the threshold. The Temporal activities are
+called directly, since they are plain functions under `@activity.defn`, so the
+enforcement point is tested without a Temporal server; the workflow branch that
+forwards the two fields is checked by reading its statements, because the
+workflow itself needs one.
 
 `tests/test_separation_of_duties.py` — 28 tests covering the threshold at its
 boundary, that low-stakes work is unaffected, every refusal, blank-string

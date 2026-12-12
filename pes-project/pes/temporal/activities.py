@@ -4,15 +4,27 @@ import json
 import sqlite3
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 from temporalio import activity
 from temporalio.exceptions import ApplicationError
 
 from pes import database
+from pes.engine.constraint_engine import guard_separation_of_duties
 from pes.engine.time_engine import schedule_limit_minutes
 from pes.temporal.models import (
     CommitmentState, ProjectionEvent, ReviewRequest, ReviewResult,
 )
+
+
+def _gate_card(state: CommitmentState) -> dict[str, Any]:
+    """The fields PES's shared gates read, taken off the durable state.
+
+    The gates subscript a card, so a Camunda row, a Path A row and this dataclass
+    all reach the same rule rather than three copies of the threshold.
+    """
+    return {"id": state.card_id, "owner": state.owner,
+            "priority": state.priority, "risk_level": state.risk_level}
 
 
 def _connection() -> sqlite3.Connection:
@@ -88,14 +100,20 @@ def project_event(event: ProjectionEvent) -> str:
             event.state.state in {"Verified", "Done"}
             and event.state.result and event.state.proof_location
         ):
+            # Projecting an event the workflow already gated, so the rule is not
+            # applied again here; carrying the two fields is what stops a rebuild
+            # from losing who certified the work.
             conn.execute(
-                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at) "
-                "VALUES (?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
+                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
+                "verified_by,self_verify_reason) "
+                "VALUES (?,?,?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
                 "result=excluded.result,proof_location=excluded.proof_location,"
-                "verified=1,verified_at=excluded.verified_at",
+                "verified=1,verified_at=excluded.verified_at,"
+                "verified_by=excluded.verified_by,self_verify_reason=excluded.self_verify_reason",
                 (event.state.card_id, event.state.result,
                  event.state.proof_location, 1,
-                 datetime.datetime.now(datetime.UTC).isoformat()),
+                 datetime.datetime.now(datetime.UTC).isoformat(),
+                 event.state.verified_by, event.state.self_verify_reason),
             )
         conn.commit()
         return "applied"
@@ -218,13 +236,26 @@ def store_proof(state: CommitmentState) -> str:
         )
     conn = _connection()
     try:
+        # The same gate Path A applies on the move to Verified. The workflow calls
+        # this before setting the state, so a refusal leaves the card Completed.
+        # non_retryable because no amount of retrying supplies a verifier.
+        try:
+            guard_separation_of_duties(
+                conn, _gate_card(state),
+                verified_by=state.verified_by,
+                self_verify_reason=state.self_verify_reason)
+        except ValueError as exc:
+            raise ApplicationError(str(exc), non_retryable=True) from None
         conn.execute(
-            "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at) "
-            "VALUES (?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
+            "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
+            "verified_by,self_verify_reason) "
+            "VALUES (?,?,?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
             "result=excluded.result,proof_location=excluded.proof_location,"
-            "verified=excluded.verified,verified_at=excluded.verified_at",
+            "verified=excluded.verified,verified_at=excluded.verified_at,"
+            "verified_by=excluded.verified_by,self_verify_reason=excluded.self_verify_reason",
             (state.card_id, state.result, state.proof_location, 1,
-             datetime.datetime.now(datetime.UTC).isoformat()),
+             datetime.datetime.now(datetime.UTC).isoformat(),
+             state.verified_by, state.self_verify_reason),
         )
         conn.commit()
         return state.proof_location
