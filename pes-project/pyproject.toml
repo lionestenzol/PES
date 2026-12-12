@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pes"
 version = "1.0.0"
-dependencies = ["rich>=13.7,<15", "textual>=0.70", "icalendar>=6.0", "temporalio>=1.31,<2"]
+dependencies = ["rich>=13.7,<15", "textual>=0.70", "icalendar>=6.0",
+                "python-dateutil>=2.8", "temporalio>=1.31,<2"]
 requires-python = ">=3.10"
 
 [project.scripts]

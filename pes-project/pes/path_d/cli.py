@@ -1,6 +1,7 @@
 import json
 
 from pes.database import get_db
+from .calendar_import import CalendarImportError, import_calendar
 from .service import import_plan, reject_plan, show_run, solve_week, stop_solve
 
 
@@ -14,6 +15,12 @@ def add_parser(subparsers):
     q=actions.add_parser("stop"); q.add_argument("run_id")
     actions.add_parser("runs")
     q=actions.add_parser("fixed-add"); q.add_argument("id"); q.add_argument("--name",required=True); q.add_argument("--date",required=True); q.add_argument("--start",required=True); q.add_argument("--end",required=True); q.add_argument("--resource",required=True); q.add_argument("--free",action="store_true",help="the event does not block time: shown on the week, but the solver may place work across it")
+    q=actions.add_parser("calendar-import", help="read an iCalendar export into this week's fixed events")
+    q.add_argument("file", help="an .ics export; fetch your calendar's private iCal address with your own shell")
+    q.add_argument("--week", required=True); q.add_argument("--resource", required=True)
+    q.add_argument("--replace", action="store_true", help="import over fixed events already covering the week")
+    q.add_argument("--capacity-from", metavar="PREFIX", help="set the week's capacity from weekday blocks marked free whose name starts with PREFIX")
+    q.add_argument("--dry-run", action="store_true", help="report what would be imported and write nothing")
     q=actions.add_parser("fixed-remove"); q.add_argument("id")
     actions.add_parser("health")
 
@@ -40,6 +47,26 @@ def handle(args):
             conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource,blocks_time) VALUES (?,?,?,?,?,?,?)",(args.id,args.name,args.date,args.start,args.end,args.resource,0 if args.free else 1)); conn.commit()
         finally: conn.close()
         print(f"Fixed event {args.id} added.")
+    elif action == "calendar-import":
+        try:
+            report=import_calendar(args.file,args.week,resource=args.resource,replace=args.replace,
+                                   capacity_from=args.capacity_from,dry_run=args.dry_run)
+        except CalendarImportError as exc:
+            raise SystemExit(f"calendar-import: {exc}")
+        verb="would import" if report["dry_run"] else "imported"
+        print(f"{verb} {len(report['events'])} event(s) for week of {report['week_of']}"
+              f" as {report['resource']}: {report['claiming']} claim time, {report['free']} marked free")
+        print(f"  {report['series_expanded']} recurring series expanded,"
+              f" {report['overrides_applied']} single-occurrence override(s) seen")
+        if report.get("replaced"): print(f"  replaced {report['replaced']} fixed event(s) already on the week")
+        if report["capacity"]:
+            cap=report["capacity"]
+            print(f"  capacity from {cap['blocks']} weekday block(s) marked free:"
+                  f" {cap['total_hours']:.2f}h available -> schedule limit"
+                  f" {cap['schedule_limit']:.2f}h = {cap['schedule_limit_minutes']} min")
+        for note in report["notes"]: print(f"  note: {note}")
+        for item in report["skipped"]: print(f"  SKIPPED {item['summary'] or item['uid']}: {item['reason']}")
+        if report["dry_run"]: print("  nothing was written")
     elif action == "fixed-remove":
         conn=get_db()
         try: conn.execute("DELETE FROM fixed_events WHERE id=?",(args.id,)); conn.commit()

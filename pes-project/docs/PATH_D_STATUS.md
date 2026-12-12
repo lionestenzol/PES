@@ -26,6 +26,10 @@ two-week Path D field gates remain open.
 - Dependency precedence and `excludes` constraints
 - Weekly 70-percent schedule-limit enforcement
 - Per-resource no-overlap and immovable fixed events
+- Free/busy respected from the calendar: a fixed event marked free is shown on
+  the week but claims nothing, and absent means claiming
+- Whole-week iCalendar import with recurrence expansion, EXDATE, moved
+  occurrences, and capacity derived from the blocks that say when you work
 - Earliest start, latest end, hard deadline, pinned work, priority, and risk
 - Deterministic seed, time limit, solve status, score, bound, and solve time
 - Durable solve records and retained proposal output
