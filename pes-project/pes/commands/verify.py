@@ -41,7 +41,9 @@ def handle(args):
 
     if desired_made and proof_exist and proof_stored and not action_remains:
         try:
-            move_card(args.id, 'Verified')
+            move_card(args.id, 'Verified',
+                      verified_by=getattr(args, "verified_by", None),
+                      self_verify_reason=getattr(args, "self_verify_reason", None))
             print(f"Card {args.id} Verified.")
         except Exception as e:
             print(f"Error: {e}")

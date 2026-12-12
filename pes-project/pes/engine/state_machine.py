@@ -2,7 +2,7 @@ from pes.database import get_db
 from pes.engine.constraint_engine import (
     guard_ready, guard_schedule, guard_active,
     guard_no_dependent_regression, guard_block, guard_completion,
-    guard_completed, guard_paused
+    guard_completed, guard_paused, guard_separation_of_duties
 )
 import datetime
 
@@ -52,6 +52,10 @@ def move_card(card_id, target_state, _conn=None, **kwargs):
             guard_paused(kwargs)
         elif target_state == 'Verified':
             guard_completion(conn, card)
+            guard_separation_of_duties(
+                conn, card,
+                verified_by=kwargs.get("verified_by"),
+                self_verify_reason=kwargs.get("self_verify_reason"))
         elif target_state == 'Blocked':
             kwargs["card"] = card
             guard_block(conn, kwargs)
@@ -99,10 +103,13 @@ def move_card(card_id, target_state, _conn=None, **kwargs):
             proof_loc = update_fields.get('proof_location') or card['proof_location']
             now = datetime.datetime.now().isoformat()
             conn.execute(
-                "INSERT INTO proof_index (card_id, result, proof_location, verified, verified_at) "
-                "VALUES (?, ?, ?, 1, ?) ON CONFLICT(card_id) DO UPDATE SET result=excluded.result, "
-                "proof_location=excluded.proof_location, verified=1, verified_at=excluded.verified_at",
-                (card_id, result_text, proof_loc, now)
+                "INSERT INTO proof_index (card_id, result, proof_location, verified, verified_at, "
+                "verified_by, self_verify_reason) VALUES (?, ?, ?, 1, ?, ?, ?) "
+                "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result, "
+                "proof_location=excluded.proof_location, verified=1, verified_at=excluded.verified_at, "
+                "verified_by=excluded.verified_by, self_verify_reason=excluded.self_verify_reason",
+                (card_id, result_text, proof_loc, now,
+                 kwargs.get("verified_by"), kwargs.get("self_verify_reason"))
             )
 
         if owns_connection:

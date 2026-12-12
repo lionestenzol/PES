@@ -58,6 +58,8 @@ def build_parser():
     q = sub.add_parser("pause"); q.add_argument("id"); q.add_argument("--reason", required=True); q.add_argument("--resume-action", required=True)
     q = sub.add_parser("block"); q.add_argument("id"); q.add_argument("--reason", required=True); q.add_argument("--waiting", required=True); q.add_argument("--review", required=True); q.add_argument("--fallback")
     q = sub.add_parser("verify"); q.add_argument("id")
+    q.add_argument("--verified-by", help="who certified this proof; required for high-priority or high-risk work")
+    q.add_argument("--self-verify-reason", help="why the owner is certifying their own high-stakes work; kept with the proof")
 
     p = sub.add_parser("proof"); s = p.add_subparsers(dest="proof_action", required=True)
     s.add_parser("list"); q = s.add_parser("show"); q.add_argument("card_id")

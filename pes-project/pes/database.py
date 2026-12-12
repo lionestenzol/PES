@@ -104,6 +104,8 @@ def init_db():
             proof_location TEXT NOT NULL,
             verified INTEGER NOT NULL DEFAULT 0,
             verified_at TEXT,
+            verified_by TEXT,
+            self_verify_reason TEXT,
             FOREIGN KEY (card_id) REFERENCES commitments(id) ON DELETE CASCADE
         );
 
@@ -305,6 +307,15 @@ def _migrate(conn):
     }
     if "stop_requested" not in solver_columns:
         conn.execute("ALTER TABLE solver_runs ADD COLUMN stop_requested INTEGER NOT NULL DEFAULT 0")
+    proof_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(proof_index)")
+    }
+    for name, kind in (
+        ("verified_by", "TEXT"),
+        ("self_verify_reason", "TEXT"),
+    ):
+        if name not in proof_columns:
+            conn.execute(f"ALTER TABLE proof_index ADD COLUMN {name} {kind}")
     review_columns = {
         row["name"] for row in conn.execute("PRAGMA table_info(review_runs)")
     }

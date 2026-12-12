@@ -1,11 +1,22 @@
 import datetime
 
+#: A card is high-stakes above this priority. The Ready, Blocked and
+#: separation-of-duties gates all read the same threshold, so raising or
+#: lowering it moves every one of them together.
+HIGH_PRIORITY = 80
+
+
+def is_high_stakes(card):
+    """True when a card carries enough weight to demand the stricter gates."""
+    return card["priority"] >= HIGH_PRIORITY or card["risk_level"] == "High"
+
+
 def guard_ready(conn, card):
     required = ['current_state_desc', 'desired_state_desc', 'proof_of_completion', 'next_physical_action']
     for f in required:
         if not card[f] or not str(card[f]).strip():
             raise ValueError(f"Ready gate failed: {f} is empty")
-    if card["priority"] >= 80 or card["risk_level"] == "High":
+    if is_high_stakes(card):
         if not card["fallback_action"] or not str(card["fallback_action"]).strip():
             raise ValueError("Ready gate failed: fallback_action is required for high-priority or high-risk work")
 
@@ -89,7 +100,7 @@ def guard_block(conn, kwargs):
     if not kwargs.get('waiting_for'):
         raise ValueError("waiting_for required")
     card = kwargs.get("card")
-    if card and (card["priority"] >= 80 or card["risk_level"] == "High"):
+    if card and is_high_stakes(card):
         if not kwargs.get("fallback_action"):
             raise ValueError("fallback_action required for high-priority or high-risk blocked work")
 
@@ -110,3 +121,39 @@ def guard_completion(conn, card):
     )
     if not gate_passed:
         raise ValueError("Completion gate failed: verify facts are not valid")
+
+
+def guard_separation_of_duties(conn, card, verified_by=None, self_verify_reason=None):
+    """The owner of high-stakes work may not quietly certify it themselves.
+
+    Low-stakes work is untouched: the gate engages only for a card that is
+    high-priority or high-risk, the same threshold ``guard_ready`` and
+    ``guard_block`` already use to demand a fallback action.
+
+    PES is run by one person, so a rule of the form "another human must sign
+    off" would simply stop that person verifying their own important work.
+    The control that survives contact with a single operator is a recorded
+    exception: self-verification is permitted, but it must be deliberate and
+    it must say why. The reason is written into ``proof_index`` beside the
+    proof, so a week of quietly signing off on your own high-risk work is
+    visible afterwards instead of indistinguishable from independent review.
+    """
+    if not is_high_stakes(card):
+        return
+
+    verifier = str(verified_by).strip() if verified_by else ""
+    if not verifier:
+        raise ValueError(
+            f"Separation of duties: {card['id']} is high-priority or high-risk, "
+            "so verification must name who certified it (verified_by)")
+
+    owner = str(card["owner"]).strip() if card["owner"] else ""
+    if verifier != owner:
+        return
+
+    reason = str(self_verify_reason).strip() if self_verify_reason else ""
+    if not reason:
+        raise ValueError(
+            f"Separation of duties: {verifier} owns {card['id']} and cannot self-verify "
+            "high-priority or high-risk work without a recorded reason "
+            "(self_verify_reason), which is kept with the proof")

@@ -11,6 +11,15 @@ def handle(args):
         if not rows:
             print("No proof found.")
         for row in rows:
-            print(f"{row['card_id']}: {row['result']} | {row['proof_location']} | verified {row['verified_at']}")
+            line = (f"{row['card_id']}: {row['result']} | {row['proof_location']} "
+                    f"| verified {row['verified_at']}")
+            if row["verified_by"]:
+                line += f" by {row['verified_by']}"
+            # A self-verification is the exception the separation-of-duties gate
+            # allowed, so the ledger says so plainly rather than looking like
+            # independent review.
+            if row["self_verify_reason"]:
+                line += f" | SELF-VERIFIED: {row['self_verify_reason']}"
+            print(line)
     finally:
         conn.close()
