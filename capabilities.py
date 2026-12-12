@@ -1,7 +1,7 @@
 """Explicit, trusted local capability implementations. No dynamic import/eval."""
 from collections import Counter
 from dataclasses import dataclass
-import hashlib, re
+import datetime as dt, hashlib, re
 from pathlib import Path
 import pes
 
@@ -20,6 +20,10 @@ TYPES = {
  'text.words/v1': ('Casefolded whitespace-delimited tokens',{'type':'array','items':S}),
  'text.frequency/v1': ('Token frequencies',{'type':'object','additionalProperties':{'type':'integer','minimum':1}}),
  'text.count/v1': ('Number of tokens',{'type':'integer','minimum':0}),
+ 'schedule.request/v1': ('Week scheduling snapshot, integer minutes',{'type':'object','properties':{'week_of':S,'commitments':{'type':'array','items':{'type':'object','properties':{'id':S,'planned_duration':{'type':'integer','minimum':1},'owner':S,'earliest_start':S,'latest_end':S,'deadline':S},'required':['id','planned_duration','owner'],'additionalProperties':False}},'fixed_events':{'type':'array','items':{'type':'object','properties':{'id':S,'event_date':S,'start_time':S,'end_time':S,'resource':S},'required':['id','event_date','start_time','end_time','resource'],'additionalProperties':False}},'capacity':{'type':'object','properties':{'schedule_limit_minutes':{'type':'integer','minimum':0}},'required':['schedule_limit_minutes'],'additionalProperties':False},'links':{'type':'array','items':{'type':'object','properties':{'from_id':S,'to_id':S,'link_type':S},'required':['from_id','to_id','link_type'],'additionalProperties':False}},'card_states':{'type':'object','additionalProperties':S}},'required':['week_of','commitments','fixed_events','capacity','links','card_states'],'additionalProperties':False}),
+ 'schedule.plan/v1': ('Proposed week blocks awaiting verification',{'type':'array','items':{'type':'object','properties':{'card_id':S,'date':S,'start':S,'end':S,'duration':{'type':'integer','minimum':1},'owner':S},'required':['card_id','date','start','end','duration','owner'],'additionalProperties':False}}),
+ 'schedule.validated/v1': ('Week plan proved feasible against its snapshot',{'type':'object','properties':{'week_of':S,'blocks':{'type':'array','items':{'type':'object','properties':{'card_id':S,'date':S,'start':S,'end':S,'duration':{'type':'integer','minimum':1},'owner':S},'required':['card_id','date','start','end','duration','owner'],'additionalProperties':False}},'scheduled_minutes':{'type':'integer','minimum':0},'schedule_limit_minutes':{'type':'integer','minimum':0},'card_count':{'type':'integer','minimum':0}},'required':['week_of','blocks','scheduled_minutes','schedule_limit_minutes','card_count'],'additionalProperties':False}),
+ 'schedule.report/v1': ('Rendered week plan in text',S),
 }
 class ContractError(ValueError): pass
 
@@ -73,6 +77,122 @@ def check_frequency(a,r):
     return r=={w:sum(1 for _ in group) for w,group in itertools.groupby(sorted(a['words']))}
 def word_count(a): return len(a['words'])
 def check_word_count(a,r): return r==sum(1 for w in a['words'])
+# ---------------------------------------------------------------- scheduling
+# Ported from pes-project/pes/path_d/service.py:_validate_proposal (Sept PES).
+# Durations and limits are integer MINUTES: no floats, matching the integer-cent
+# discipline used elsewhere in this registry.
+WORK_START_MINUTE, WORK_END_MINUTE = 9*60, 17*60
+
+def _at(day, clock):
+    return dt.datetime.fromisoformat(day+'T'+clock)
+
+def _monday(week_of):
+    d = dt.date.fromisoformat(week_of)
+    return d - dt.timedelta(days=d.weekday())
+
+def schedule_errors(request, plan):
+    """Deterministic feasibility check. Returns sorted unique error strings."""
+    errors = []
+    cards = {c['id']: c for c in request['commitments']}
+    monday = _monday(request['week_of'])
+    seen = set()
+    intervals = {}
+    total = 0
+    for block in plan:
+        cid = block['card_id']
+        if cid in seen: errors.append('duplicate proposed card: '+cid)
+        seen.add(cid)
+        card = cards.get(cid)
+        if not card:
+            errors.append('unknown proposed card: '+cid); continue
+        try:
+            start, end = _at(block['date'], block['start']), _at(block['date'], block['end'])
+        except ValueError as exc:
+            errors.append(cid+': malformed proposed block: '+str(exc)); continue
+        duration = block['duration']
+        if duration != card['planned_duration'] or end-start != dt.timedelta(minutes=duration):
+            errors.append(cid+': proposed duration is invalid')
+        if not (monday <= start.date() <= monday+dt.timedelta(days=4)):
+            errors.append(cid+': proposed outside working week')
+        if start.hour*60+start.minute < WORK_START_MINUTE or end.hour*60+end.minute > WORK_END_MINUTE:
+            errors.append(cid+': proposed outside working hours')
+        if card.get('earliest_start') and start < _at(*card['earliest_start'].split('T')):
+            errors.append(cid+': starts before earliest start')
+        limit = card.get('latest_end') or card.get('deadline')
+        if limit and end > _at(*limit.split('T')):
+            errors.append(cid+': ends after hard limit')
+        intervals.setdefault(block['owner'], []).append((start, end, cid))
+        total += duration
+    if total > request['capacity']['schedule_limit_minutes']:
+        errors.append('proposal exceeds PES schedule limit')
+    for event in request['fixed_events']:
+        intervals.setdefault(event['resource'], []).append(
+            (_at(event['event_date'], event['start_time']), _at(event['event_date'], event['end_time']), 'fixed:'+event['id']))
+    for resource, values in intervals.items():
+        values.sort()
+        for left, right in zip(values, values[1:]):
+            if left[1] > right[0]:
+                errors.append('resource overlap for '+resource+': '+left[2]+' and '+right[2])
+    placed = {b['card_id']: b for b in plan if b['card_id'] in cards}
+    for link in request['links']:
+        source, target, kind = link['from_id'], link['to_id'], link['link_type']
+        if kind in ('blocks', 'requires') and target in placed:
+            if source in placed:
+                if _at(placed[source]['date'], placed[source]['end']) > _at(placed[target]['date'], placed[target]['start']):
+                    errors.append('dependency order violated: '+source+' before '+target)
+            elif request['card_states'].get(source) not in ('Verified', 'Done'):
+                errors.append('unmet dependency: '+source+' before '+target)
+        if kind == 'excludes' and source in placed and target in placed:
+            errors.append('excluded cards both scheduled: '+source+', '+target)
+    return sorted(set(errors))
+
+def schedule_check(a):
+    errors = schedule_errors(a['request'], a['plan'])
+    if errors: raise ContractError('Schedule rejected: '+'; '.join(errors))
+    return {'week_of': a['request']['week_of'],
+            'blocks': sorted(a['plan'], key=lambda b: (b['date'], b['start'], b['card_id'])),
+            'scheduled_minutes': sum(b['duration'] for b in a['plan']),
+            'schedule_limit_minutes': a['request']['capacity']['schedule_limit_minutes'],
+            'card_count': len(a['plan'])}
+
+def check_schedule(a, r):
+    """Independent re-derivation: own overlap scan and own arithmetic."""
+    plan, request = a['plan'], a['request']
+    if len(r['blocks']) != len(plan) or sorted(map(pes.json_text, r['blocks'])) != sorted(map(pes.json_text, plan)):
+        return False
+    minutes = 0
+    for b in plan:
+        span = _at(b['date'], b['end']) - _at(b['date'], b['start'])
+        if span != dt.timedelta(minutes=b['duration']): return False
+        minutes += int(span.total_seconds()//60)
+    busy = []
+    for b in plan: busy.append((b['owner'], _at(b['date'], b['start']), _at(b['date'], b['end'])))
+    for e in request['fixed_events']: busy.append((e['resource'], _at(e['event_date'], e['start_time']), _at(e['event_date'], e['end_time'])))
+    for i in range(len(busy)):
+        for j in range(i+1, len(busy)):
+            if busy[i][0] == busy[j][0] and busy[i][1] < busy[j][2] and busy[j][1] < busy[i][2]: return False
+    return (r['week_of'] == request['week_of'] and r['card_count'] == len(plan)
+            and r['scheduled_minutes'] == minutes
+            and minutes <= r['schedule_limit_minutes'] == request['capacity']['schedule_limit_minutes'])
+
+def schedule_render(a):
+    v = a['validated']
+    lines = ['Week of '+v['week_of']]
+    for b in v['blocks']:
+        lines.append(b['date']+' '+b['start']+'-'+b['end']+'  '+b['card_id']+' ('+b['owner']+')')
+    lines.append('Blocks: '+str(v['card_count']))
+    lines.append('Scheduled: '+str(v['scheduled_minutes'])+' of '+str(v['schedule_limit_minutes'])+' minutes')
+    return '\n'.join(lines)
+
+def check_schedule_report(a, r):
+    v = a['validated']
+    if not r.startswith('Week of '+v['week_of']): return False
+    if r.count('\n')+1 != len(v['blocks'])+3: return False
+    for b in v['blocks']:
+        if b['date']+' '+b['start']+'-'+b['end']+'  '+b['card_id'] not in r: return False
+    return ('Blocks: '+str(v['card_count']) in r
+            and 'Scheduled: '+str(v['scheduled_minutes'])+' of '+str(v['schedule_limit_minutes'])+' minutes' in r)
+
 @dataclass(frozen=True)
 class Capability:
     id: str; label: str; ports: dict; output: str; handler: object; verifier: object; proof: str
@@ -94,13 +214,20 @@ CAPS={c.id:c for c in [
  Capability('text.tokenize/v1','Tokenize text',{'text':'text.raw/v1'},'text.words/v1',tokenize,check_tokens,'Reconcile casefolded whitespace-delimited tokens'),
  Capability('words.frequency/v1','Calculate word frequencies',{'words':'text.words/v1'},'text.frequency/v1',frequency,check_frequency,'Independently count each unique token'),
  Capability('words.count/v1','Count words',{'words':'text.words/v1'},'text.count/v1',word_count,check_word_count,'Independent iteration count'),
+ Capability('schedule.check/v1','Verify proposed week plan',{'request':'schedule.request/v1','plan':'schedule.plan/v1'},'schedule.validated/v1',schedule_check,check_schedule,'Independently re-derive overlaps, durations and capacity for the proposed week'),
+ Capability('schedule.render/v1','Render verified week plan',{'validated':'schedule.validated/v1'},'schedule.report/v1',schedule_render,check_schedule_report,'Verify each rendered block line, block count and scheduled minutes'),
 ]}
 EXECUTOR='local:pure/v2'
 FIXTURE='category,amount_cents\nFood,1299\nTools,2500\nFood,701\nTools,-500\n'
+SCHED_REQUEST={'week_of':'2026-12-14','commitments':[{'id':'c1','planned_duration':90,'owner':'me'},{'id':'c2','planned_duration':60,'owner':'me'}],'fixed_events':[{'id':'standup','event_date':'2026-12-15','start_time':'12:00','end_time':'12:30','resource':'me'}],'capacity':{'schedule_limit_minutes':600},'links':[{'from_id':'c1','to_id':'c2','link_type':'requires'}],'card_states':{}}
+SCHED_PLAN=[{'card_id':'c1','date':'2026-12-15','start':'09:00','end':'10:30','duration':90,'owner':'me'},{'card_id':'c2','date':'2026-12-15','start':'13:00','end':'14:00','duration':60,'owner':'me'}]
+SCHED_IN={'request':SCHED_REQUEST,'plan':SCHED_PLAN}
+SCHED_OUT={'week_of':'2026-12-14','blocks':SCHED_PLAN,'scheduled_minutes':150,'schedule_limit_minutes':600,'card_count':2}
+SCHED_TEXT='Week of 2026-12-14\n2026-12-15 09:00-10:30  c1 (me)\n2026-12-15 13:00-14:00  c2 (me)\nBlocks: 2\nScheduled: 150 of 600 minutes'
 def fixtures():
     rows=[['Food',1299],['Tools',2500],['Food',701],['Tools',-500]]
     summary={'amount_cents_by_category':{'Food':2000,'Tools':2000},'row_count':4,'total_cents':4000}
-    return {'csv.normalize/v1':({'csv':FIXTURE},rows),'rows.summary/v1':({'rows':rows},summary),'rows.count/v1':({'rows':rows},4),'rows.net/v1':({'rows':rows},4000),'rows.categories/v1':({'rows':rows},['Food','Tools']),'summary.report/v1':({'summary':summary,'count':4},'Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents'),'text.tokenize/v1':({'text':'Alpha beta ALPHA'},['alpha','beta','alpha']),'words.frequency/v1':({'words':['alpha','beta','alpha']},{'alpha':2,'beta':1}),'words.count/v1':({'words':['alpha','beta','alpha']},3)}
+    return {'csv.normalize/v1':({'csv':FIXTURE},rows),'rows.summary/v1':({'rows':rows},summary),'rows.count/v1':({'rows':rows},4),'rows.net/v1':({'rows':rows},4000),'rows.categories/v1':({'rows':rows},['Food','Tools']),'summary.report/v1':({'summary':summary,'count':4},'Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents'),'text.tokenize/v1':({'text':'Alpha beta ALPHA'},['alpha','beta','alpha']),'words.frequency/v1':({'words':['alpha','beta','alpha']},{'alpha':2,'beta':1}),'words.count/v1':({'words':['alpha','beta','alpha']},3),'schedule.check/v1':(SCHED_IN,SCHED_OUT),'schedule.render/v1':({'validated':SCHED_OUT},SCHED_TEXT)}
 def install(c):
     """Explicit migration/registration; fail on existing conflicting contracts."""
     for filename in ('002_capabilities.sql','003_code_inventory.sql'):

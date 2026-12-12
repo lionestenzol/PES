@@ -16,8 +16,8 @@ class DevelopmentTests(unittest.TestCase):
  def count(self,t):return self.c.execute('SELECT count(*) FROM '+t).fetchone()[0]
  def test_clean(self):self.assertEqual(self.count('development_audits'),0);self.assertEqual(self.count('implementation_refs'),0)
  def test_audit(self):
-  a=self.audit();self.assertEqual(len(a['components']),69);self.assertEqual(len(a['findings']),9);self.assertTrue(all(f['status']=='mapping_gap' for f in a['findings']));self.assertGreater(a['symbol_count'],100);self.assertEqual(self.count('development_audits'),1)
- def test_scan_not_authorized(self):self.audit();self.assertEqual(self.count('capability_contracts'),11);self.assertEqual(self.count('runs'),0)
+  a=self.audit();self.assertEqual(len(a['components']),69);self.assertEqual(len(a['findings']),11);self.assertTrue(all(f['status']=='mapping_gap' for f in a['findings']));self.assertGreater(a['symbol_count'],100);self.assertEqual(self.count('development_audits'),1)
+ def test_scan_not_authorized(self):self.audit();self.assertEqual(self.count('capability_contracts'),13);self.assertEqual(self.count('runs'),0)
  def test_proposal_has_typed_ticket(self):
   p=self.proposal();self.assertEqual(p['review']['plan']['steps'][0]['operation'],'words.count/v1');self.assertEqual(p['review']['expected_result'],3);self.assertEqual(self.count('implementation_refs'),0)
  def test_unknown_capability(self):a=self.audit();self.assertRaises(cap.ContractError,d.propose,self.c,a['audit_id'],'unknown/v1')

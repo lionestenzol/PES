@@ -47,5 +47,5 @@ class WorkspaceTests(unittest.TestCase):
  def test_resources(self):
   f=Path(self.tmp.name)/'input.txt';f.write_text('one two');g=self.api('grant',kind='file',grant_id='source',locator=str(f),actor='tester');self.api('start',session='file',text='Count the words');self.api('attach',session='file',name='source',**g);self.queue(self.api('assess',session='file'));self.assertEqual(self.api('work')['receipt']['output'],{'result':2});self.api('revoke',**g['value'],reason='test');self.assertEqual(self.api('grants')[0]['revoked'],1)
  def test_health_catalog(self):
-  catalog=self.api('catalog');self.assertEqual(len(catalog),11);self.assertEqual(sum(x['available'] for x in catalog),9);a=self.api('health');self.assertEqual(a['integrity'],'ok');self.assertFalse(a['foreign_key_violations']);self.assertFalse(a['unmapped_storage']);self.assertEqual(len(a['coverage']),69)
+  catalog=self.api('catalog');self.assertEqual(len(catalog),13);self.assertEqual(sum(x['available'] for x in catalog),11);a=self.api('health');self.assertEqual(a['integrity'],'ok');self.assertFalse(a['foreign_key_violations']);self.assertFalse(a['unmapped_storage']);self.assertEqual(len(a['coverage']),69)
 if __name__=='__main__':unittest.main(verbosity=2)

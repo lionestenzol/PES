@@ -67,5 +67,5 @@ class IntakeTests(unittest.TestCase):
  def test_migration_preserves_existing_runs(self):
   p=nxt.discover(self.c,'old',{'source':{'type':'expense.csv/v1','value':cap.FIXTURE}},'expense.net/v1');receipt=nxt.Engine(self.c,'legacy').orchestrate(p);i.migrate(self.path);self.assertEqual(nxt.Engine(self.c,'legacy').show(),receipt);self.assertEqual(self.c.execute('pragma foreign_key_check').fetchall(),[])
  def test_clean_registry(self):
-  self.assertEqual(self.c.execute('select count(*) from components').fetchone()[0],69);self.assertEqual(len(nxt.inventory(self.c)),9);self.assertEqual(self.c.execute('select count(*) from intake_sessions').fetchone()[0],0);self.assertEqual(self.c.execute('pragma integrity_check').fetchone()[0],'ok')
+  self.assertEqual(self.c.execute('select count(*) from components').fetchone()[0],69);self.assertEqual(len(nxt.inventory(self.c)),11);self.assertEqual(self.c.execute('select count(*) from intake_sessions').fetchone()[0],0);self.assertEqual(self.c.execute('pragma integrity_check').fetchone()[0],'ok')
 if __name__=='__main__':unittest.main(verbosity=2)

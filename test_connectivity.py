@@ -20,7 +20,7 @@ class ConnectivityTests(unittest.TestCase):
     def grant(self,kind='file',url=None,max_bytes=1000):return con.grant(self.c,kind,'source',url or str(self.file),'test-operator',max_bytes)
     def plan(self,source,goal='text.frequency/v1'):return nxt.discover(self.c,'Analyze approved text',{'source':source},goal)
     def run_plan(self,p,run='case'):return nxt.Engine(self.c,run).orchestrate(p)
-    def test_no_grants_no_discovery(self):self.assertEqual(len(nxt.inventory(self.c)),9)
+    def test_no_grants_no_discovery(self):self.assertEqual(len(nxt.inventory(self.c)),11)
     def test_file_and_local_composition(self):
         r=self.run_plan(self.plan(self.grant()));self.assertEqual(r['output']['result'],{'alpha':2,'beta':1});self.assertEqual(r['run']['status'],'completed');self.assertEqual({a['executor_id'] for a in r['assignments']},{'external:file/v1',cap.EXECUTOR});self.assertEqual(r['connector_observations'][0]['status'],'observed');self.assertEqual(len(r['proof']),3)
     def test_http_and_local_composition(self):

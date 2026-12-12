@@ -12,7 +12,7 @@ class GenericRuntimeTests(unittest.TestCase):
     def run_plan(self,p,id='case'):return nxt.Engine(self.c,id).orchestrate(p)
     def assert_stopped(self,r):self.assertEqual(r['run']['status'],'failed');self.assertIsNone(r['output'])
     def test_registry_exists_before_runs(self):
-        self.assertEqual(len(nxt.inventory(self.c)),9);self.assertEqual(self.c.execute('select count(*) from runs').fetchone()[0],0)
+        self.assertEqual(len(nxt.inventory(self.c)),11);self.assertEqual(self.c.execute('select count(*) from runs').fetchone()[0],0)
         self.assertEqual(self.c.execute('select count(*) from components').fetchone()[0],69)
     def test_four_discovered_plans_same_engine(self):
         cases=[('expense.report/v1',None,'Food: 2000 cents\nTools: 2000 cents\nRows: 4\nNet: 4000 cents'),('expense.net/v1',None,4000),('expense.categories/v1',None,['Food','Tools']),('text.frequency/v1',{'input':{'type':'text.raw/v1','value':'a A b'}},{'a':2,'b':1})]
@@ -75,7 +75,7 @@ class GenericRuntimeTests(unittest.TestCase):
     def test_migration_preserves_legacy_run(self):
         import build
         old=self.db.with_name('old.db');c=build.create(old);build.seed(c);c.close();c=pes.connect(old);legacy=pes.Run(c,'legacy').run(pes.INTENT,cap.FIXTURE);c.close();nxt.migrate(old);nxt.migrate(old);c=pes.connect(old)
-        try:self.assertEqual(pes.Run(c,'legacy').show(),legacy);self.assertEqual(len(nxt.inventory(c)),9);self.assertEqual(c.execute('pragma foreign_key_check').fetchall(),[])
+        try:self.assertEqual(pes.Run(c,'legacy').show(),legacy);self.assertEqual(len(nxt.inventory(c)),11);self.assertEqual(c.execute('pragma foreign_key_check').fetchall(),[])
         finally:c.close()
     def test_code_index_never_imports_and_never_authorizes(self):
         import index_code
@@ -83,5 +83,5 @@ class GenericRuntimeTests(unittest.TestCase):
         (root/'bad.py').write_text('def broken(\n')
         r=index_code.scan(root);index_code.store(self.c,r)
         self.assertEqual(len(r['symbols']),1);self.assertEqual(r['symbols'][0]['qualified_name'],'compute');self.assertIn('abs',r['symbols'][0]['calls']);self.assertEqual(len(r['errors']),1)
-        self.assertEqual(self.c.execute('select count(*) from code_symbols').fetchone()[0],1);self.assertEqual(len(nxt.inventory(self.c)),9)
+        self.assertEqual(self.c.execute('select count(*) from code_symbols').fetchone()[0],1);self.assertEqual(len(nxt.inventory(self.c)),11)
 if __name__=='__main__':unittest.main(verbosity=2)
