@@ -44,7 +44,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from pes.database import get_db
-from pes.path_d.service import _snapshot, solve_week
+from pes.path_d.service import _blocks_time, _snapshot, solve_week
 
 #: Statuses whose blocks are worth exporting. INFEASIBLE and UNKNOWN carry no
 #: plan to prove, and exporting an empty plan as if it were an answer would
@@ -127,7 +127,15 @@ def build_request(snapshot, notes=None):
         missing = [k for k in EVENT_KEYS if not row.get(k)]
         if missing:
             raise BridgeError(f"fixed event {row.get('id')!r} is missing {', '.join(missing)}")
-        events.append({k: row[k] for k in EVENT_KEYS})
+        event = {k: row[k] for k in EVENT_KEYS}
+        # Carried separately from EVENT_KEYS because the check above treats a falsy
+        # value as absent, and "does not block time" is exactly the falsy case. PES V2
+        # wants a JSON boolean; September stores the SQLite integer 0 or 1. Sent only
+        # when the event does not block, so a request for a week of ordinary bookings
+        # is byte-for-byte the request this bridge built before the field existed.
+        if "blocks_time" in row and not _blocks_time(row):
+            event["blocks_time"] = False
+        events.append(event)
 
     links = []
     for row in snapshot["links"]:

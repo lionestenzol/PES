@@ -233,7 +233,8 @@ def init_db():
             event_date TEXT NOT NULL,
             start_time TEXT NOT NULL,
             end_time TEXT NOT NULL,
-            resource TEXT NOT NULL
+            resource TEXT NOT NULL,
+            blocks_time INTEGER NOT NULL DEFAULT 1
         );
 
         CREATE TABLE IF NOT EXISTS solver_runs (
@@ -302,6 +303,16 @@ def _migrate(conn):
     ):
         if name not in commitment_columns:
             conn.execute(f"ALTER TABLE commitments ADD COLUMN {name} {kind}")
+    fixed_event_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(fixed_events)")
+    }
+    if "blocks_time" not in fixed_event_columns:
+        # Whether the event claims its resource. An existing personal database holds
+        # events entered when every fixed event blocked time, so the default keeps
+        # their meaning and nothing silently stops defending its slot.
+        conn.execute(
+            "ALTER TABLE fixed_events ADD COLUMN blocks_time INTEGER NOT NULL DEFAULT 1"
+        )
     solver_columns = {
         row["name"] for row in conn.execute("PRAGMA table_info(solver_runs)")
     }

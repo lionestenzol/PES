@@ -42,10 +42,11 @@ def link(source, target, kind="blocks"):
     conn.commit(); conn.close()
 
 
-def fixed(event_id="MEET", start="12:00", end="12:30", resource="worker"):
+def fixed(event_id="MEET", start="12:00", end="12:30", resource="worker", blocks_time=1):
     conn = get_db()
-    conn.execute("INSERT INTO fixed_events VALUES (?,?,?,?,?,?)",
-                 (event_id, "Standup", WEEK, start, end, resource))
+    conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource,blocks_time)"
+                 " VALUES (?,?,?,?,?,?,?)",
+                 (event_id, "Standup", WEEK, start, end, resource, blocks_time))
     conn.commit(); conn.close()
 
 
@@ -211,7 +212,7 @@ def test_schema_already_forbids_the_rows_those_guards_catch():
     conn = get_db()
     for sql, args in [("UPDATE capacity SET schedule_limit=NULL WHERE week_of=?", (WEEK,)),
                       ("UPDATE commitments SET owner=NULL WHERE id='A'", ()),
-                      ("INSERT INTO fixed_events VALUES (?,?,?,?,?,?)", ("M", "S", WEEK, "12:00", "12:30", None))]:
+                      ("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource) VALUES (?,?,?,?,?,?)", ("M", "S", WEEK, "12:00", "12:30", None))]:
         with pytest.raises(database.sqlite3.IntegrityError):
             conn.execute(sql, args)
     conn.close()
@@ -263,3 +264,20 @@ def test_unscheduled_cards_are_named_in_the_notes_and_absent_from_the_plan():
     assert {b["card_id"] for b in export["plan"]} == {"HIGH"}
     assert any("unscheduled" in n for n in export["notes"])
     assert "LOW" in export["request"]["card_states"]
+
+
+def test_a_free_block_crosses_the_bridge_as_blocks_time_false():
+    """September stores SQLite 0/1; PES V2's type wants a JSON boolean."""
+    card("A", 60); fixed("WORK-1", "09:00", "11:00", blocks_time=0)
+    event = build_request(snapshot())["fixed_events"][0]
+    assert event["blocks_time"] is False
+    assert set(event) == set(EVENT_KEYS) | {"blocks_time"}
+
+
+def test_an_ordinary_booking_is_the_request_the_bridge_always_built():
+    """The field is sent only when it changes the meaning, so a week of real
+    bookings is byte-for-byte the request this bridge produced before it existed."""
+    card("A", 60); fixed("MEET", "12:00", "12:30")
+    event = build_request(snapshot())["fixed_events"][0]
+    assert "blocks_time" not in event
+    assert set(event) == set(EVENT_KEYS)

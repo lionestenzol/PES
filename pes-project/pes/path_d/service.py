@@ -23,6 +23,17 @@ WEIGHTS = {"scheduled": 10_000, "priority": 100, "risk": 25, "plan_change": 10}
 ELIGIBLE_STATES = {"Ready", "Scheduled"}
 
 
+def _blocks_time(event: dict[str, Any]) -> bool:
+    """Whether a fixed event claims its resource.
+
+    The calendar already says this: a block marked free is on the week to be seen,
+    not to be defended. PES obeys it rather than deciding for itself. The field is
+    optional and absent means the event claims, so a snapshot taken before the
+    distinction existed keeps the meaning it had.
+    """
+    return bool(event.get("blocks_time", 1))
+
+
 def _monday(value: str) -> dt.date:
     day = dt.date.fromisoformat(value)
     return day - dt.timedelta(days=day.weekday())
@@ -192,6 +203,11 @@ def solve_week(week: str, *, time_limit: float = 10.0, seed: int = 1,
                 objective.append(-change * WEIGHTS["plan_change"])
             vars_[card["id"]] = {"start": start, "end": end, "present": present, "duration": duration, "card": card}
         for event in snapshot["fixed_events"]:
+            # Only an event that blocks time claims its resource. A calendar block
+            # marked free is context, not a booking: the solver may place work across
+            # it. A snapshot without the field reads as blocking, so a database or a
+            # what-if written before the distinction existed behaves as it did then.
+            if not _blocks_time(event): continue
             start = _minute(monday, f"{event['event_date']}T{event['start_time']}")
             end = _minute(monday, f"{event['event_date']}T{event['end_time']}")
             resource_intervals.setdefault(event["resource"], []).append(model.NewFixedSizeIntervalVar(start, end-start, f"fixed_{event['id']}"))
@@ -304,12 +320,19 @@ def _validate_proposal(snapshot: dict[str, Any], output: dict[str, Any]) -> list
         except (KeyError,ValueError) as exc: errors.append(f"{card_id}: malformed proposed block: {exc}")
     if snapshot.get("capacity") and total > round(float(snapshot["capacity"]["schedule_limit"])*60): errors.append("proposal exceeds PES schedule limit")
     for event in snapshot["fixed_events"]:
+        if not _blocks_time(event): continue
         start=dt.datetime.fromisoformat(f"{event['event_date']}T{event['start_time']}"); end=dt.datetime.fromisoformat(f"{event['event_date']}T{event['end_time']}")
         intervals.setdefault(event["resource"],[]).append((start,end,f"fixed:{event['id']}"))
     for resource, values in intervals.items():
         values.sort()
-        for left,right in zip(values,values[1:]):
-            if left[1] > right[0]: errors.append(f"resource overlap for {resource}: {left[2]} and {right[2]}")
+        # Every overlapping pair, not only neighbouring ones. A long interval can run
+        # past the interval after it and collide with the one beyond, which a scan of
+        # neighbours alone never names. Sorted by start, nothing beginning at or after
+        # this interval's end can overlap it, so the inner scan stops there.
+        for i,(start,end,label) in enumerate(values):
+            for other_start,other_end,other in values[i+1:]:
+                if other_start >= end: break
+                errors.append(f"resource overlap for {resource}: {label} and {other}")
     by_id={b["card_id"]:b for b in blocks if b.get("card_id") in cards}
     for link in snapshot["links"]:
         source,target=link["from_id"],link["to_id"]

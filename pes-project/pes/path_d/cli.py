@@ -13,7 +13,7 @@ def add_parser(subparsers):
     q=actions.add_parser("reject"); q.add_argument("run_id")
     q=actions.add_parser("stop"); q.add_argument("run_id")
     actions.add_parser("runs")
-    q=actions.add_parser("fixed-add"); q.add_argument("id"); q.add_argument("--name",required=True); q.add_argument("--date",required=True); q.add_argument("--start",required=True); q.add_argument("--end",required=True); q.add_argument("--resource",required=True)
+    q=actions.add_parser("fixed-add"); q.add_argument("id"); q.add_argument("--name",required=True); q.add_argument("--date",required=True); q.add_argument("--start",required=True); q.add_argument("--end",required=True); q.add_argument("--resource",required=True); q.add_argument("--free",action="store_true",help="the event does not block time: shown on the week, but the solver may place work across it")
     q=actions.add_parser("fixed-remove"); q.add_argument("id")
     actions.add_parser("health")
 
@@ -37,7 +37,7 @@ def handle(args):
     elif action == "fixed-add":
         conn=get_db()
         try:
-            conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource) VALUES (?,?,?,?,?,?)",(args.id,args.name,args.date,args.start,args.end,args.resource)); conn.commit()
+            conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource,blocks_time) VALUES (?,?,?,?,?,?,?)",(args.id,args.name,args.date,args.start,args.end,args.resource,0 if args.free else 1)); conn.commit()
         finally: conn.close()
         print(f"Fixed event {args.id} added.")
     elif action == "fixed-remove":

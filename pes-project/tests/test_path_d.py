@@ -4,7 +4,15 @@ import pytest
 
 from pes import database
 from pes.database import get_db, init_db
-from pes.path_d.service import import_plan, reject_plan, show_run, solve_week, stop_solve
+from pes.path_d.service import (
+    _snapshot,
+    _validate_proposal,
+    import_plan,
+    reject_plan,
+    show_run,
+    solve_week,
+    stop_solve,
+)
 
 
 WEEK = "2026-08-03"
@@ -36,7 +44,7 @@ def link(source,target,kind="blocks"):
 
 def test_solver_keeps_dependency_order_and_fixed_event_no_overlap():
     card("A",60,90); card("B",60,80); link("A","B")
-    conn=get_db(); conn.execute("INSERT INTO fixed_events VALUES (?,?,?,?,?,?)",("MEET","Meeting","2026-08-03","09:00","10:00","worker")); conn.commit(); conn.close()
+    conn=get_db(); conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource) VALUES (?,?,?,?,?,?)",("MEET","Meeting","2026-08-03","09:00","10:00","worker")); conn.commit(); conn.close()
     result=solve_week(WEEK)
     assert result["status"] == "OPTIMAL" and result["hard_score"] == 0
     blocks={b["card_id"]:b for b in result["blocks"]}
@@ -153,3 +161,93 @@ def test_path_d_cli_registered():
     from pes.pes_cli import build_parser
     args=build_parser().parse_args(["path-d","solve","--week",WEEK])
     assert args.path_d_action == "solve"
+
+
+def fixed(event_id, start, end, *, blocks_time=1, resource="worker", date="2026-08-03"):
+    conn=get_db()
+    conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource,blocks_time)"
+                 " VALUES (?,?,?,?,?,?,?)",(event_id,event_id,date,start,end,resource,blocks_time))
+    conn.commit(); conn.close()
+
+
+def test_a_free_block_does_not_keep_the_solver_out():
+    """A calendar block marked free is context, not a booking.
+
+    Every working hour of every weekday is covered by a free block, so a solver
+    that treated every fixed event as a claim would have nowhere to put the card.
+    """
+    card("A",60,90)
+    for day in ("2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07"):
+        fixed("WORK-"+day,"09:00","17:00",blocks_time=0,date=day)
+    result=solve_week(WEEK)
+    assert result["status"] == "OPTIMAL" and result["hard_score"] == 0
+    assert len(result["blocks"]) == 1
+
+
+def test_a_booking_still_keeps_the_solver_out():
+    card("A",60,90)
+    fixed("STANDUP","09:00","16:00")
+    result=solve_week(WEEK)
+    assert result["status"] == "OPTIMAL" and result["hard_score"] == 0
+    block=result["blocks"][0]
+    assert not (block["date"]=="2026-08-03" and block["start"]<"16:00" and block["end"]>"09:00")
+
+
+def test_a_booking_inside_a_free_block_is_not_reported_as_a_conflict():
+    """The case a real calendar produces: a task sitting inside its work block."""
+    card("A",60,90)
+    fixed("WORK-1","09:00","11:00",blocks_time=0)
+    fixed("INTEL","09:25","09:55")
+    result=solve_week(WEEK)
+    assert [e for e in result["errors"] if "resource overlap" in e] == []
+    assert result["hard_score"] == 0
+
+
+def overlaps_named():
+    """The conflicts PES names when a proposal is reviewed against the live week."""
+    conn=get_db()
+    try: snapshot=_snapshot(conn,WEEK)
+    finally: conn.close()
+    return sorted(e for e in _validate_proposal(snapshot,{"blocks":[]}) if "resource overlap" in e)
+
+
+def test_two_bookings_inside_a_free_block_still_collide():
+    """Marked free is not a licence: the two real bookings are still named."""
+    fixed("EVENING","09:00","11:00",blocks_time=0)
+    fixed("CALL","09:10","09:40")
+    fixed("PICKUP","09:30","10:00")
+    assert overlaps_named() == ["resource overlap for worker: fixed:CALL and fixed:PICKUP"]
+
+
+def test_every_overlapping_pair_is_named_not_only_the_neighbours():
+    """A long booking can run past the one after it and collide with the one beyond."""
+    fixed("LONG","09:00","10:00")
+    fixed("SHORT","09:10","09:20")
+    fixed("AFTER","09:30","09:40")
+    assert overlaps_named() == ["resource overlap for worker: fixed:LONG and fixed:AFTER",
+                                "resource overlap for worker: fixed:LONG and fixed:SHORT"]
+
+
+def test_a_booking_inside_a_free_block_names_no_conflict_on_review():
+    fixed("WORK-1","09:00","11:00",blocks_time=0)
+    fixed("INTEL","09:25","09:55")
+    assert overlaps_named() == []
+
+
+def test_an_event_entered_before_the_column_existed_still_blocks_time():
+    """The migration must not quietly stop an existing event defending its slot."""
+    conn=get_db()
+    conn.execute("CREATE TABLE old_fixed AS SELECT id,name,event_date,start_time,end_time,resource FROM fixed_events")
+    conn.execute("DROP TABLE fixed_events")
+    conn.execute("ALTER TABLE old_fixed RENAME TO fixed_events")
+    conn.execute("INSERT INTO fixed_events(id,name,event_date,start_time,end_time,resource)"
+                 " VALUES ('MEET','Meeting','2026-08-03','09:00','16:00','worker')")
+    conn.commit(); conn.close()
+    init_db()
+    conn=get_db()
+    row=conn.execute("SELECT blocks_time FROM fixed_events WHERE id='MEET'").fetchone()
+    conn.close()
+    assert row["blocks_time"] == 1
+    card("A",60,90)
+    block=solve_week(WEEK)["blocks"][0]
+    assert not (block["date"]=="2026-08-03" and block["start"]<"16:00" and block["end"]>"09:00")
