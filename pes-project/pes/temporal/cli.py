@@ -2,13 +2,7 @@ import argparse
 import asyncio
 import json
 
-from pes.temporal.client import (
-    ensure_review_schedules, health, query_card, send_command, start_commitment,
-)
 from pes.temporal.models import CommitmentState
-from pes.temporal.rebuild import rebuild_commitment_projections
-from pes.temporal.backup import backup_runtime
-from pes.temporal.evidence import nine_questions
 
 
 def add_parser(subparsers) -> None:
@@ -56,6 +50,28 @@ def add_parser(subparsers) -> None:
 
 
 async def _run(args) -> None:
+    # Path B is the only path that needs the Temporal SDK, so it is imported
+    # here and not at module scope. While these lived at the top of the file,
+    # `pes_cli` pulled temporalio in just by being imported, which made a
+    # missing or broken Temporal install fatal for every other path: even
+    # `pes --help` and `pes card list` died on an ImportError for a dependency
+    # they never use. One path's optional dependency must not be able to take
+    # the other four down. The parser is still built without it, so
+    # `pes path-b --help` works on a machine with no SDK at all; only actually
+    # running a path-b command needs it.
+    try:
+        from pes.temporal.backup import backup_runtime
+        from pes.temporal.client import (
+            ensure_review_schedules, health, query_card, send_command, start_commitment,
+        )
+        from pes.temporal.evidence import nine_questions
+        from pes.temporal.rebuild import rebuild_commitment_projections
+    except ImportError as exc:
+        raise ImportError(
+            f"path-b needs the Temporal SDK, which is not importable here: {exc}. "
+            "Install it with: python -m pip install -e ."
+        ) from exc
+
     if args.path_b_action == "start":
         state = CommitmentState(
             card_id=args.id,
