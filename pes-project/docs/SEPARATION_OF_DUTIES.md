@@ -61,18 +61,33 @@ proof is lost.
 
 ## Which paths enforce it
 
-| Path | Enforced | Why |
-| --- | --- | --- |
-| A (CLI) | yes | `pes verify` calls `move_card` |
-| D (OR-Tools) | yes | imports go through `move_card` |
-| E (HTTP) | yes | `path_e/core.py` forwards move facts to `move_card`, so an API client may send `verified_by` in the move body |
-| B (Temporal) | **no** | `temporal/workflow.py` keeps its own transition table and sets `Verified` directly |
-| C (Camunda) | **no** | `camunda/services.py` projects state itself and imports only `guard_ready` |
+| Path | Can reach Verified | Gate applies | Evidence |
+| --- | --- | --- | --- |
+| A (CLI) | yes, through `move_card` | **enforced** | `pes/commands/verify.py:44` |
+| E (HTTP) | yes, through `move_card` | **enforced** | `pes/path_e/core.py:174` forwards move facts, so an API client may send `verified_by` in the move body |
+| D (OR-Tools) | **no** | not applicable | `pes/path_d/service.py:349` and `:359` are its only state writes, and they set `Scheduled` and `Ready` |
+| B (Temporal) | yes, its own state machine | **not enforced** | `pes/temporal/workflow.py:251` sets `Verified` directly; `:276` is its own `_ready_guard` |
+| C (Camunda) | yes, its own projection | **not enforced** | `pes/camunda/services.py:355` writes state through a dynamic UPDATE; it imports only `guard_ready` (`:12`) |
 
-Paths B and C each run their own state machine, so the gate does not reach
-them. Proof rows they write leave `verified_by` NULL, which reads as "verifier
-unknown" rather than as independent review. Closing those two would mean
-teaching each of those state machines the same rule, and is not done here.
+Only `pes/commands/*` and `pes/path_e/core.py` call `move_card`, which is the
+door the gate sits behind. Path D never writes `Verified` at all, so the rule
+is not bypassed there, it simply has nothing to act on.
+
+Paths B and C do reach `Verified` through their own state machines, so the gate
+does not see them. Proof rows they write leave `verified_by` NULL, which reads
+as "verifier unknown" rather than as independent review. Closing those two
+would mean teaching each of those state machines the same rule, and is not done
+here.
+
+## A related risk this exposed
+
+The weekly schedule limit is enforced in three independent places, one per
+path family: `pes/engine/constraint_engine.py:47`, `pes/camunda/services.py:260`
+and `pes/path_d/service.py:199`/`:305`. They do not agree on arithmetic -- the
+first compares float hours, the others compare integer minutes -- so a limit
+that is not a whole number of minutes can be read differently depending on
+which path is asked. That is the same class of drift as the high-stakes
+threshold being written out three times, and it is not addressed here.
 
 ## Tests
 
