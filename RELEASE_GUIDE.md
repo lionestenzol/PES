@@ -24,6 +24,16 @@ Open http://127.0.0.1:8081 on the same device. Enter the printed token. Stop the
 ## Schedule a week from Path D
 Path D, in the separate September PES project, solves a week with CP-SAT. This runtime neither solves nor imports it. The contract is two JSON documents, validated here as `schedule.request/v1` and `schedule.plan/v1`. A CP-SAT solve is not reproducible across solver versions, thread counts and time limits, so the search is never re-run: feasibility is re-derived from the plan with an independent overlap scan and independent minute arithmetic, and that re-derivation is the proof. The solver proposes; this ledger proves.
 
+A fixed event claims its resource only if it blocks time. Each event in the request may
+carry `blocks_time`; absent, it claims, so a request written before the field existed means
+what it always meant. A calendar block marked free — a work block, an evening, a walk — is on
+the week to be seen, not to be defended: it reports no conflict and absorbs none, and the
+solver may place work across it. Marked free is not a licence, so two real bookings inside a
+free block still collide with each other. September reads this from the calendar rather than
+deciding for itself: `fixed_events.blocks_time` defaults to 1, `path-d fixed-add --free`
+stores 0, and the bridge sends the field only when an event does not block, so a week of
+ordinary bookings is the request it always built.
+
 Export the week on the Path D side, with `PES_DB_PATH` naming its database:
 ```sh
 PES_DB_PATH=path/to/pathd.db python -m pes.path_d.pes_v2_bridge 2026-08-03 --out handoff
@@ -48,7 +58,7 @@ A proposal that breaks a rule produces no output. The run is recorded as `failed
 
 ## CLI
 `python pes_release.py --db workspace.db catalog` lists available operations.
-`schedule.check/v1` and `schedule.render/v1` verify and render a proposed week. `schedule.check/v1` takes a `schedule.request/v1` snapshot (integer minutes) and a `schedule.plan/v1` block list, and either returns a `schedule.validated/v1` result or rejects the plan with the reasons it failed: duplicate or unknown cards, wrong durations, work outside the week or working hours, a start before a card's earliest start, an end past a hard limit, a resource double-booked against another block or a fixed event, a dependency scheduled out of order or unmet, excluded cards both placed, and the total exceeding the schedule limit. Its verifier re-derives the overlaps and the arithmetic independently. Neither operation solves anything; the solver runs outside PES and its proposal is what gets proved. Both take two sources, so intake needs them named explicitly: `{"action":"assess","session":"...","goal":"schedule.report/v1","sources":["request","plan"]}`.
+`schedule.check/v1` and `schedule.render/v1` verify and render a proposed week. `schedule.check/v1` takes a `schedule.request/v1` snapshot (integer minutes) and a `schedule.plan/v1` block list, and either returns a `schedule.validated/v1` result or rejects the plan with the reasons it failed: duplicate or unknown cards, wrong durations, work outside the week or working hours, a start before a card's earliest start, an end past a hard limit, a resource double-booked against another block or a fixed event that blocks time, a dependency scheduled out of order or unmet, excluded cards both placed, and the total exceeding the schedule limit. Its verifier re-derives the overlaps and the arithmetic independently. Neither operation solves anything; the solver runs outside PES and its proposal is what gets proved. Both take two sources, so intake needs them named explicitly: `{"action":"assess","session":"...","goal":"schedule.report/v1","sources":["request","plan"]}`.
 
 `python pes_release.py --db workspace.db reconcile` recomputes every run that carries an approved plan and compares the result against what is stored.
 

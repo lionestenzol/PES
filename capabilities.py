@@ -20,7 +20,7 @@ TYPES = {
  'text.words/v1': ('Casefolded whitespace-delimited tokens',{'type':'array','items':S}),
  'text.frequency/v1': ('Token frequencies',{'type':'object','additionalProperties':{'type':'integer','minimum':1}}),
  'text.count/v1': ('Number of tokens',{'type':'integer','minimum':0}),
- 'schedule.request/v1': ('Week scheduling snapshot, integer minutes',{'type':'object','properties':{'week_of':S,'commitments':{'type':'array','items':{'type':'object','properties':{'id':S,'planned_duration':{'type':'integer','minimum':1},'owner':S,'earliest_start':S,'latest_end':S,'deadline':S},'required':['id','planned_duration','owner'],'additionalProperties':False}},'fixed_events':{'type':'array','items':{'type':'object','properties':{'id':S,'event_date':S,'start_time':S,'end_time':S,'resource':S},'required':['id','event_date','start_time','end_time','resource'],'additionalProperties':False}},'capacity':{'type':'object','properties':{'schedule_limit_minutes':{'type':'integer','minimum':0}},'required':['schedule_limit_minutes'],'additionalProperties':False},'links':{'type':'array','items':{'type':'object','properties':{'from_id':S,'to_id':S,'link_type':S},'required':['from_id','to_id','link_type'],'additionalProperties':False}},'card_states':{'type':'object','additionalProperties':S}},'required':['week_of','commitments','fixed_events','capacity','links','card_states'],'additionalProperties':False}),
+ 'schedule.request/v1': ('Week scheduling snapshot, integer minutes',{'type':'object','properties':{'week_of':S,'commitments':{'type':'array','items':{'type':'object','properties':{'id':S,'planned_duration':{'type':'integer','minimum':1},'owner':S,'earliest_start':S,'latest_end':S,'deadline':S},'required':['id','planned_duration','owner'],'additionalProperties':False}},'fixed_events':{'type':'array','items':{'type':'object','properties':{'id':S,'event_date':S,'start_time':S,'end_time':S,'resource':S,'blocks_time':{'type':'boolean'}},'required':['id','event_date','start_time','end_time','resource'],'additionalProperties':False}},'capacity':{'type':'object','properties':{'schedule_limit_minutes':{'type':'integer','minimum':0}},'required':['schedule_limit_minutes'],'additionalProperties':False},'links':{'type':'array','items':{'type':'object','properties':{'from_id':S,'to_id':S,'link_type':S},'required':['from_id','to_id','link_type'],'additionalProperties':False}},'card_states':{'type':'object','additionalProperties':S}},'required':['week_of','commitments','fixed_events','capacity','links','card_states'],'additionalProperties':False}),
  'schedule.plan/v1': ('Proposed week blocks awaiting verification',{'type':'array','items':{'type':'object','properties':{'card_id':S,'date':S,'start':S,'end':S,'duration':{'type':'integer','minimum':1},'owner':S},'required':['card_id','date','start','end','duration','owner'],'additionalProperties':False}}),
  'schedule.validated/v1': ('Week plan proved feasible against its snapshot',{'type':'object','properties':{'week_of':S,'blocks':{'type':'array','items':{'type':'object','properties':{'card_id':S,'date':S,'start':S,'end':S,'duration':{'type':'integer','minimum':1},'owner':S},'required':['card_id','date','start','end','duration','owner'],'additionalProperties':False}},'scheduled_minutes':{'type':'integer','minimum':0},'schedule_limit_minutes':{'type':'integer','minimum':0},'card_count':{'type':'integer','minimum':0}},'required':['week_of','blocks','scheduled_minutes','schedule_limit_minutes','card_count'],'additionalProperties':False}),
  'schedule.report/v1': ('Rendered week plan in text',S),
@@ -126,6 +126,12 @@ def schedule_errors(request, plan):
     if total > request['capacity']['schedule_limit_minutes']:
         errors.append('proposal exceeds PES schedule limit')
     for event in request['fixed_events']:
+        # A fixed event claims its resource only if it blocks time. A calendar block
+        # marked free is on the week to be seen, not to be defended: it reports no
+        # conflict and absorbs none. The field is optional and absent reads as
+        # claiming, so a request written before the distinction existed still means
+        # exactly what it meant then and re-derives to the same answer.
+        if not event.get('blocks_time', True): continue
         intervals.setdefault(event['resource'], []).append(
             (_at(event['event_date'], event['start_time']), _at(event['event_date'], event['end_time']), 'fixed:'+event['id']))
     for resource, values in intervals.items():
@@ -173,7 +179,9 @@ def check_schedule(a, r):
         minutes += int(span.total_seconds()//60)
     busy = []
     for b in plan: busy.append((b['owner'], _at(b['date'], b['start']), _at(b['date'], b['end'])))
-    for e in request['fixed_events']: busy.append((e['resource'], _at(e['event_date'], e['start_time']), _at(e['event_date'], e['end_time'])))
+    for e in request['fixed_events']:
+        # Same rule, independently applied: a non-blocking event is not a claim.
+        if e.get('blocks_time', True): busy.append((e['resource'], _at(e['event_date'], e['start_time']), _at(e['event_date'], e['end_time'])))
     for i in range(len(busy)):
         for j in range(i+1, len(busy)):
             if busy[i][0] == busy[j][0] and busy[i][1] < busy[j][2] and busy[j][1] < busy[i][2]: return False

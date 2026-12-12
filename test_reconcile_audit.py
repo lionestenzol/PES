@@ -308,3 +308,76 @@ class ConflictListTests(unittest.TestCase):
      first,second=sorted(((s1,e1,x['id']),(s2,e2,y['id'])))
      want.add('resource overlap for kevin: fixed:%s and fixed:%s'%(first[2],second[2]))
    self.assertEqual(got,want,'trial %d: %s'%(trial,events))
+
+
+class FreeBusyTests(unittest.TestCase):
+ """A fixed event claims its resource only when it blocks time.
+
+ The calendar already distinguishes a booking from a block kept free. PES reads
+ that distinction instead of treating every event as a hard claim, which is what
+ made a task inside a work block read as a conflict with it.
+ """
+ def week(self,events,plan_capacity=600):
+  return {'week_of':'2026-12-14','commitments':[{'id':'c1','planned_duration':30,'owner':'kevin'}],
+          'fixed_events':events,'capacity':{'schedule_limit_minutes':plan_capacity},
+          'links':[],'card_states':{}}
+ def ev(self,eid,start,end,blocks=None,resource='kevin'):
+  e={'id':eid,'event_date':'2026-12-14','start_time':start,'end_time':end,'resource':resource}
+  if blocks is not None: e['blocks_time']=blocks
+  return e
+ def overlaps(self,events,plan=()):
+  return [e for e in cap.schedule_errors(self.week(events),list(plan)) if 'resource overlap' in e]
+ def block(self,start,end):
+  return {'card_id':'c1','date':'2026-12-14','start':start,'end':end,'duration':30,'owner':'kevin'}
+
+ def test_two_blocking_events_on_one_resource_collide(self):
+  self.assertEqual(self.overlaps([self.ev('task','09:00:00','09:30:00',True),
+                                  self.ev('meeting','09:10:00','09:40:00',True)]),
+                   ['resource overlap for kevin: fixed:task and fixed:meeting'])
+ def test_a_blocking_task_inside_a_free_block_is_not_a_conflict(self):
+  # The real case: a 30-minute task sitting inside a work block the calendar
+  # marks free. The block is there to be seen, not to be defended.
+  self.assertEqual(self.overlaps([self.ev('work-1','08:25:00','09:55:00',False),
+                                  self.ev('competitor-intel','08:25:00','08:55:00',True)]),[])
+ def test_two_free_blocks_over_each_other_are_not_a_conflict(self):
+  self.assertEqual(self.overlaps([self.ev('prep','19:10:00','19:25:00',False),
+                                  self.ev('rest','19:10:00','19:45:00',False)]),[])
+ def test_a_free_block_does_not_shield_two_bookings_inside_it(self):
+  """Non-blocking is not a licence: the two real bookings still collide."""
+  self.assertEqual(self.overlaps([self.ev('evening','19:00:00','21:00:00',False),
+                                  self.ev('call','19:10:00','19:40:00',True),
+                                  self.ev('pickup','19:30:00','20:00:00',True)]),
+                   ['resource overlap for kevin: fixed:call and fixed:pickup'])
+ def test_an_event_with_no_field_claims_exactly_as_before(self):
+  """The field is optional, so every request written before it means what it did."""
+  pair=lambda b:[self.ev('task','09:00:00','09:30:00',b),self.ev('meeting','09:10:00','09:40:00',b)]
+  self.assertEqual(self.overlaps(pair(None)),self.overlaps(pair(True)))
+  self.assertEqual(len(self.overlaps(pair(None))),1)
+ def test_a_free_event_on_another_resource_changes_nothing(self):
+  self.assertEqual(self.overlaps([self.ev('mine','09:00:00','09:30:00',True),
+                                  self.ev('theirs','09:00:00','09:30:00',False,'sam')]),[])
+
+ def test_a_planned_block_may_sit_across_a_free_event(self):
+  """A placed commitment always claims; a free fixed event never does."""
+  self.assertEqual(self.overlaps([self.ev('work-1','09:00:00','11:00:00',False)],
+                                 [self.block('09:00:00','09:30:00')]),[])
+ def test_a_planned_block_may_not_sit_across_a_booking(self):
+  self.assertEqual(self.overlaps([self.ev('standup','09:00:00','11:00:00',True)],
+                                 [self.block('09:00:00','09:30:00')]),
+                   ['resource overlap for kevin: c1 and fixed:standup'])
+
+ def test_the_verifier_reaches_the_same_answer_by_its_own_route(self):
+  """check_schedule re-derives the week; it must agree about what claims time."""
+  plan=[self.block('09:00:00','09:30:00')]
+  free=self.week([self.ev('work-1','09:00:00','11:00:00',False)])
+  busy=self.week([self.ev('standup','09:00:00','11:00:00',True)])
+  report={'week_of':'2026-12-14','blocks':plan,'card_count':1,'scheduled_minutes':30,
+          'schedule_limit_minutes':600}
+  self.assertTrue(cap.check_schedule({'plan':plan,'request':free},report))
+  self.assertFalse(cap.check_schedule({'plan':plan,'request':busy},report))
+
+ def test_the_request_type_takes_a_boolean_and_refuses_anything_else(self):
+  cap.validate(self.week([self.ev('a','09:00:00','09:30:00',False)]),cap.TYPES['schedule.request/v1'][1])
+  cap.validate(self.week([self.ev('a','09:00:00','09:30:00')]),cap.TYPES['schedule.request/v1'][1])
+  with self.assertRaises(Exception):
+   cap.validate(self.week([self.ev('a','09:00:00','09:30:00','free')]),cap.TYPES['schedule.request/v1'][1])

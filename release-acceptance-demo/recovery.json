@@ -3,7 +3,7 @@
     {
       "artifact_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:input:x",
       "content": 21,
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "locator": null,
       "media_type": "application/json",
       "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443"
@@ -11,7 +11,7 @@
     {
       "artifact_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-artifact:result",
       "content": 42,
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "locator": null,
       "media_type": "application/json",
       "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
@@ -19,10 +19,10 @@
   ],
   "assignments": [
     {
-      "assigned_at": "2026-12-12 17:25:49",
+      "assigned_at": "2026-12-12 18:00:04",
       "assignment_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1:assignment",
       "executor_id": "local:pure/v2",
-      "received_at": "2026-12-12 17:25:49",
+      "received_at": "2026-12-12 18:00:04",
       "status": "finished",
       "ticket_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1"
     }
@@ -33,9 +33,9 @@
       "attempt_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:attempt:s1",
       "attempt_no": 1,
       "error_code": null,
-      "finished_at": "2026-12-12 17:25:49",
+      "finished_at": "2026-12-12 18:00:04",
       "result": 42,
-      "started_at": "2026-12-12 17:25:49",
+      "started_at": "2026-12-12 18:00:04",
       "status": "succeeded",
       "stderr": null,
       "stdout": null,
@@ -44,9 +44,9 @@
   ],
   "capability_ports": [
     {
-      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
+      "operation_id": "candidate:ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380",
       "port_name": "x",
-      "type_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
+      "type_id": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:input:x"
     }
   ],
   "comparisons": [
@@ -63,14 +63,14 @@
   "connector_observations": [],
   "context": [
     {
-      "captured_at": "2026-12-12 17:25:49",
+      "captured_at": "2026-12-12 18:00:04",
       "context_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:ctx:x",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:resource:x",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run",
       "snapshot": {
         "authorization": "supplied for run",
         "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
-        "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
+        "type": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:input:x"
       }
     }
   ],
@@ -80,13 +80,13 @@
     {
       "actor_ref": "pes-local/v2",
       "data": {
-        "fingerprint": "77e884411c84a4a1e35885c442d917889a8e4d9eacedafa62c758e3de164be3f",
+        "fingerprint": "2227a520561403accacb7d209f7fd6777fc5e175f6697b7fd4cc401dcebbc5b2",
         "workflow": "capability-plan/v1"
       },
       "event_id": 61,
       "event_type": "intake_received",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -99,7 +99,7 @@
       "event_id": 62,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -108,12 +108,12 @@
         "case_id": "recovery-624c32019ec339d1c37690ec1bf98b2a",
         "failure_id": "intake04-3:failure",
         "parent_run_id": "intake04-3",
-        "review_sha256": "fda4a486e929a31ea148a81ec47f58ef15d3ebae16854f70ea9d41a49ac4116c"
+        "review_sha256": "8d87bbc6f66fc5f99f33e764c416d4e4e6a1ddc76d4737bd393bd8c8201f0c3e"
       },
       "event_id": 63,
       "event_type": "recovery_reentry",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -126,7 +126,7 @@
       "event_id": 64,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -139,7 +139,7 @@
       "event_id": 65,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -152,7 +152,7 @@
       "event_id": 66,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -165,7 +165,7 @@
       "event_id": 67,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -178,7 +178,7 @@
       "event_id": 68,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -191,7 +191,7 @@
       "event_id": 69,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -204,7 +204,7 @@
       "event_id": 70,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -217,7 +217,7 @@
       "event_id": 71,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -230,7 +230,7 @@
       "event_id": 72,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -243,7 +243,7 @@
       "event_id": 73,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -256,7 +256,7 @@
       "event_id": 74,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -269,7 +269,7 @@
       "event_id": 75,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -282,7 +282,7 @@
       "event_id": 76,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -295,7 +295,7 @@
       "event_id": 77,
       "event_type": "state_transition",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -306,7 +306,7 @@
       "event_id": 78,
       "event_type": "accepted_output",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -317,7 +317,7 @@
       "event_id": 79,
       "event_type": "output_resource_available",
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-resource:result",
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -330,7 +330,7 @@
       "event_id": 80,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -343,7 +343,7 @@
       "event_id": 81,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -356,7 +356,7 @@
       "event_id": 82,
       "event_type": "state_transition",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
@@ -368,7 +368,7 @@
       "event_id": 83,
       "event_type": "recovery_resolved",
       "object_id": null,
-      "occurred_at": "2026-12-12 17:25:49",
+      "occurred_at": "2026-12-12 18:00:04",
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     }
   ],
@@ -376,7 +376,7 @@
     {
       "artifact_id": null,
       "attempt_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:attempt:s1",
-      "captured_at": "2026-12-12 17:25:49",
+      "captured_at": "2026-12-12 18:00:04",
       "evidence_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:evidence:s1",
       "kind": "operation_result",
       "payload": 42
@@ -492,7 +492,7 @@
   "intake": [
     {
       "content": "Double 10000000000",
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "message_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:message",
       "ordinal": 1,
       "role": "human",
@@ -518,7 +518,7 @@
       "fact_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:fact:x",
       "observed_at": null,
       "predicate": "sha256",
-      "recorded_at": "2026-12-12 17:25:49",
+      "recorded_at": "2026-12-12 18:00:04",
       "source_ref": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:input:x",
       "subject_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:resource:x",
       "supersedes_id": null,
@@ -529,7 +529,7 @@
       "fact_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:asserted:x",
       "observed_at": null,
       "predicate": "supplied_value",
-      "recorded_at": "2026-12-12 17:25:49",
+      "recorded_at": "2026-12-12 18:00:04",
       "source_ref": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:message",
       "subject_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:resource:x",
       "supersedes_id": null,
@@ -540,7 +540,7 @@
       "fact_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-fact:result",
       "observed_at": null,
       "predicate": "accepted_output",
-      "recorded_at": "2026-12-12 17:25:49",
+      "recorded_at": "2026-12-12 18:00:04",
       "source_ref": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
       "subject_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-resource:result",
       "supersedes_id": null,
@@ -583,7 +583,7 @@
   ],
   "objects": [
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "x supplied value",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:asserted:x",
@@ -591,7 +591,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "double",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:attempt:s1",
@@ -599,7 +599,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "End",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:end",
@@ -607,7 +607,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Observed typed output",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:evidence:s1",
@@ -615,7 +615,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "x fingerprint",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:fact:x",
@@ -623,7 +623,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "x",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:input:x",
@@ -631,7 +631,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Double 10000000000",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:intent",
@@ -639,7 +639,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Input x",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:inventory-input:x",
@@ -647,7 +647,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Output result",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:inventory-output:result",
@@ -655,7 +655,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "double",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:n:s1",
@@ -663,7 +663,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "result",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-artifact:result",
@@ -671,7 +671,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Accepted output result",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-fact:result",
@@ -679,7 +679,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "result",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-resource:result",
@@ -687,7 +687,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Double 10000000000",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:plan",
@@ -695,7 +695,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Dependency DAG projection",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:process",
@@ -703,7 +703,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "x",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:resource:x",
@@ -711,7 +711,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Start",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:start",
@@ -719,7 +719,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "double",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1",
@@ -727,7 +727,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "double",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:w:s1",
@@ -735,7 +735,7 @@
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run"
     },
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "label": "Double 10000000000",
       "location": null,
       "object_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:work",
@@ -747,7 +747,7 @@
     {
       "deterministic": 1,
       "handler_ref": "local:handler",
-      "implementation_sha256": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
+      "implementation_sha256": "486bc194e07a08c16c73dff687a2845d21c198b701169f0d514f54bd1d6b858e",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -761,11 +761,11 @@
         "type": "object"
       },
       "name": "double",
-      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
+      "operation_id": "candidate:ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380",
       "output_schema": {
         "type": "integer"
       },
-      "output_type_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:output",
+      "output_type_id": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:output",
       "validator_ref": "verifier",
       "verification_status": "verified",
       "version_no": 1
@@ -807,7 +807,7 @@
     {
       "attempt_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:attempt:s1",
       "check_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:t:s1:check",
-      "checked_at": "2026-12-12 17:25:49",
+      "checked_at": "2026-12-12 18:00:04",
       "details": {
         "accepted": true,
         "error": null
@@ -832,12 +832,12 @@
   ],
   "proposal": [
     {
-      "fingerprint": "77e884411c84a4a1e35885c442d917889a8e4d9eacedafa62c758e3de164be3f",
+      "fingerprint": "2227a520561403accacb7d209f7fd6777fc5e175f6697b7fd4cc401dcebbc5b2",
       "proposal": {
         "format": "pes/plan/v1",
         "inputs": {
           "x": {
-            "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x",
+            "type": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:input:x",
             "value": 21
           }
         },
@@ -855,7 +855,7 @@
               }
             },
             "id": "s1",
-            "operation": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7"
+            "operation": "candidate:ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380"
           }
         ]
       },
@@ -864,10 +864,10 @@
   ],
   "recovery": {
     "approval": {
-      "approved_at": "2026-12-12 17:25:49",
+      "approved_at": "2026-12-12 18:00:04",
       "approved_by": "fixture operator",
       "case_id": "recovery-624c32019ec339d1c37690ec1bf98b2a",
-      "review_sha256": "fda4a486e929a31ea148a81ec47f58ef15d3ebae16854f70ea9d41a49ac4116c"
+      "review_sha256": "8d87bbc6f66fc5f99f33e764c416d4e4e6a1ddc76d4737bd393bd8c8201f0c3e"
     },
     "case_id": "recovery-624c32019ec339d1c37690ec1bf98b2a",
     "depth": 1,
@@ -899,26 +899,26 @@
       "case_id": "recovery-624c32019ec339d1c37690ec1bf98b2a",
       "child_run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run",
       "outcome": "completed",
-      "recorded_at": "2026-12-12 17:25:49",
+      "recorded_at": "2026-12-12 18:00:04",
       "resolution_id": "recovery-624c32019ec339d1c37690ec1bf98b2a:resolution"
     },
-    "parent_receipt_sha256": "fc3747a320a078a0291ac902f3438ecbd17c53f82cb9e0d5690631db3260df6b",
+    "parent_receipt_sha256": "942b992b34ad0e576938e54732354f7f4888a6d3391f21ce1ea429a928139b2e",
     "parent_run_id": "intake04-3",
     "policy": "candidate-input-repair/v1",
-    "review_sha256": "fda4a486e929a31ea148a81ec47f58ef15d3ebae16854f70ea9d41a49ac4116c",
+    "review_sha256": "8d87bbc6f66fc5f99f33e764c416d4e4e6a1ddc76d4737bd393bd8c8201f0c3e",
     "root_run_id": "intake04-3"
   },
   "registered_capabilities": [
     {
       "approved_by": "fixture operator",
-      "candidate_id": "ingest:9b19371f07f536e6bb57ae7567f9cd12816c48d4b451bf1c68d5fb10cd2ae93c",
+      "candidate_id": "ingest:547d97d6b8fb6e4b8d1857f7405f628f295f4f68c9e5bfae79d71816e7453e50",
       "evidence_json": "{\"cases\":[{\"actual\":4,\"expected\":4,\"inputs\":{\"x\":2},\"pass\":true},{\"actual\":-6,\"expected\":-6,\"inputs\":{\"x\":-3},\"pass\":true}],\"execution_authorized\":false,\"expression\":[\"Mult\",[\"input\",\"x\"],[\"literal\",2]],\"invalid_input_rejected\":true,\"profile\":\"pure-integer-expression/v1\",\"spec\":{\"approved_by\":\"fixture operator\",\"cases\":[{\"expected\":4,\"inputs\":{\"x\":2}},{\"expected\":-6,\"inputs\":{\"x\":-3}}],\"inputs\":{\"x\":{\"type\":\"integer\"}},\"output\":{\"type\":\"integer\"},\"permission\":\"verification_only\"}}",
-      "fingerprint": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
+      "fingerprint": "486bc194e07a08c16c73dff687a2845d21c198b701169f0d514f54bd1d6b858e",
       "implementation_sha256": "b7087e6a7a97bb83be37d5d7395f7ffed2221944d39adbb75d18a342872322fd",
-      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
+      "operation_id": "candidate:ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380",
       "profile": "pure-integer-expression/v1",
       "status": "passed",
-      "verification_id": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7"
+      "verification_id": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380"
     }
   ],
   "requirements": [
@@ -948,7 +948,7 @@
       "status": "confirmed",
       "value": {
         "sha256": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
-        "type": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x"
+        "type": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:input:x"
       }
     }
   ],
@@ -960,14 +960,14 @@
       "checked_at": null,
       "credential_ref": null,
       "locator": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:input:x",
-      "purpose": "ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7:input:x",
+      "purpose": "ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380:input:x",
       "resource_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:resource:x",
       "resource_type": "data"
     },
     {
       "authorization": "authorized",
       "availability": "available",
-      "checked_at": "2026-12-12 17:25:49",
+      "checked_at": "2026-12-12 18:00:04",
       "credential_ref": null,
       "locator": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:output-artifact:result",
       "purpose": "Declared output",
@@ -998,8 +998,8 @@
     }
   ],
   "run": {
-    "created_at": "2026-12-12 17:25:49",
-    "finished_at": "2026-12-12 17:25:49",
+    "created_at": "2026-12-12 18:00:04",
+    "finished_at": "2026-12-12 18:00:04",
     "parent_run_id": "intake04-3",
     "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run",
     "status": "completed",
@@ -1009,7 +1009,7 @@
   "state_updates": [
     {
       "after": 42,
-      "applied_at": "2026-12-12 17:25:49",
+      "applied_at": "2026-12-12 18:00:04",
       "before": null,
       "event_id": 78,
       "field_name": "accepted_output",
@@ -1018,7 +1018,7 @@
     },
     {
       "after": "available",
-      "applied_at": "2026-12-12 17:25:49",
+      "applied_at": "2026-12-12 18:00:04",
       "before": "unknown",
       "event_id": 79,
       "field_name": "availability",
@@ -1029,7 +1029,7 @@
   "stop_reason": null,
   "tickets": [
     {
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "current_state": "completed",
       "destination_ref": "local:pure/v2",
       "expected_output": {
@@ -1041,11 +1041,11 @@
           "artifact": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:input:x"
         }
       },
-      "operation_id": "candidate:ingest:b17ea138d25a747a4f20f296675faae098535113f43e89bfd09b0dd280a2f7d7",
+      "operation_id": "candidate:ingest:2c8e1a1f2cb977b53ee44ef8c16fa45a2b6995199f5414db4855989e129ac380",
       "plan_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:plan",
       "process_node_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run:n:s1",
       "requirements": {
-        "implementation_sha256": "abcfb5227f92de9910e1adb43a2180e0d47ef20c4af8e8ff67b7a4ece4ae45cf",
+        "implementation_sha256": "486bc194e07a08c16c73dff687a2845d21c198b701169f0d514f54bd1d6b858e",
         "pure_local": true
       },
       "run_id": "recovery-624c32019ec339d1c37690ec1bf98b2a-run",
@@ -1236,7 +1236,7 @@
   "validation": [
     {
       "check_name": "gate_decision",
-      "created_at": "2026-12-12 17:25:49",
+      "created_at": "2026-12-12 18:00:04",
       "evidence": {
         "reason": null
       },
