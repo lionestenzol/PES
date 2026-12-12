@@ -5,6 +5,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 import repository_bridge as repo, sqlite_discovery as schema, ingestion_runtime as ingestion, capability_mapping as mapping, capability_verification as verification, registered_candidates as registered
 import architecture_audit as architecture
+import reconcile_audit
 import prompt_control
 import conditional_routing
 import structured_intake
@@ -73,7 +74,7 @@ def action(path,a):
             'candidates':candidates,
             'verify-candidate':lambda:verification.verify(c,a['candidate_id'],a['spec']),
             'register-candidate':register_candidate,
-            'overview':lambda:overview(c),'catalog':lambda:catalog(c),'health':lambda:dict(control.audit(c),architecture=architecture.audit(c)),
+            'overview':lambda:overview(c),'catalog':lambda:catalog(c),'health':lambda:dict(control.audit(c),architecture=architecture.audit(c)),'reconcile':lambda:reconcile_audit.audit(c),
             'start':lambda:intel.create_session(c,s(),a['text']),'message':lambda:intel.add_message(c,s(),a['text']),
             'attach':lambda:intel.attach(c,s(),{a['name']:{'type':a['type'],'value':a['value']}}),
             'history':lambda:intel.history(c,s()),'assess':assessments,'review':plan_review,

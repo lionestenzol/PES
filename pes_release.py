@@ -10,6 +10,7 @@ def main():
     a=sub.add_parser('request');a.add_argument('json_file')
     sub.add_parser('health')
     sub.add_parser('catalog')
+    sub.add_parser('reconcile')
     a=sub.add_parser('serve');a.add_argument('--port',type=int,default=8081)
     args=p.parse_args()
     try:
@@ -26,7 +27,9 @@ def main():
             db=Path(args.db).resolve()
             if not db.is_file() or db.samefile(workspace.pes.BASELINE):raise ValueError('Initialize a separate working database first')
             result=workspace.action(db,nxt.load_json(args.json_file) if args.command=='request' else {'action':args.command})
-        print(json.dumps(result,indent=2,ensure_ascii=False));return 0
+        print(json.dumps(result,indent=2,ensure_ascii=False))
+        # A verification command that exits 0 when verification fails is a trap.
+        return 2 if args.command=='reconcile' and result.get('reconcile_status')=='fail' else 0
     except (ValueError,KeyError,TypeError,OSError,workspace.sqlite3.Error) as e:
         print('PES: '+str(e),file=sys.stderr);return 1
 if __name__=='__main__':raise SystemExit(main())
