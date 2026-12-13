@@ -64,7 +64,12 @@ def weekly():
 
 def handle(args):
     if args.review_action == "end-of-day":
-        mode = args.mode or load_config()["default_day_mode"]
+        config = load_config()
+        # Two names reached this one setting: config.toml documents
+        # default_day_mode, DEFAULTS declares default_mode. Reading only the
+        # first raised KeyError for anyone who had never written a config file,
+        # which is every new install.
+        mode = args.mode or config.get("default_day_mode") or config["default_mode"]
         print(end_of_day(mode, args.must_happen))
     elif args.review_action == "weekly":
         print(weekly())

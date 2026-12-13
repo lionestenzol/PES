@@ -152,9 +152,20 @@ def test_textual_tui_starts_and_reads_same_database():
     async def run():
         app = PESApp()
         async with app.run_test() as pilot:
-            assert "T-001" in str(app.query_one("#daily").content)
+            table = app.query_one("#cards")
+            assert "T-001" in [str(cell) for row in table.rows for cell in
+                               table.get_row(row)]
+            # End of day asks for the change it is recording, so the review it
+            # writes is one that actually changed something.
             await pilot.press("e")
+            await pilot.pause()
+            app.screen.query_one("#f-must_happen").value = "Start T-001"
+            await pilot.click("#ok")
+            await pilot.pause()
             await pilot.press("w")
+            await pilot.pause()
+            await pilot.click("#ok")
+            await pilot.pause()
             await pilot.press("q")
     asyncio.run(run())
     conn = get_db()

@@ -77,9 +77,33 @@ Use --help on every command and subcommand for its exact arguments.
 
 ## TUI
 
-pes tui opens the Textual daily command sheet. Use R to refresh, E to record an
-end-of-day review, W to record a weekly review, and Q to quit. The TUI and CLI
-use the same SQLite database and domain functions.
+pes tui opens the command sheet. It runs the whole lifecycle without you
+knowing a single flag.
+
+The header is the week: its schedule limit in minutes, how many of those are
+already spent, and which card is Active. On the left is every card, ordered by
+where the work is rather than alphabetically. On the right is the selected card
+in full, and the states it may legally move to, read live from the state
+machine.
+
+Keys: N makes a card, M moves one, C sets the week's capacity, E records an
+end-of-day review, W a weekly review, R refreshes, Q quits.
+
+Pressing M asks which state, then asks for exactly what that move's gate
+demands and nothing else. A pillar already on the card is not asked for again;
+timestamps are filled in; the four completion questions are the gate's own. If
+a gate refuses, the message is the gate's own words, the card has not moved,
+and nothing that was typed was written: the facts and the move go in as one
+transaction, so a refused move costs nothing.
+
+Every move goes through move_card, the same function the CLI uses, so the TUI
+cannot be more permissive than pes card move. A gate added later shows up here
+the day it is written.
+
+One difference worth knowing: the header counts planned minutes by
+schedule_status, the way the Scheduled gate counts them, so a card you have
+started still shows as spending the week. pes view week counts only cards in
+state Scheduled and will report more room than the gate will give you.
 
 ## Calendar export
 
