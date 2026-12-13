@@ -1,7 +1,8 @@
 import argparse
 from rich.console import Console
 from pes.database import init_db
-from pes.commands import inbox, card, schedule, execute, verify, map_cmd, review, views, capacity_cmd, proof, repeat, protocol
+from pes.engine.constraint_engine import PES_ROLES
+from pes.commands import inbox, card, schedule, execute, verify, map_cmd, review, views, capacity_cmd, proof, repeat, protocol, user
 from pes.temporal import cli as temporal_cli
 from pes.camunda import cli as camunda_cli
 from pes.path_d import cli as path_d_cli
@@ -49,6 +50,14 @@ def build_parser():
     q = s.add_parser("update"); q.add_argument("id"); q.add_argument("--field", required=True); q.add_argument("--value", required=True)
     q = s.add_parser("schedule", help="schedule a Ready card"); q.add_argument("id"); q.add_argument("--date", required=True); q.add_argument("--start"); q.add_argument("--duration", type=int); q.set_defaults(schedule_action="set")
     q = s.add_parser("unschedule", help="return a Scheduled card to Ready"); q.add_argument("id"); q.set_defaults(schedule_action="remove")
+
+    p = sub.add_parser("user", help="the register the verify gate checks names against")
+    s = p.add_subparsers(dest="user_action", required=True)
+    q = s.add_parser("add", help="register someone, or change their role")
+    q.add_argument("user_id"); q.add_argument("--role", required=True, choices=sorted(PES_ROLES))
+    s.add_parser("list", help="who is registered and who may certify")
+    q = s.add_parser("deactivate", help="withdraw someone's standing, keeping their history")
+    q.add_argument("user_id")
 
     p = sub.add_parser("capacity", help="set or show weekly capacity")
     s = p.add_subparsers(dest="capacity_action", required=True)
@@ -99,6 +108,7 @@ def main(argv=None):
         elif args.command == "protocol": protocol.handle(args)
         elif args.command == "init": console.print("Database initialized.", style="bold green")
         elif args.command == "inbox": inbox.handle(args)
+        elif args.command == "user": user.handle(args)
         elif args.command == "card" and args.card_action in ("schedule","unschedule"): schedule.handle(args)
         elif args.command == "card": card.handle(args)
         elif args.command == "capacity": capacity_cmd.handle(args)

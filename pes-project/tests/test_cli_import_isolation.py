@@ -56,7 +56,7 @@ def test_the_cli_still_builds_when_an_optional_sdk_is_missing(missing):
         print("PATHS", ",".join(c for c in choices if c.startswith("path")))
     ''')
     assert done.returncode == 0, done.stderr
-    assert "SUBCOMMANDS 27" in done.stdout
+    assert "SUBCOMMANDS 28" in done.stdout
     # Every path keeps its place in the parser, so `pes path-b --help` still
     # documents path B on a machine that cannot import the Temporal SDK.
     assert "PATHS path-b,path-c,path-d" in done.stdout

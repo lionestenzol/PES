@@ -210,7 +210,7 @@ def guard_separation_of_duties(conn, card, verified_by=None, self_verify_reason=
                 f"Separation of duties: {verifier} is registered as {role}, a role "
                 f"that does not certify work, so cannot verify {card['id']}; the "
                 f"certifying roles are {', '.join(sorted(VERIFY_ROLES))} "
-                f"(pes path-c user {verifier} --role verifier)")
+                f"(pes user add {verifier} --role verifier)")
 
     owner = str(card["owner"]).strip() if card["owner"] else ""
     if verifier != owner:

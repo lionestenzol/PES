@@ -12,6 +12,9 @@ from pes.database import get_db, init_db
 from pes.engine.constraint_engine import (
     PES_ROLES, WORK_ROLES, guard_ready, guard_separation_of_duties)
 from pes.engine.time_engine import schedule_limit_minutes
+# The register the separation-of-duties gate reads is core, not a Camunda detail:
+# Path C calls it so that Path A is not refused by a gate it cannot satisfy.
+from pes.users import authorize_user, register_user  # noqa: F401  (re-exported)
 
 
 VALID_STATES = {
@@ -19,40 +22,6 @@ VALID_STATES = {
     "Verified", "Done", "Paused", "Blocked", "Canceled",
 }
 
-def register_user(user_id: str, role: str) -> None:
-    if not user_id.strip():
-        raise ValueError("user_id is required")
-    if role not in PES_ROLES:
-        raise ValueError("invalid PES role")
-    init_db()
-    conn = get_db()
-    try:
-        conn.execute(
-            "INSERT INTO pes_users(user_id,role,active) VALUES (?,?,1) "
-            "ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,active=1",
-            (user_id, role),
-        )
-        conn.commit()
-    finally:
-        conn.close()
-
-
-def authorize_user(user_id: str | None, allowed_roles: set[str] = WORK_ROLES) -> tuple[bool, str]:
-    if not user_id:
-        return False, "the Camunda task must have an assignee"
-    init_db()
-    conn = get_db()
-    try:
-        user = conn.execute(
-            "SELECT role,active FROM pes_users WHERE user_id=?", (user_id,)
-        ).fetchone()
-    finally:
-        conn.close()
-    if not user or not user["active"]:
-        return False, f"user {user_id} is not an active PES user"
-    if user["role"] not in allowed_roles:
-        return False, f"role {user['role']} cannot complete PES work tasks"
-    return True, "authorized"
 
 
 def audit_user_task(job_key: str, process_key: str, data: dict[str, Any]) -> dict[str, Any]:
