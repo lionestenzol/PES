@@ -134,7 +134,36 @@ def validate_snapshot(snapshot: dict[str, Any]) -> list[str]:
             if not str(event.get("resource", "")).strip(): errors.append(f"{event['id']}: fixed event resource is required")
         except (ValueError, KeyError) as exc:
             errors.append(f"{event.get('id', 'fixed event')}: invalid fixed event: {exc}")
+    errors.extend(_resource_coverage_errors(snapshot))
     return sorted(set(errors))
+
+
+def _resource_coverage_errors(snapshot: dict[str, Any]) -> list[str]:
+    """A calendar nobody owns is a calendar the solve cannot see.
+
+    Overlap is checked per resource, so a blocking fixed event only defends the
+    cards whose owner carries its resource name. When a week holds blocking events
+    and not one of them names an owner being planned, the solve would place work
+    straight through every one of them and still report OPTIMAL. That is a plan
+    built on a calendar it ignored, so it is refused here rather than returned.
+    """
+    blocking = [event for event in snapshot.get("fixed_events", []) if _blocks_time(event)]
+    if not blocking:
+        return []
+    owners = {str(card.get("owner", "")).strip() for card in snapshot.get("commitments", [])}
+    owners.discard("")
+    if not owners:
+        return []
+    resources = {str(event.get("resource", "")).strip() for event in blocking}
+    resources.discard("")
+    if owners & resources:
+        return []
+    return ["no fixed event belongs to any card being planned: "
+            f"{len(blocking)} blocking event(s) owned by {sorted(resources)}, "
+            f"cards owned by {sorted(owners)}. Path D checks overlap per resource, so this "
+            "week's calendar would be ignored entirely. Re-import with "
+            "'--resource <owner>', or set the cards' owner with "
+            "'pes card define <id> --owner <resource>'."]
 
 
 def _minute(week: dt.date, value: str) -> int:

@@ -37,6 +37,10 @@ def build_parser():
     q = s.add_parser("define", help="create or define a card"); q.add_argument("id"); q.add_argument("--name")
     q.add_argument("--current"); q.add_argument("--desired"); q.add_argument("--proof"); q.add_argument("--action", "--next-action", dest="next_action")
     q.add_argument("--level", choices=["Project","Milestone","Task"]); q.add_argument("--parent")
+    q.add_argument("--owner", help="who does the work; must match the --resource used by "
+                                   "'pes path-d calendar-import' or Path D cannot see your calendar")
+    q.add_argument("--priority", type=int, help="0-100")
+    q.add_argument("--risk", choices=["Low","Medium","High"])
     q = s.add_parser("show"); q.add_argument("id")
     q = s.add_parser("move"); q.add_argument("id"); q.add_argument("--to", required=True, choices=["ready","scheduled","active","completed","verified","done","paused","blocked","canceled"])
     for flag in ("result","proof-location","note","reason","waiting","review","fallback","resume-action"):

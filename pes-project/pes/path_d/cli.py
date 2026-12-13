@@ -21,6 +21,9 @@ def add_parser(subparsers):
     q.add_argument("--replace", action="store_true", help="import over fixed events already covering the week")
     q.add_argument("--capacity-from", metavar="PREFIX", help="set the week's capacity from weekday blocks marked free whose name starts with PREFIX")
     q.add_argument("--dry-run", action="store_true", help="report what would be imported and write nothing")
+    q.add_argument("--time-zone", dest="time_zone", metavar="IANA",
+                   help="the zone to read the export's wall-clock times in, e.g. America/New_York; "
+                        "defaults to time_zone in config.toml")
     q=actions.add_parser("fixed-remove"); q.add_argument("id")
     actions.add_parser("health")
 
@@ -50,12 +53,15 @@ def handle(args):
     elif action == "calendar-import":
         try:
             report=import_calendar(args.file,args.week,resource=args.resource,replace=args.replace,
-                                   capacity_from=args.capacity_from,dry_run=args.dry_run)
+                                   capacity_from=args.capacity_from,dry_run=args.dry_run,
+                                   time_zone=getattr(args,"time_zone",None))
         except CalendarImportError as exc:
             raise SystemExit(f"calendar-import: {exc}")
         verb="would import" if report["dry_run"] else "imported"
         print(f"{verb} {len(report['events'])} event(s) for week of {report['week_of']}"
               f" as {report['resource']}: {report['claiming']} claim time, {report['free']} marked free")
+        print(f"  wall-clock times read in {report['time_zone']}"
+              f" (change with --time-zone or time_zone in config.toml)")
         print(f"  {report['series_expanded']} recurring series expanded,"
               f" {report['overrides_applied']} single-occurrence override(s) seen")
         if report.get("replaced"): print(f"  replaced {report['replaced']} fixed event(s) already on the week")

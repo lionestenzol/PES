@@ -39,6 +39,7 @@ from icalendar import Calendar
 
 from pes.database import get_db, init_db
 from pes.engine.time_engine import compute_capacity
+from pes.config import planning_time_zone
 from pes.path_d.service import TIME_ZONE, _monday
 
 #: A calendar can describe a pathological recurrence. Expansion is bounded per
@@ -142,8 +143,9 @@ def _occurrences(component, dtstart, window_start, window_end, zone, notes, labe
         return [m.replace(tzinfo=zone) for m in naive]
 
 
-def read_calendar(text, week_of, *, resource, time_zone=TIME_ZONE):
+def read_calendar(text, week_of, *, resource, time_zone=None):
     """Parse an iCalendar export into rows for one week, with its own account of itself."""
+    time_zone = time_zone or planning_time_zone()
     zone = _zone(time_zone)
     monday = _monday(week_of)
     sunday = monday + dt.timedelta(days=6)
@@ -291,8 +293,9 @@ def derive_capacity(rows, week_of, prefix):
 
 
 def import_calendar(source, week_of, *, resource, replace=False, capacity_from=None,
-                    time_zone=TIME_ZONE, dry_run=False):
+                    time_zone=None, dry_run=False):
     """Read a calendar export and write one week of it into ``fixed_events``."""
+    time_zone = time_zone or planning_time_zone()
     path = Path(source)
     try:
         text = path.read_bytes()

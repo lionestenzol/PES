@@ -15,11 +15,17 @@ def handle(args):
         conn.close()
         return
 
-    print("Completion Gate Questions (answer yes/no):")
-    ans1 = input("1. Was the desired result made? ")
-    ans2 = input("2. Does the required proof exist? ")
-    ans3 = input("3. Was the proof stored in the stated location? ")
-    ans4 = input("4. Does another required action remain? ")
+    def ask(number, question):
+        """One question, one line, so a prompt never runs into the next question."""
+        print(f"{number}. {question}")
+        return input("   yes/no> ")
+
+    print(f"Completion gate for {args.id}. Four questions, answer yes or no.")
+    ans1 = ask(1, "Was the desired result made?")
+    ans2 = ask(2, "Does the required proof exist?")
+    ans3 = ask(3, "Was the proof stored in the stated location?")
+    ans4 = ask(4, "Is any required action still outstanding?"
+                  " (answer yes if work remains, which will NOT pass the gate)")
 
     desired_made = 1 if ans1.strip().lower() == 'yes' else 0
     proof_exist = 1 if ans2.strip().lower() == 'yes' else 0
@@ -48,7 +54,14 @@ def handle(args):
         except Exception as e:
             print(f"Error: {e}")
     else:
-        print("Verification failed: all first three must be 'yes' and the last must be 'no'.")
+        blocked = []
+        if not desired_made: blocked.append("1 (the desired result was not made)")
+        if not proof_exist: blocked.append("2 (the required proof does not exist)")
+        if not proof_stored: blocked.append("3 (the proof is not in the stated location)")
+        if action_remains: blocked.append("4 (required action is still outstanding)")
+        print(f"Verification failed on question {', '.join(blocked)}.")
+        print(f"Card {args.id} stays Completed. Fix what the answer names, then run"
+              f" 'pes verify {args.id}' again.")
 
 def handle_done(args):
     try:

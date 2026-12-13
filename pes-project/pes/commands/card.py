@@ -11,6 +11,9 @@ FIELD_MAP = {
     "next_action": "next_physical_action",
     "level": "level",
     "parent": "parent_id",
+    "owner": "owner",
+    "priority": "priority",
+    "risk": "risk_level",
 }
 
 ALLOWED_UPDATE_FIELDS = {
@@ -44,15 +47,20 @@ def _define(args):
                 raise ValueError(f"Parent {args.parent} not found")
             if parent["level"] == "Task":
                 raise ValueError("a Task cannot be a parent")
+        owner = getattr(args, "owner", None) or "user"
+        priority = getattr(args, "priority", None)
+        risk = getattr(args, "risk", None)
         conn.execute("""
             INSERT INTO commitments (id, name, state, created_at, updated_at, level, parent_id,
-                current_state_desc, desired_state_desc, proof_of_completion, next_physical_action)
-            VALUES (?, ?, 'Captured', ?, ?, ?, ?, ?, ?, ?, ?)
+                current_state_desc, desired_state_desc, proof_of_completion, next_physical_action,
+                owner, priority, risk_level)
+            VALUES (?, ?, 'Captured', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             args.id, args.name,
             datetime.datetime.now().isoformat(), datetime.datetime.now().isoformat(),
             args.level or 'Task', args.parent,
-            args.current or '', args.desired or '', args.proof or '', args.next_action or ''
+            args.current or '', args.desired or '', args.proof or '', args.next_action or '',
+            owner, 0 if priority is None else int(priority), risk or 'Low'
         ))
         conn.execute(
             "INSERT INTO inbox (raw_text, mark, processed_at, process_action, card_id) VALUES (?, 'c', ?, 'define', ?)",
@@ -64,12 +72,14 @@ def _define(args):
         fields = {}
         if hasattr(args, 'name') and args.name:
             fields['name'] = args.name
-        for attr in ['current', 'desired', 'proof', 'next_action', 'level', 'parent']:
+        for attr in ['current', 'desired', 'proof', 'next_action', 'level', 'parent',
+                     'owner', 'priority', 'risk']:
             val = getattr(args, attr, None)
             if val is not None:
                 col = FIELD_MAP.get(attr)
                 if col:
-                    fields[col] = val
+                    fields[col] = _validate_and_transform(col, val) if col in (
+                        'priority', 'risk_level') else val
         if fields:
             set_clause = ", ".join(f"{k} = ?" for k in fields)
             values = list(fields.values()) + [datetime.datetime.now().isoformat(), args.id]
