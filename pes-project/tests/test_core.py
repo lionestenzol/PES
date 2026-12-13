@@ -398,3 +398,136 @@ def test_an_older_database_keeps_every_line_through_the_migration(tmp_path, monk
     assert conn.execute(
         "SELECT COUNT(*) FROM sqlite_master WHERE type='trigger'").fetchone()[0] == 2
     conn.close()
+
+
+# --- blocking work that has not started -------------------------------------
+#
+# What you are waiting on usually goes quiet before the day you planned to do
+# the work, not in the middle of it. Blocked used to be reachable only from
+# Active, so a vendor who stopped replying on Monday meant sending Thursday's
+# card back to Ready, which lost the day it was planned for and left no record
+# of what it was waiting on.
+
+def _scheduled_card(conn, card_id="BK-1", week="2026-12-14", minutes=30, **columns):
+    extra = "".join(f", {name}" for name in columns)
+    marks = "".join(", ?" for _ in columns)
+    conn.execute(
+        f"INSERT INTO commitments (id, name, current_state_desc, desired_state_desc, "
+        f"proof_of_completion, next_physical_action, owner, planned_date, "
+        f"planned_duration{extra}) VALUES (?, 'blocked work', 'a', 'b', 'c', 'd', "
+        f"'kevin', ?, ?{marks})",
+        (card_id, week, minutes, *columns.values()))
+    set_capacity(conn, week)
+    conn.commit()
+    move_card(card_id, "Ready")
+    move_card(card_id, "Scheduled")
+    return card_id
+
+
+def test_scheduled_work_can_be_blocked_before_it_starts():
+    conn = get_db()
+    card_id = _scheduled_card(conn)
+    move_card(card_id, "Blocked", block_reason="the vendor has not replied",
+              waiting_for="the vendor", review_date="2026-12-18")
+    card = conn.execute(
+        "SELECT state, planned_date, block_reason, waiting_for, review_date "
+        "FROM commitments WHERE id=?", (card_id,)).fetchone()
+    assert card["state"] == "Blocked"
+    assert card["planned_date"] == "2026-12-14", "the planned day survives the block"
+    assert card["block_reason"] == "the vendor has not replied"
+    assert card["waiting_for"] == "the vendor"
+    assert card["review_date"] == "2026-12-18"
+    conn.close()
+
+
+@pytest.mark.parametrize("missing,refusal", [
+    ("block_reason", "block_reason required"),
+    ("review_date", "review_date required"),
+    ("waiting_for", "waiting_for required"),
+])
+def test_blocking_scheduled_work_still_asks_for_everything(missing, refusal):
+    """The new route in does not weaken the gate at the end of it."""
+    conn = get_db()
+    card_id = _scheduled_card(conn)
+    facts = {"block_reason": "the vendor has not replied",
+             "waiting_for": "the vendor", "review_date": "2026-12-18"}
+    del facts[missing]
+    with pytest.raises(ValueError, match=refusal):
+        move_card(card_id, "Blocked", **facts)
+    assert conn.execute(
+        "SELECT state FROM commitments WHERE id=?", (card_id,)).fetchone()[0] == "Scheduled"
+    conn.close()
+
+
+def test_blocking_high_stakes_scheduled_work_needs_a_fallback():
+    conn = get_db()
+    # High-stakes work cannot reach Ready without a fallback either, so the card
+    # is built with one and then has it taken away: this is the block gate being
+    # tested, not the ready gate.
+    card_id = _scheduled_card(conn, priority=90, fallback_action="push the deadline a week")
+    conn.execute("UPDATE commitments SET fallback_action=NULL WHERE id=?", (card_id,))
+    conn.commit()
+    facts = {"block_reason": "r", "waiting_for": "w", "review_date": "2026-12-18"}
+    with pytest.raises(ValueError, match="fallback_action required"):
+        move_card(card_id, "Blocked", **facts)
+    assert conn.execute(
+        "SELECT state FROM commitments WHERE id=?", (card_id,)).fetchone()[0] == "Scheduled"
+    move_card(card_id, "Blocked", fallback_action="push the deadline a week", **facts)
+    assert conn.execute(
+        "SELECT state FROM commitments WHERE id=?", (card_id,)).fetchone()[0] == "Blocked"
+    conn.close()
+
+
+@pytest.mark.parametrize("state", ["Captured", "Ready"])
+def test_work_that_has_not_been_scheduled_still_cannot_be_blocked(state):
+    """Only work with a day on it can stall: there is nothing yet to wait on."""
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO commitments (id, name, current_state_desc, desired_state_desc, "
+        "proof_of_completion, next_physical_action, owner) VALUES "
+        "('BK-2', 'not scheduled', 'a', 'b', 'c', 'd', 'kevin')")
+    conn.commit()
+    if state == "Ready":
+        move_card("BK-2", "Ready")
+    with pytest.raises(ValueError, match="Invalid transition"):
+        move_card("BK-2", "Blocked", block_reason="r", waiting_for="w",
+                  review_date="2026-12-18")
+    conn.close()
+
+
+def test_blocked_scheduled_work_keeps_holding_the_weeks_minutes():
+    """Documents what blocking does to the plan, because it is easy to assume
+    otherwise.
+
+    A blocked card keeps schedule_status 'scheduled', so its minutes stay spent
+    until it is unblocked. That is what Active -> Blocked has always done and
+    this route behaves the same; whether a card waiting on someone else should
+    go on holding the week is a planning decision, not a gate, and nothing here
+    decides it.
+    """
+    conn = get_db()
+    week = "2026-12-14"
+    card_id = _scheduled_card(conn, "BK-3", week=week, minutes=90)
+    set_capacity(conn, week, total=40, fixed=36, meals=2, recovery=0)  # 2h of work
+    conn.execute("UPDATE capacity SET schedule_limit=2.0 WHERE week_of=?", (week,))
+    conn.commit()
+    move_card(card_id, "Blocked", block_reason="r", waiting_for="w",
+              review_date="2026-12-18")
+    spent = lambda: conn.execute(
+        "SELECT COALESCE(SUM(planned_duration),0) FROM commitments "
+        "WHERE schedule_status='scheduled'").fetchone()[0]
+    assert spent() == 90, "a blocked card still holds the time it was given"
+
+    conn.execute(
+        "INSERT INTO commitments (id, name, current_state_desc, desired_state_desc, "
+        "proof_of_completion, next_physical_action, owner, planned_date, planned_duration) "
+        "VALUES ('BK-4', 'other work', 'a', 'b', 'c', 'd', 'kevin', ?, 45)", (week,))
+    conn.commit()
+    move_card("BK-4", "Ready")
+    with pytest.raises(ValueError, match="exceeded"):
+        move_card("BK-4", "Scheduled")
+
+    move_card(card_id, "Ready")          # unblocking gives the minutes back
+    assert spent() == 0
+    move_card("BK-4", "Scheduled")
+    conn.close()

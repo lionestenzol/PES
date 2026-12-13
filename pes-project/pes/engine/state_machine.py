@@ -10,7 +10,12 @@ import datetime
 VALID_TRANSITIONS = {
     'Captured': ['Ready', 'Canceled'],
     'Ready': ['Scheduled', 'Canceled', 'Captured'],
-    'Scheduled': ['Active', 'Ready', 'Canceled'],
+    # Blocked is reachable from Scheduled as well as from Active: what you are
+    # waiting on usually goes quiet before the day you planned to do the work,
+    # not in the middle of it. Without this, blocking something you have not
+    # started meant sending it back to Ready first, which loses the day it was
+    # planned for and the reason it stalled.
+    'Scheduled': ['Active', 'Blocked', 'Ready', 'Canceled'],
     'Active': ['Completed', 'Paused', 'Blocked', 'Canceled'],
     'Completed': ['Verified', 'Active', 'Ready', 'Canceled'],
     'Verified': ['Done', 'Canceled', 'Completed'],

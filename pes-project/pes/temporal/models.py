@@ -10,7 +10,7 @@ STATES = (
 VALID_TRANSITIONS = {
     "Captured": ("Ready", "Canceled"),
     "Ready": ("Scheduled", "Captured", "Canceled"),
-    "Scheduled": ("Active", "Ready", "Canceled"),
+    "Scheduled": ("Active", "Blocked", "Ready", "Canceled"),
     "Active": ("Completed", "Paused", "Blocked", "Canceled"),
     "Completed": ("Verified", "Active", "Ready", "Canceled"),
     "Verified": ("Done", "Completed", "Canceled"),
