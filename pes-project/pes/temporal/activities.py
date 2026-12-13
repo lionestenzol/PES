@@ -10,7 +10,8 @@ from temporalio import activity
 from temporalio.exceptions import ApplicationError
 
 from pes import database
-from pes.engine.constraint_engine import guard_separation_of_duties
+from pes.engine.constraint_engine import (
+    guard_separation_of_duties, unfinished_blockers)
 from pes.engine.time_engine import schedule_limit_minutes
 from pes.temporal.models import (
     CommitmentState, ProjectionEvent, ReviewRequest, ReviewResult,
@@ -154,12 +155,7 @@ def reserve_capacity(state: CommitmentState) -> str:
                 f"weekly limit {cap['schedule_limit']}h ({limit} min) exceeded",
                 non_retryable=True,
             )
-        blockers = conn.execute(
-            "SELECT l.from_id,c.state FROM links l JOIN commitments c ON c.id=l.from_id "
-            "WHERE l.to_id=? AND l.link_type IN ('blocks','requires')",
-            (state.card_id,),
-        ).fetchall()
-        unfinished = [r["from_id"] for r in blockers if r["state"] not in ("Verified", "Done")]
+        unfinished = unfinished_blockers(conn, state.card_id)
         if unfinished:
             raise ApplicationError(
                 f"dependencies not met: {', '.join(unfinished)}", non_retryable=True

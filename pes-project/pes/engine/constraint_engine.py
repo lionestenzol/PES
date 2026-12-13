@@ -92,13 +92,43 @@ def guard_paused(kwargs):
     if not kwargs.get("next_physical_action"):
         raise ValueError("Paused gate failed: next_physical_action is required")
 
+#: The states that satisfy a dependency. A blocker in one of these lets the work
+#: it blocks proceed; anything else holds it. Declared here, beside the other
+#: thresholds, because four paths ask this question and a fifth will.
+FINISHED_STATES = ("Verified", "Done")
+
+#: Link types that make one card wait for another. 'helps', 'produces' and
+#: 'excludes' are relationships, not prerequisites, and do not hold work back.
+BLOCKING_LINKS = ("blocks", "requires")
+
+
+def unfinished_blockers(conn, card_id):
+    """The cards that must finish before ``card_id`` may be scheduled or started.
+
+    Returns their ids, in link order, or an empty list when nothing holds the
+    card. It answers the question and does not refuse: each path needs a
+    different shape of refusal — Path A raises, Path B raises a non-retryable
+    ApplicationError, Path C returns a reason on its job result — and the rule
+    is the same in all three. So the rule lives here once and each path shapes
+    its own answer from the ids, the way they already share
+    ``guard_separation_of_duties``.
+
+    Read positionally rather than by column name so a connection opened without
+    ``row_factory`` works too, as the paths do not agree on how they open the
+    database.
+    """
+    marks = ",".join("?" for _ in BLOCKING_LINKS)
+    rows = conn.execute(
+        "SELECT l.from_id, c.state FROM links l "
+        "JOIN commitments c ON c.id = l.from_id "
+        f"WHERE l.to_id = ? AND l.link_type IN ({marks})",
+        (card_id, *BLOCKING_LINKS),
+    ).fetchall()
+    return [row[0] for row in rows if row[1] not in FINISHED_STATES]
+
+
 def _guard_dependencies(conn, card_id):
-    blockers = conn.execute("""
-        SELECT l.from_id, c.state FROM links l
-        JOIN commitments c ON c.id = l.from_id
-        WHERE l.to_id = ? AND l.link_type IN ('blocks', 'requires')
-    """, (card_id,)).fetchall()
-    unfinished = [b['from_id'] for b in blockers if b['state'] not in ('Verified', 'Done')]
+    unfinished = unfinished_blockers(conn, card_id)
     if unfinished:
         raise ValueError(f"Dependencies not met. Waiting on: {', '.join(unfinished)}")
 

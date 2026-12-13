@@ -10,7 +10,8 @@ from typing import Any, Callable
 
 from pes.database import get_db, init_db
 from pes.engine.constraint_engine import (
-    PES_ROLES, WORK_ROLES, guard_ready, guard_separation_of_duties)
+    PES_ROLES, WORK_ROLES, guard_ready, guard_separation_of_duties,
+    unfinished_blockers)
 from pes.engine.time_engine import schedule_limit_minutes
 # The register the separation-of-duties gate reads is core, not a Camunda detail:
 # Path C calls it so that Path A is not refused by a gate it cannot satisfy.
@@ -227,11 +228,7 @@ def reserve_schedule(job_key: str, process_key: str, data: dict[str, Any]) -> di
         ).fetchone()
         if not capacity:
             return {"schedule_passed": False, "schedule_reason": f"capacity not set for week {monday}"}
-        blockers = conn.execute(
-            "SELECT l.from_id,c.state FROM links l JOIN commitments c ON c.id=l.from_id "
-            "WHERE l.to_id=? AND l.link_type IN ('blocks','requires')", (card_id,),
-        ).fetchall()
-        waiting = [row["from_id"] for row in blockers if row["state"] not in ("Verified", "Done")]
+        waiting = unfinished_blockers(conn, card_id)
         if waiting:
             return {"schedule_passed": False, "schedule_reason": f"dependencies not met: {', '.join(waiting)}"}
         used = conn.execute(
@@ -257,11 +254,7 @@ def reserve_schedule(job_key: str, process_key: str, data: dict[str, Any]) -> di
 def acquire_active(job_key: str, process_key: str, data: dict[str, Any]) -> dict[str, Any]:
     card_id = str(data["card_id"])
     def operation(conn):
-        blockers = conn.execute(
-            "SELECT l.from_id,c.state FROM links l JOIN commitments c ON c.id=l.from_id "
-            "WHERE l.to_id=? AND l.link_type IN ('blocks','requires')", (card_id,),
-        ).fetchall()
-        waiting = [row["from_id"] for row in blockers if row["state"] not in ("Verified", "Done")]
+        waiting = unfinished_blockers(conn, card_id)
         if waiting:
             return {"active_passed": False, "active_reason": f"dependencies not met: {', '.join(waiting)}"}
         holder = conn.execute("SELECT card_id FROM active_lock WHERE scope='system'").fetchone()

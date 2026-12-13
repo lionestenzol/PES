@@ -77,3 +77,58 @@ def test_path_a_path_b_transition_laws_are_identical():
         state: frozenset(targets) for state, targets in PATH_B_TRANSITIONS.items()
     }
     assert normalized_a == normalized_b
+
+
+# --- one rule, every path ----------------------------------------------------
+#
+# A rule that each path writes out for itself is a rule that can drift, and it
+# has: the weekly limit was converted in six places and round() disagreed with
+# floor() by a minute, so the solver could propose a week the bridge refused.
+# The fix each time is the same — the rule goes in pes.engine and each path
+# shapes its own refusal from the answer — and the only thing that keeps it
+# fixed is a test that fails when a path restates the rule instead of calling
+# it. Each row below is one shared rule: the name every path must call, and the
+# literals none of them may spell out again. A new shared rule is a new row.
+
+PATH_MODULES = (
+    "pes/engine/state_machine.py",
+    "pes/camunda/services.py",
+    "pes/temporal/activities.py",
+)
+
+SHARED_RULES = [
+    ("separation of duties", "guard_separation_of_duties", ("HIGH_PRIORITY",)),
+    ("unfinished blockers", "unfinished_blockers",
+     ("link_type IN ('blocks','requires')",
+      "link_type IN ('blocks', 'requires')")),
+]
+
+
+def _path_module_source(module):
+    from pathlib import Path
+    root = Path(database.__file__).resolve().parent.parent
+    return (root / module).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("rule,shared_name,restatements", SHARED_RULES,
+                         ids=[r[0] for r in SHARED_RULES])
+def test_no_path_restates_a_shared_rule(rule, shared_name, restatements):
+    callers = [m for m in PATH_MODULES if shared_name in _path_module_source(m)]
+    assert callers, f"no path calls {shared_name}; the {rule} rule has no shared home"
+    for module in PATH_MODULES:
+        source = _path_module_source(module)
+        for literal in restatements:
+            assert literal not in source, (
+                f"{module} restates the {rule} rule ({literal!r}); "
+                f"call {shared_name} from pes.engine instead")
+
+
+def test_the_dependency_rule_is_declared_once():
+    from pes.engine import constraint_engine
+    assert constraint_engine.FINISHED_STATES == ("Verified", "Done")
+    assert constraint_engine.BLOCKING_LINKS == ("blocks", "requires")
+    # The guard is now a thin wrapper, so the query it used to carry is gone.
+    import inspect
+    body = inspect.getsource(constraint_engine._guard_dependencies)
+    assert "SELECT" not in body, "_guard_dependencies still carries its own query"
+    assert "unfinished_blockers" in body
