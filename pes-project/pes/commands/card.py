@@ -185,11 +185,9 @@ def _move(args):
                 "what_happened",
                 kwargs.get("result") or kwargs.get("note") or getattr(args, "reason", None),
             )
-    try:
-        move_card(args.id, args.to.capitalize(), **kwargs)
-        print(f"Card {args.id} moved to {args.to.capitalize()}.")
-    except Exception as e:
-        print(f"Error: {e}")
+    # The refusal travels to pes_cli.main, which prints it and returns 1.
+    move_card(args.id, args.to.capitalize(), **kwargs)
+    print(f"Card {args.id} moved to {args.to.capitalize()}.")
 
 def _list(args):
     conn = get_db()

@@ -188,10 +188,16 @@ def test_a_nonsense_zone_in_config_falls_back_rather_than_crashing(monkeypatch, 
 # ------------------------------------------------------- fix 3: the gate reads
 
 def run_gate(answers, capsys, card_id="G1"):
-    """Drive `pes verify` with the four answers a person would type."""
+    """Drive `pes verify` with the four answers a person would type.
+
+    A refused verification explains itself on stdout and then raises Refused,
+    which is what makes `pes verify` exit non-zero; the explanation is what
+    these tests are about, so the refusal is caught here and the text returned.
+    test_a_refused_verification_also_refuses is the one that holds the raise.
+    """
     import argparse
     import builtins
-    from pes.commands import verify
+    from pes.commands import Refused, verify
     conn = get_db()
     now = dt.datetime.now().isoformat()
     conn.execute(
@@ -205,6 +211,8 @@ def run_gate(answers, capsys, card_id="G1"):
     original, builtins.input = builtins.input, monkey
     try:
         verify.handle(argparse.Namespace(id=card_id))
+    except Refused:
+        pass
     finally:
         builtins.input = original
     return capsys.readouterr().out
@@ -233,3 +241,54 @@ def test_failure_names_every_blocking_question(capsys):
     out = run_gate(["no", "no", "yes", "yes"], capsys, card_id="G3")
     assert "1 (" in out and "2 (" in out and "4 (" in out
     assert "3 (" not in out
+
+
+def test_a_refused_verification_also_refuses(capsys):
+    """Naming the blocked question is half of it; the exit code is the other half.
+
+    The gate used to print which question failed and then return normally, so
+    `pes verify` said what was wrong and exited 0. Anything reading $? — a
+    script, a cron job, the end-of-day wrapper — could not tell a card that
+    passed from one that did not.
+    """
+    import argparse
+    import builtins
+    import pytest
+    from pes.commands import Refused, verify
+    conn = get_db()
+    now = dt.datetime.now().isoformat()
+    conn.execute(
+        "INSERT INTO commitments (id,name,state,created_at,updated_at,level,"
+        "current_state_desc,desired_state_desc,proof_of_completion,next_physical_action,"
+        "result,proof_location,owner) VALUES ('G4','G4','Completed',?,?,'Task',"
+        "'a','b','c','d','done','/tmp/p','user')", (now, now))
+    conn.commit(); conn.close()
+    supply = iter(["yes", "yes", "yes", "yes"])
+    original, builtins.input = builtins.input, lambda _prompt="": next(supply)
+    try:
+        with pytest.raises(Refused):
+            verify.handle(argparse.Namespace(id="G4"))
+    finally:
+        builtins.input = original
+    assert "Verification failed on question 4" in capsys.readouterr().out
+
+
+def test_a_verification_that_passes_does_not_refuse(capsys):
+    import argparse
+    import builtins
+    from pes.commands import verify
+    conn = get_db()
+    now = dt.datetime.now().isoformat()
+    conn.execute(
+        "INSERT INTO commitments (id,name,state,created_at,updated_at,level,"
+        "current_state_desc,desired_state_desc,proof_of_completion,next_physical_action,"
+        "result,proof_location,owner) VALUES ('G5','G5','Completed',?,?,'Task',"
+        "'a','b','c','d','done','/tmp/p','user')", (now, now))
+    conn.commit(); conn.close()
+    supply = iter(["yes", "yes", "yes", "no"])
+    original, builtins.input = builtins.input, lambda _prompt="": next(supply)
+    try:
+        verify.handle(argparse.Namespace(id="G5"))
+    finally:
+        builtins.input = original
+    assert "G5 Verified" in capsys.readouterr().out

@@ -109,6 +109,17 @@ def init_db():
             FOREIGN KEY (card_id) REFERENCES commitments(id) ON DELETE CASCADE
         );
 
+        CREATE TABLE IF NOT EXISTS proof_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            card_id TEXT NOT NULL,
+            result TEXT NOT NULL,
+            proof_location TEXT NOT NULL,
+            verified_at TEXT NOT NULL,
+            verified_by TEXT,
+            self_verify_reason TEXT,
+            recorded_by TEXT NOT NULL
+        );
+
         CREATE TABLE IF NOT EXISTS capacity (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             week_of TEXT NOT NULL UNIQUE,

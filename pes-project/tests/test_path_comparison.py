@@ -101,6 +101,14 @@ SHARED_RULES = [
     ("unfinished blockers", "unfinished_blockers",
      ("link_type IN ('blocks','requires')",
       "link_type IN ('blocks', 'requires')")),
+    # Four places across three paths wrote the same proof_index upsert, and all
+    # four overwrote the row, so a card verified twice lost the first verifier's
+    # name. verified_by=excluded.verified_by is the part only a verification
+    # record writes: Camunda's store_proof files the proof artifact without
+    # claiming a verifier, and is allowed to keep its own upsert.
+    ("verification record", "record_verification",
+     ("verified_by=excluded.verified_by",
+      "verified_by = excluded.verified_by")),
 ]
 
 
@@ -132,3 +140,152 @@ def test_the_dependency_rule_is_declared_once():
     body = inspect.getsource(constraint_engine._guard_dependencies)
     assert "SELECT" not in body, "_guard_dependencies still carries its own query"
     assert "unfinished_blockers" in body
+
+
+def test_a_verification_is_recorded_once_and_never_overwritten():
+    """Three verifications of one card keep three rows, oldest first.
+
+    proof_index answers "who certified this card now" and is what `pes proof`
+    reads, so it is still a single row per card. The trail behind it is what
+    makes the separation-of-duties gate worth having: without it, a card
+    re-verified by its owner is indistinguishable from one independently
+    reviewed, because the reviewer's name was overwritten.
+    """
+    from pes.engine.constraint_engine import record_verification
+    reset_control_store()
+    conn = get_db()
+    conn.execute("DELETE FROM proof_history")
+    conn.execute(
+        "INSERT INTO commitments (id, name, state, owner) VALUES ('AT-PH', 'proof trail', 'Completed', 'kevin')")
+    for who, result in (("reviewer-1", "first pass"),
+                        ("reviewer-2", "second pass"),
+                        ("reviewer-1", "third pass")):
+        record_verification(conn, "AT-PH", result, "/proof/at-ph.pdf",
+                            f"2026-12-14T0{len(result)}:00:00",
+                            verified_by=who, recorded_by="test")
+    conn.commit()
+
+    trail = conn.execute(
+        "SELECT verified_by, result FROM proof_history WHERE card_id='AT-PH' ORDER BY id"
+    ).fetchall()
+    assert [tuple(row) for row in trail] == [
+        ("reviewer-1", "first pass"),
+        ("reviewer-2", "second pass"),
+        ("reviewer-1", "third pass"),
+    ]
+
+    current = conn.execute(
+        "SELECT verified_by, result FROM proof_index WHERE card_id='AT-PH'").fetchall()
+    assert len(current) == 1, "proof_index stays one row per card"
+    assert tuple(current[0]) == ("reviewer-1", "third pass")
+
+    # The trail is evidence about the card, so deleting the card must not take
+    # it: commitments cascades, and proof_history deliberately has no key into it.
+    conn.execute("DELETE FROM commitments WHERE id='AT-PH'")
+    conn.commit()
+    assert conn.execute(
+        "SELECT COUNT(*) FROM proof_history WHERE card_id='AT-PH'").fetchone()[0] == 3
+    conn.close()
+
+
+@pytest.mark.parametrize("argv,expected", [
+    (["card", "move", "AT-EX", "--to", "done"], "Invalid transition"),
+    (["card", "move", "NO-SUCH-CARD", "--to", "ready"], "not found"),
+    (["start", "AT-EX"], "Invalid transition"),
+    (["done", "AT-EX"], "Invalid transition"),
+    (["card", "move", "AT-EX", "--to", "ready"], "fallback_action"),
+])
+def test_a_refused_command_exits_non_zero(argv, expected, capsys):
+    """The exit code has to disagree with the happy path, or scripts cannot read it.
+
+    Every command handler used to catch the gate's refusal, print it, and return
+    normally, so `pes card move ... --to done` printed "Error: Invalid
+    transition" and exited 0. pes_cli.main already had the handler that prints
+    and returns 1; the fix was to stop intercepting it first.
+    """
+    from pes.pes_cli import main
+    reset_control_store()
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO commitments (id, name, state, owner, priority, risk_level, "
+        "current_state_desc, desired_state_desc, proof_of_completion, next_physical_action) "
+        "VALUES ('AT-EX', 'exit code', 'Captured', 'kevin', 90, 'High', 'a', 'b', 'c', 'd')")
+    conn.commit()
+    conn.close()
+
+    assert main(argv) == 1
+    assert expected in capsys.readouterr().err
+
+
+def test_a_command_that_works_still_exits_zero():
+    from pes.pes_cli import main
+    reset_control_store()
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO commitments (id, name, state, owner, current_state_desc, "
+        "desired_state_desc, proof_of_completion, next_physical_action) VALUES "
+        "('AT-OK', 'exit code', 'Captured', 'kevin', 'a', 'b', 'c', 'd')")
+    conn.commit()
+    conn.close()
+    assert main(["card", "move", "AT-OK", "--to", "ready"]) == 0
+
+
+def test_one_verification_leaves_one_signature_on_every_path():
+    """A card verified once must have one row in the trail, whatever path ran it.
+
+    The trail counts certifications, so anything that replays a verification
+    must not add to it. Three things replay one: the move on to Done carries the
+    same proof, Camunda's projection runs again for that move, and a Temporal
+    rebuild replays its whole event log. Each of those calls
+    refresh_verification, which writes the current answer only; the write that
+    certifies calls record_verification.
+    """
+    from pes.camunda import services as camunda_services
+    from pes.temporal import activities as temporal_activities
+    from pes.temporal.models import CommitmentState, ProjectionEvent
+    reset_control_store()
+    conn = get_db()
+    conn.execute("DELETE FROM proof_history")
+    conn.execute("DELETE FROM camunda_instances")
+    conn.execute("INSERT INTO pes_users (user_id, role, active) VALUES ('reviewer','verifier',1)")
+    for card_id, workflow_id in (("AT-C1", None), ("AT-B1", "wf-at-b1")):
+        conn.execute(
+            "INSERT INTO commitments (id, name, current_state_desc, desired_state_desc, "
+            "proof_of_completion, next_physical_action, owner, priority, risk_level, state, "
+            "result, proof_location, desired_result_made, proof_exists, proof_stored, "
+            "required_action_remains, projection_version, workflow_id) VALUES "
+            "(?, 'trail', 'a', 'b', 'c', 'd', 'kevin', 90, 'High', 'Completed', 'r', '/p', "
+            "1, 1, 1, 0, 1, ?)", (card_id, workflow_id))
+    conn.commit()
+    conn.close()
+
+    # Path C: the certifying projection, the move on to Done, then a stale replay.
+    for index, (state, version) in enumerate([("Verified", 5), ("Done", 6), ("Done", 6)]):
+        camunda_services.project_state(
+            f"at-ck{index}", "proc",
+            {"card_id": "AT-C1", "pes_state": state, "projection_version": version,
+             "result": "r", "proof_location": "/p", "verified_by": "reviewer"})
+
+    # Path B: store_proof certifies, then both events project, then a rebuild
+    # replays both of them.
+    def state_at(state):
+        return CommitmentState(
+            card_id="AT-B1", name="trail", current_state_desc="a", desired_state_desc="b",
+            proof_of_completion="c", next_physical_action="d", owner="kevin", priority=90,
+            risk_level="High", state=state, result="r", proof_location="/p",
+            desired_result_made=True, proof_exists=True, proof_stored=True,
+            required_action_remains=False, verified_by="reviewer")
+    temporal_activities.store_proof(state_at("Completed"))
+    events = [("Verified", 1, "Completed"), ("Done", 2, "Verified")]
+    for _pass in range(2):
+        for index, (state, version, came_from) in enumerate(events):
+            temporal_activities.project_event(ProjectionEvent(
+                event_id=f"at-ev{index}", workflow_id="wf-at-b1", version=version,
+                action="move", accepted=True, state=state_at(state), state_from=came_from))
+
+    conn = get_db()
+    signatures = dict(conn.execute(
+        "SELECT card_id, COUNT(*) FROM proof_history GROUP BY card_id").fetchall())
+    conn.close()
+    assert signatures == {"AT-C1": 1, "AT-B1": 1}, (
+        f"one verification each, but the trail holds {signatures}")

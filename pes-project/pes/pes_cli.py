@@ -2,7 +2,7 @@ import argparse
 from rich.console import Console
 from pes.database import init_db
 from pes.engine.constraint_engine import PES_ROLES
-from pes.commands import inbox, card, schedule, execute, verify, map_cmd, review, views, capacity_cmd, proof, repeat, protocol, user
+from pes.commands import Refused, inbox, card, schedule, execute, verify, map_cmd, review, views, capacity_cmd, proof, repeat, protocol, user
 from pes.temporal import cli as temporal_cli
 from pes.camunda import cli as camunda_cli
 from pes.path_d import cli as path_d_cli
@@ -138,6 +138,10 @@ def main(argv=None):
             cfg = load_config()
             for key, value in cfg.items(): print(f"{key}: {value}")
         return 0
+    except Refused:
+        # Already explained on stdout where it happened; only the exit code is
+        # left to report.
+        return 1
     except Exception as exc:
         Console(stderr=True).print(f"Error: {exc}", style="bold red")
         return 1

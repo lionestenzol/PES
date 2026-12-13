@@ -1,3 +1,4 @@
+from pes.commands import Refused
 from pes.database import get_db
 from pes.engine.state_machine import move_card
 import datetime
@@ -6,14 +7,14 @@ def handle(args):
     conn = get_db()
     card = conn.execute("SELECT * FROM commitments WHERE id = ?", (args.id,)).fetchone()
     if not card:
-        print("Card not found.")
         conn.close()
-        return
+        raise ValueError(f"Card {args.id} not found")
 
     if card['state'] != 'Completed':
-        print("Card must be in Completed state to verify.")
+        state = card['state']
         conn.close()
-        return
+        raise ValueError(
+            f"Card {args.id} must be in Completed state to verify; it is {state}")
 
     def ask(number, question):
         """One question, one line, so a prompt never runs into the next question."""
@@ -46,13 +47,13 @@ def handle(args):
     conn.close()
 
     if desired_made and proof_exist and proof_stored and not action_remains:
-        try:
-            move_card(args.id, 'Verified',
-                      verified_by=getattr(args, "verified_by", None),
-                      self_verify_reason=getattr(args, "self_verify_reason", None))
-            print(f"Card {args.id} Verified.")
-        except Exception as e:
-            print(f"Error: {e}")
+        # A refused verification is reported by pes_cli.main, which returns 1.
+        # The four answers above are already saved either way: what was answered
+        # is a fact about the card, and the gate's verdict does not unsay it.
+        move_card(args.id, 'Verified',
+                  verified_by=getattr(args, "verified_by", None),
+                  self_verify_reason=getattr(args, "self_verify_reason", None))
+        print(f"Card {args.id} Verified.")
     else:
         blocked = []
         if not desired_made: blocked.append("1 (the desired result was not made)")
@@ -62,10 +63,8 @@ def handle(args):
         print(f"Verification failed on question {', '.join(blocked)}.")
         print(f"Card {args.id} stays Completed. Fix what the answer names, then run"
               f" 'pes verify {args.id}' again.")
+        raise Refused(args.id)
 
 def handle_done(args):
-    try:
-        move_card(args.id, 'Done')
-        print(f"Card {args.id} Done.")
-    except Exception as e:
-        print(f"Error: {e}")
+    move_card(args.id, 'Done')
+    print(f"Card {args.id} Done.")

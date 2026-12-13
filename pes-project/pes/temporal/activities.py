@@ -11,7 +11,8 @@ from temporalio.exceptions import ApplicationError
 
 from pes import database
 from pes.engine.constraint_engine import (
-    guard_separation_of_duties, unfinished_blockers)
+    guard_separation_of_duties, record_verification, refresh_verification,
+    unfinished_blockers)
 from pes.engine.time_engine import schedule_limit_minutes
 from pes.temporal.models import (
     CommitmentState, ProjectionEvent, ReviewRequest, ReviewResult,
@@ -104,18 +105,17 @@ def project_event(event: ProjectionEvent) -> str:
             # Projecting an event the workflow already gated, so the rule is not
             # applied again here; carrying the two fields is what stops a rebuild
             # from losing who certified the work.
-            conn.execute(
-                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
-                "verified_by,self_verify_reason) "
-                "VALUES (?,?,?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
-                "result=excluded.result,proof_location=excluded.proof_location,"
-                "verified=1,verified_at=excluded.verified_at,"
-                "verified_by=excluded.verified_by,self_verify_reason=excluded.self_verify_reason",
-                (event.state.card_id, event.state.result,
-                 event.state.proof_location, 1,
-                 datetime.datetime.now(datetime.UTC).isoformat(),
-                 event.state.verified_by, event.state.self_verify_reason),
-            )
+            #
+            # refresh, not record: store_proof is the write that certifies, and
+            # this fires again on the move to Done and once more for every event
+            # a rebuild replays. Recording here would put three rows in the trail
+            # for one signature and more after each rebuild.
+            refresh_verification(
+                conn, event.state.card_id, event.state.result,
+                event.state.proof_location,
+                datetime.datetime.now(datetime.UTC).isoformat(),
+                verified_by=event.state.verified_by,
+                self_verify_reason=event.state.self_verify_reason)
         conn.commit()
         return "applied"
     except Exception:
@@ -242,17 +242,12 @@ def store_proof(state: CommitmentState) -> str:
                 self_verify_reason=state.self_verify_reason)
         except ValueError as exc:
             raise ApplicationError(str(exc), non_retryable=True) from None
-        conn.execute(
-            "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
-            "verified_by,self_verify_reason) "
-            "VALUES (?,?,?,?,?,?,?) ON CONFLICT(card_id) DO UPDATE SET "
-            "result=excluded.result,proof_location=excluded.proof_location,"
-            "verified=excluded.verified,verified_at=excluded.verified_at,"
-            "verified_by=excluded.verified_by,self_verify_reason=excluded.self_verify_reason",
-            (state.card_id, state.result, state.proof_location, 1,
-             datetime.datetime.now(datetime.UTC).isoformat(),
-             state.verified_by, state.self_verify_reason),
-        )
+        record_verification(
+            conn, state.card_id, state.result, state.proof_location,
+            datetime.datetime.now(datetime.UTC).isoformat(),
+            verified_by=state.verified_by,
+            self_verify_reason=state.self_verify_reason,
+            recorded_by="path-b")
         conn.commit()
         return state.proof_location
     finally:

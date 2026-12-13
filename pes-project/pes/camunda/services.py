@@ -11,7 +11,7 @@ from typing import Any, Callable
 from pes.database import get_db, init_db
 from pes.engine.constraint_engine import (
     PES_ROLES, WORK_ROLES, guard_ready, guard_separation_of_duties,
-    unfinished_blockers)
+    record_verification, refresh_verification, unfinished_blockers)
 from pes.engine.time_engine import schedule_limit_minutes
 # The register the separation-of-duties gate reads is core, not a Camunda detail:
 # Path C calls it so that Path A is not refused by a gate it cannot satisfy.
@@ -360,16 +360,18 @@ def project_state(job_key: str, process_key: str, data: dict[str, Any]) -> dict[
             conn.execute("INSERT INTO log(card_id,state_from,state_to,note) VALUES (?,?,?,?)",
                          (card_id, old_state, state, f"Camunda process {process_key}"))
         if state in ("Verified", "Done") and data.get("result") and data.get("proof_location"):
-            conn.execute(
-                "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at,"
-                "verified_by,self_verify_reason) VALUES (?,?,?,?,?,?,?) "
-                "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result,proof_location=excluded.proof_location,"
-                "verified=1,verified_at=excluded.verified_at,verified_by=excluded.verified_by,"
-                "self_verify_reason=excluded.self_verify_reason",
-                (card_id, data["result"], data["proof_location"], 1,
-                 datetime.datetime.now(datetime.UTC).isoformat(),
-                 data.get("verified_by"), data.get("self_verify_reason")),
-            )
+            # Record only on the move that certifies — the same condition the
+            # separation-of-duties gate above uses. This block also runs on the
+            # move to Done, which carries the same proof and would otherwise put
+            # a second signature in the trail for one verification.
+            written = record_verification if (
+                state == "Verified" and old_state != "Verified") else refresh_verification
+            written(
+                conn, card_id, data["result"], data["proof_location"],
+                datetime.datetime.now(datetime.UTC).isoformat(),
+                verified_by=data.get("verified_by"),
+                self_verify_reason=data.get("self_verify_reason"),
+                **({"recorded_by": "path-c"} if written is record_verification else {}))
         conn.execute(
             "INSERT OR IGNORE INTO camunda_audit(event_key,card_id,process_instance_key,event_type,"
             "actor_id,model_version,payload) VALUES (?,?,?,?,?,?,?)",
@@ -395,6 +397,11 @@ def store_proof(job_key: str, process_key: str, data: dict[str, Any]) -> dict[st
             "WHERE id=?",
             (data["result"], data["proof_location"], card_id),
         )
+        # Not record_verification: this step files the proof artifact, it does not
+        # certify the card. Path C's verification is recorded by project_state, on
+        # the write that actually makes the card Verified. Routing this through the
+        # recorder too would put two rows in the trail for one verification, and
+        # would overwrite a verifier's name with the NULL this step carries.
         conn.execute(
             "INSERT INTO proof_index(card_id,result,proof_location,verified,verified_at) VALUES (?,?,?,?,?) "
             "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result,proof_location=excluded.proof_location,"

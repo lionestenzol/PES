@@ -2,7 +2,8 @@ from pes.database import get_db
 from pes.engine.constraint_engine import (
     guard_ready, guard_schedule, guard_active,
     guard_no_dependent_regression, guard_block, guard_completion,
-    guard_completed, guard_paused, guard_separation_of_duties
+    guard_completed, guard_paused, guard_separation_of_duties,
+    record_verification
 )
 import datetime
 
@@ -97,20 +98,16 @@ def move_card(card_id, target_state, _conn=None, **kwargs):
             (card_id, current_state, target_state, kwargs.get("note"), kwargs.get("actual_start"), kwargs.get("actual_end"))
         )
 
-        # Upsert proof index when Verified
+        # Record the verification when Verified
         if target_state == 'Verified':
             result_text = update_fields.get('result') or card['result']
             proof_loc = update_fields.get('proof_location') or card['proof_location']
-            now = datetime.datetime.now().isoformat()
-            conn.execute(
-                "INSERT INTO proof_index (card_id, result, proof_location, verified, verified_at, "
-                "verified_by, self_verify_reason) VALUES (?, ?, ?, 1, ?, ?, ?) "
-                "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result, "
-                "proof_location=excluded.proof_location, verified=1, verified_at=excluded.verified_at, "
-                "verified_by=excluded.verified_by, self_verify_reason=excluded.self_verify_reason",
-                (card_id, result_text, proof_loc, now,
-                 kwargs.get("verified_by"), kwargs.get("self_verify_reason"))
-            )
+            record_verification(
+                conn, card_id, result_text, proof_loc,
+                datetime.datetime.now().isoformat(),
+                verified_by=kwargs.get("verified_by"),
+                self_verify_reason=kwargs.get("self_verify_reason"),
+                recorded_by="path-a")
 
         if owns_connection:
             conn.commit()

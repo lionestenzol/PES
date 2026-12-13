@@ -252,3 +252,79 @@ def guard_separation_of_duties(conn, card, verified_by=None, self_verify_reason=
             f"Separation of duties: {verifier} owns {card['id']} and cannot self-verify "
             "high-priority or high-risk work without a recorded reason "
             "(self_verify_reason), which is kept with the proof")
+
+
+#: One verification, one row, never overwritten. ``proof_index`` answers "who
+#: certified this card" and is what ``pes proof`` reads; this is the trail
+#: behind that answer. A card verified twice keeps both names instead of losing
+#: the first, which is what the separation-of-duties gate above is for: a week
+#: of quietly signing off on your own high-risk work is only visible afterwards
+#: if the earlier signature is still there.
+#:
+#: No foreign key, deliberately. ``commitments`` cascades its deletes, so a
+#: trail that referenced it would disappear with the card it is evidence about.
+PROOF_HISTORY_DDL = """
+    CREATE TABLE IF NOT EXISTS proof_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        card_id TEXT NOT NULL,
+        result TEXT NOT NULL,
+        proof_location TEXT NOT NULL,
+        verified_at TEXT NOT NULL,
+        verified_by TEXT,
+        self_verify_reason TEXT,
+        recorded_by TEXT NOT NULL
+    )
+"""
+
+
+def refresh_verification(conn, card_id, result, proof_location, verified_at,
+                         *, verified_by=None, self_verify_reason=None):
+    """Bring ``proof_index`` up to date without claiming a new verification.
+
+    This is for a projection or a rebuild catching up with a verification that
+    already happened and was already recorded. It writes the current answer and
+    nothing else, because the trail counts certifications, not the number of
+    times a path replayed one.
+
+    Declared here with ``record_verification`` so that no path writes this
+    upsert out for itself — four of them did, and all four overwrote the row.
+    """
+    conn.execute(
+        "INSERT INTO proof_index (card_id, result, proof_location, verified, verified_at, "
+        "verified_by, self_verify_reason) VALUES (?, ?, ?, 1, ?, ?, ?) "
+        "ON CONFLICT(card_id) DO UPDATE SET result=excluded.result, "
+        "proof_location=excluded.proof_location, verified=1, verified_at=excluded.verified_at, "
+        "verified_by=excluded.verified_by, self_verify_reason=excluded.self_verify_reason",
+        (card_id, result, proof_location, verified_at, verified_by, self_verify_reason),
+    )
+
+
+def record_verification(conn, card_id, result, proof_location, verified_at,
+                        *, verified_by=None, self_verify_reason=None, recorded_by):
+    """Record one verification: the current answer, and a row in the trail.
+
+    Declared here, beside ``guard_separation_of_duties``, because four places
+    across three paths wrote the same upsert and a fifth would have. The gate
+    decides whether a verification is allowed; this records the one that was.
+
+    Call this exactly once per certification, on the write that certifies. A
+    path that is only catching up with a verification already recorded — a
+    projection, a rebuild replaying its event log — calls ``refresh_verification``
+    instead, or the trail counts replays as signatures.
+
+    ``verified_at`` is the caller's timestamp rather than this function's, so
+    each path keeps the clock it already used. ``recorded_by`` names the path
+    that wrote the row, which is the question a trail with several writers invites.
+
+    The table is created on demand so a database written before this existed
+    gains its trail at the next verification instead of failing on it.
+    """
+    conn.execute(PROOF_HISTORY_DDL)
+    refresh_verification(conn, card_id, result, proof_location, verified_at,
+                         verified_by=verified_by, self_verify_reason=self_verify_reason)
+    conn.execute(
+        "INSERT INTO proof_history (card_id, result, proof_location, verified_at, "
+        "verified_by, self_verify_reason, recorded_by) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (card_id, result, proof_location, verified_at, verified_by,
+         self_verify_reason, recorded_by),
+    )
