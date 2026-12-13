@@ -1,7 +1,7 @@
 import pytest
 
 from pes import database
-from pes.database import get_db, init_db
+from pes.database import get_db, init_db, rewriting_the_log
 from pes.engine.state_machine import VALID_TRANSITIONS as PATH_A_TRANSITIONS
 from pes.temporal.models import VALID_TRANSITIONS as PATH_B_TRANSITIONS
 from tests import test_path_a as path_a
@@ -18,8 +18,13 @@ def isolated_comparison_db(tmp_path, monkeypatch):
 def reset_control_store():
     conn = get_db()
     conn.execute("PRAGMA foreign_keys=OFF")
+    # The log is append-only in SQLite itself, so clearing a scratch database
+    # between phases of one test has to say that is what it is doing. The guards
+    # go back on when the block ends.
+    with rewriting_the_log(conn, "clearing a scratch database between test phases"):
+        conn.execute("DELETE FROM log")
     for table in (
-        "links", "log", "proof_index", "projection_events",
+        "links", "proof_index", "projection_events",
         "schedule_reservations", "active_lock", "review_runs",
         "commitments", "capacity", "inbox",
     ):

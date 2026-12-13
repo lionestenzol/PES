@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 import os
 
@@ -93,8 +94,7 @@ def init_db():
             state_to TEXT NOT NULL,
             note TEXT,
             actual_start TEXT,
-            actual_end TEXT,
-            FOREIGN KEY (card_id) REFERENCES commitments(id) ON DELETE CASCADE
+            actual_end TEXT
         );
 
         CREATE TABLE IF NOT EXISTS proof_index (
@@ -107,6 +107,11 @@ def init_db():
             verified_by TEXT,
             self_verify_reason TEXT,
             FOREIGN KEY (card_id) REFERENCES commitments(id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS log_maintenance (
+            reason TEXT NOT NULL,
+            opened_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
 
         CREATE TABLE IF NOT EXISTS proof_history (
@@ -285,8 +290,85 @@ def init_db():
         );
     """)
     _migrate(conn)
+    install_log_guards(conn)
     conn.commit()
     conn.close()
+
+#: The log records what happened. A record that can be edited afterwards is a
+#: record of what someone last decided it should say, which is a different and
+#: much weaker thing: nothing in PES writes to the log except the move itself,
+#: so anything that rewrites it is either a mistake or someone covering a week.
+#:
+#: SQLite enforces this, not the application, because the point is to hold
+#: against a hand on the database file and not only against the code paths that
+#: were remembered. INSERT is deliberately not guarded — appending is what a log
+#: is for, and the writers are the paths themselves.
+#:
+#: The guards are conditional rather than dropped and recreated around
+#: maintenance. Dropping them is a schema change, which SQLite commits outside
+#: the caller's transaction, while the recreate lands inside it: one rollback
+#: and the log is left permanently unguarded. A row in log_maintenance lives in
+#: the same transaction as the work it authorises, so a rollback takes the
+#: permission away with it and the triggers never leave the schema at all.
+LOG_GUARDS = {
+    "log_is_append_only_no_update": """
+        CREATE TRIGGER log_is_append_only_no_update BEFORE UPDATE ON log
+        WHEN (SELECT COUNT(*) FROM log_maintenance) = 0 BEGIN
+            SELECT RAISE(ABORT,
+                'the log is append-only: a move that happened cannot be rewritten');
+        END""",
+    "log_is_append_only_no_delete": """
+        CREATE TRIGGER log_is_append_only_no_delete BEFORE DELETE ON log
+        WHEN (SELECT COUNT(*) FROM log_maintenance) = 0 BEGIN
+            SELECT RAISE(ABORT,
+                'the log is append-only: a move that happened cannot be removed');
+        END""",
+}
+
+
+def install_log_guards(conn):
+    """Put the append-only triggers on the log, and clear stale permission.
+
+    Called from init_db, so `pes init` both installs the guards on a database
+    that predates them and closes any maintenance left open by a process that
+    died between its commit and its cleanup.
+    """
+    conn.execute("""CREATE TABLE IF NOT EXISTS log_maintenance (
+        reason TEXT NOT NULL,
+        opened_at TEXT NOT NULL DEFAULT (datetime('now')))""")
+    conn.execute("DELETE FROM log_maintenance")
+    present = {
+        row[0] for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='trigger' AND name IN "
+            "('log_is_append_only_no_update','log_is_append_only_no_delete')")
+    }
+    for name, ddl in LOG_GUARDS.items():
+        if name not in present:
+            conn.execute(ddl)
+
+
+@contextmanager
+def rewriting_the_log(conn, reason):
+    """The one sanctioned way to change the log, and it has to say why.
+
+    Only maintenance needs this: clearing a scratch database between phases of a
+    test, or a repair someone has decided on. For the length of the block the
+    guards stand down, and the permission is a row written in the caller's own
+    transaction — so if that transaction rolls back, the permission goes with it
+    and the log was never open.
+
+    ``reason`` is written to log_maintenance for as long as the block runs. It
+    is there so the call site states, in the code and in the database, what it
+    is doing to the record.
+    """
+    if not reason or not str(reason).strip():
+        raise ValueError("rewriting the log needs a stated reason")
+    conn.execute("INSERT INTO log_maintenance(reason) VALUES (?)", (str(reason).strip(),))
+    try:
+        yield
+    finally:
+        conn.execute("DELETE FROM log_maintenance WHERE reason = ?", (str(reason).strip(),))
+
 
 def _migrate(conn):
     """Apply additive migrations without discarding an existing personal DB."""
@@ -382,6 +464,36 @@ def _migrate(conn):
         conn.execute("INSERT INTO protocol_events SELECT * FROM protocol_events_old")
         conn.execute("DROP TABLE protocol_events_old")
         conn.execute("DROP TABLE protocol_runs_old")
+        conn.execute("PRAGMA foreign_keys=ON")
+    log_sql = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='log'"
+    ).fetchone()
+    if log_sql and "REFERENCES commitments" in log_sql["sql"]:
+        # The log used to cascade from commitments, so deleting a card deleted
+        # the record of everything that card had ever done. A log that a delete
+        # can erase is not a log. Rebuilt without the key; every existing line is
+        # carried across, including any whose card is already gone.
+        # The guards come off by name rather than through rewriting_the_log: the
+        # old table is being replaced, not edited, and install_log_guards puts
+        # them on the new one as the last step of init_db.
+        for guard in LOG_GUARDS:
+            conn.execute(f"DROP TRIGGER IF EXISTS {guard}")
+        conn.execute("PRAGMA foreign_keys=OFF")
+        conn.execute("ALTER TABLE log RENAME TO log_old")
+        conn.execute("""CREATE TABLE log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            card_id TEXT NOT NULL,
+            timestamp TEXT NOT NULL DEFAULT (datetime('now')),
+            state_from TEXT,
+            state_to TEXT NOT NULL,
+            note TEXT,
+            actual_start TEXT,
+            actual_end TEXT)""")
+        conn.execute(
+            "INSERT INTO log(id,card_id,timestamp,state_from,state_to,note,"
+            "actual_start,actual_end) SELECT id,card_id,timestamp,state_from,"
+            "state_to,note,actual_start,actual_end FROM log_old")
+        conn.execute("DROP TABLE log_old")
         conn.execute("PRAGMA foreign_keys=ON")
     users_sql = conn.execute(
         "SELECT sql FROM sqlite_master WHERE type='table' AND name='pes_users'"

@@ -205,3 +205,196 @@ def test_init_creates_database_folder(tmp_path, monkeypatch):
     monkeypatch.setattr("pes.database.DB_PATH", str(db_path))
     init_db()
     assert db_path.exists()
+
+
+# --- the log records what happened ------------------------------------------
+#
+# A record that can be edited afterwards records what someone last decided it
+# should say. Nothing in PES writes to the log except the move itself, so
+# anything that rewrites it is either a mistake or someone covering a week.
+# SQLite enforces this rather than the application, so it holds against a hand
+# on the database file and not only against the code paths that were remembered.
+
+def _a_card_with_history(conn, card_id="LG-1"):
+    conn.execute(
+        "INSERT INTO commitments (id, name, current_state_desc, desired_state_desc, "
+        "proof_of_completion, next_physical_action, owner) VALUES "
+        "(?, 'logged', 'a', 'b', 'c', 'd', 'kevin')", (card_id,))
+    conn.commit()
+    move_card(card_id, "Ready")
+    return card_id
+
+
+@pytest.mark.parametrize("statement,refusal", [
+    ("UPDATE log SET note='rewritten'", "cannot be rewritten"),
+    ("UPDATE log SET state_to='Done'", "cannot be rewritten"),
+    ("UPDATE log SET timestamp='1999-01-01'", "cannot be rewritten"),
+    ("UPDATE log SET card_id='somebody-else'", "cannot be rewritten"),
+    ("DELETE FROM log", "cannot be removed"),
+])
+def test_the_log_cannot_be_rewritten(statement, refusal):
+    conn = get_db()
+    _a_card_with_history(conn)
+    with pytest.raises(Exception) as refused:
+        conn.execute(statement)
+    assert refusal in str(refused.value)
+    conn.close()
+
+
+def test_the_log_still_accepts_new_lines():
+    """INSERT is deliberately not guarded: appending is what a log is for."""
+    conn = get_db()
+    card_id = _a_card_with_history(conn)
+    before = conn.execute("SELECT COUNT(*) FROM log").fetchone()[0]
+    move_card(card_id, "Captured")
+    assert conn.execute("SELECT COUNT(*) FROM log").fetchone()[0] == before + 1
+    conn.close()
+
+
+def test_deleting_a_card_leaves_its_history():
+    """The log used to cascade, so a delete erased the evidence about the card.
+
+    Nothing else in PES answers what a deleted card did, which is exactly the
+    question a deletion invites.
+    """
+    conn = get_db()
+    card_id = _a_card_with_history(conn)
+    lines = conn.execute(
+        "SELECT COUNT(*) FROM log WHERE card_id=?", (card_id,)).fetchone()[0]
+    assert lines > 0
+    conn.execute("DELETE FROM commitments WHERE id=?", (card_id,))
+    conn.commit()
+    assert conn.execute(
+        "SELECT COUNT(*) FROM log WHERE card_id=?", (card_id,)).fetchone()[0] == lines
+    conn.close()
+
+
+def test_maintenance_can_clear_the_log_but_has_to_say_so():
+    from pes.database import rewriting_the_log
+    conn = get_db()
+    card_id = _a_card_with_history(conn)
+
+    for no_reason in (None, "", "   "):
+        with pytest.raises(ValueError, match="stated reason"):
+            with rewriting_the_log(conn, no_reason):
+                pass
+
+    with rewriting_the_log(conn, "clearing a scratch database"):
+        conn.execute("DELETE FROM log")
+    conn.commit()
+    assert conn.execute("SELECT COUNT(*) FROM log").fetchone()[0] == 0
+
+    # and the guard is back. A BEFORE DELETE trigger never fires on nothing, so
+    # the probe needs a line to delete.
+    move_card(card_id, "Captured")
+    with pytest.raises(Exception, match="cannot be removed"):
+        conn.execute("DELETE FROM log")
+    conn.close()
+
+
+def test_a_failure_inside_maintenance_does_not_leave_the_log_open():
+    """A rollback must take the permission with it, not the guard.
+
+    The first version of this dropped the triggers and recreated them in a
+    finally. SQLite commits a DROP TRIGGER outside the caller's transaction
+    while the recreate lands inside it, so one rollback left the log
+    permanently unguarded. The permission is a row instead, written in the
+    caller's own transaction, and the triggers never leave the schema.
+    """
+    from pes.database import rewriting_the_log
+    conn = get_db()
+    card_id = _a_card_with_history(conn)
+    guards = lambda: conn.execute(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND "
+        "name LIKE 'log_is_append_only%'").fetchone()[0]
+    assert guards() == 2
+
+    with pytest.raises(RuntimeError):
+        with rewriting_the_log(conn, "a repair that goes wrong"):
+            assert guards() == 2, "the guards must stay in the schema throughout"
+            conn.execute("DELETE FROM log")
+            raise RuntimeError("the repair failed half way")
+    conn.rollback()
+
+    assert guards() == 2
+    assert conn.execute("SELECT COUNT(*) FROM log_maintenance").fetchone()[0] == 0
+    with pytest.raises(Exception, match="cannot be removed"):
+        conn.execute("DELETE FROM log")
+    conn.close()
+
+
+def test_init_closes_maintenance_a_dead_process_left_open():
+    """The one window left: a crash between committing the permission and
+    clearing it. `pes init` closes it, which is also what every other command
+    runs first."""
+    conn = get_db()
+    _a_card_with_history(conn)
+    conn.execute("INSERT INTO log_maintenance(reason) VALUES ('a process that died')")
+    conn.commit()
+    conn.execute("DELETE FROM log")       # permitted while that row stands
+    conn.commit()
+    conn.close()
+
+    init_db()
+
+    conn = get_db()
+    assert conn.execute("SELECT COUNT(*) FROM log_maintenance").fetchone()[0] == 0
+    _a_card_with_history(conn, "LG-2")
+    with pytest.raises(Exception, match="cannot be removed"):
+        conn.execute("DELETE FROM log")
+    conn.close()
+
+
+def test_an_older_database_keeps_every_line_through_the_migration(tmp_path, monkeypatch):
+    """A database written before the log was protected must not lose a line.
+
+    The cascade cannot be dropped in place, so the table is rebuilt; this is the
+    test that the rebuild carries ids, timestamps and orphaned lines across
+    rather than quietly starting a fresh log.
+    """
+    import sqlite3
+    db_path = tmp_path / "older" / "pes.db"
+    db_path.parent.mkdir(parents=True)
+    old = sqlite3.connect(str(db_path))
+    old.executescript("""
+        CREATE TABLE commitments (id TEXT PRIMARY KEY, name TEXT NOT NULL, state TEXT);
+        CREATE TABLE log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL,
+            timestamp TEXT NOT NULL DEFAULT (datetime('now')),
+            state_from TEXT, state_to TEXT NOT NULL, note TEXT,
+            actual_start TEXT, actual_end TEXT,
+            FOREIGN KEY (card_id) REFERENCES commitments(id) ON DELETE CASCADE);
+    """)
+    old.execute("INSERT INTO commitments VALUES ('OLD-1', 'an old card', 'Done')")
+    old.execute("INSERT INTO log(card_id,timestamp,state_from,state_to,note) VALUES "
+                "('OLD-1','2026-01-01T09:00:00','Captured','Ready','the first line')")
+    # a line whose card is already gone: it is still what the record says
+    old.execute("INSERT INTO log(card_id,timestamp,state_from,state_to,note) VALUES "
+                "('GONE-9','2025-06-01T09:00:00','Captured','Ready','a card long deleted')")
+    old.commit()
+    before = [tuple(row) for row in old.execute(
+        "SELECT id,card_id,timestamp,state_from,state_to,note FROM log ORDER BY id")]
+    old.close()
+
+    monkeypatch.setattr("pes.database.DB_PATH", str(db_path))
+    monkeypatch.setattr("pes.database.get_db_path", lambda: str(db_path))
+    init_db()
+
+    conn = get_db()
+    after = [tuple(row) for row in conn.execute(
+        "SELECT id,card_id,timestamp,state_from,state_to,note FROM log ORDER BY id")]
+    assert after == before, "the rebuild changed the record"
+    table = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='log'").fetchone()[0]
+    assert "REFERENCES commitments" not in table
+    with pytest.raises(Exception, match="cannot be removed"):
+        conn.execute("DELETE FROM log WHERE card_id='OLD-1'")
+    conn.close()
+
+    init_db()  # idempotent: a second run must not rebuild or duplicate anything
+    conn = get_db()
+    assert [tuple(row) for row in conn.execute(
+        "SELECT id,card_id,timestamp,state_from,state_to,note FROM log ORDER BY id")] == before
+    assert conn.execute(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='trigger'").fetchone()[0] == 2
+    conn.close()
