@@ -40,6 +40,7 @@ def add_parser(subparsers) -> None:
 
     show = actions.add_parser("show", help="query authoritative Workflow state")
     show.add_argument("id")
+    actions.add_parser("worker", help="run the Temporal worker in the foreground")
     actions.add_parser("health", help="check the Temporal frontend")
     actions.add_parser("install-schedules", help="install durable review schedules")
     actions.add_parser("rebuild", help="rebuild commitment projections from Temporal")
@@ -129,4 +130,9 @@ async def _run(args) -> None:
 
 
 def handle(args) -> None:
+    if args.path_b_action == "worker":
+        # The worker owns its own event loop, so it does not go through _run.
+        from pes.temporal.worker import main as run_worker
+        run_worker()
+        return
     asyncio.run(_run(args))

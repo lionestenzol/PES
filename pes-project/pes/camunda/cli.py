@@ -9,6 +9,7 @@ from pes.database import get_db
 def add_parser(subparsers) -> None:
     parser = subparsers.add_parser("path-c", help="control team work through Camunda 8")
     actions = parser.add_subparsers(dest="path_c_action", required=True)
+    actions.add_parser("worker", help="run the Camunda job worker in the foreground")
     actions.add_parser("health", help="check the Camunda Orchestration Cluster")
     actions.add_parser("deploy", help="deploy BPMN, DMN, and linked forms")
     start = actions.add_parser("start", help="start one PES commitment process")
@@ -33,7 +34,10 @@ def add_parser(subparsers) -> None:
 
 
 def handle(args) -> None:
-    if args.path_c_action == "health":
+    if args.path_c_action == "worker":
+        from pes.camunda.worker import main as run_worker
+        run_worker()
+    elif args.path_c_action == "health":
         print(client.health())
     elif args.path_c_action == "deploy":
         print(json.dumps(client.deploy(), indent=2))

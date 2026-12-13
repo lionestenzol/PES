@@ -6,14 +6,47 @@ from pes.commands import Refused, inbox, card, schedule, execute, verify, map_cm
 from pes.temporal import cli as temporal_cli
 from pes.camunda import cli as camunda_cli
 from pes.path_d import cli as path_d_cli
+from pes.path_e import cli as path_e_cli
 
+
+THE_DOOR = """PES - commitment control system
+
+One system. Five ways to run it. Every path enforces the same gates.
+
+  Start here
+    pes init                     create the database
+    pes capacity set --week ...  say how much time the week really has
+    pes user add NAME --role ... register who may do work and who may certify it
+
+  Run a commitment through (Path A)
+    pes card define ID ...       capture it
+    pes card move ID --to ready  walk it: ready, scheduled, active, done
+    pes start / stop ID          do the work, file the proof
+    pes verify ID --verified-by  certify it, by someone who did not do it
+    pes day / week / log         what is planned, and what happened
+    pes tui                      all of the above on one screen
+
+  The other four paths
+    pes path-b ...               durable workflows (Temporal)
+    pes path-c ...               team work (Camunda 8)
+    pes path-d ...               week planning (OR-Tools)
+    pes path-e serve             the HTTP API
+
+  Processes that stay running
+    pes path-b worker            the Temporal worker
+    pes path-c worker            the Camunda job worker
+
+  pes --help              every command
+  pes COMMAND --help      one command
+"""
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="pes", description="PES commitment control system")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
     temporal_cli.add_parser(sub)
     camunda_cli.add_parser(sub)
     path_d_cli.add_parser(sub)
+    path_e_cli.add_parser(sub)
     sub.add_parser("init", help="initialize the SQLite database")
     p = sub.add_parser("protocol", help="track two-week operational evidence")
     s = p.add_subparsers(dest="protocol_action", required=True)
@@ -99,12 +132,16 @@ def build_parser():
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
+    if args.command is None:
+        print(THE_DOOR)
+        return 0
     init_db()
     try:
         console = Console()
         if args.command == "path-b": temporal_cli.handle(args)
         elif args.command == "path-c": camunda_cli.handle(args)
         elif args.command == "path-d": path_d_cli.handle(args)
+        elif args.command == "path-e": path_e_cli.handle(args)
         elif args.command == "protocol": protocol.handle(args)
         elif args.command == "init": console.print("Database initialized.", style="bold green")
         elif args.command == "inbox": inbox.handle(args)
