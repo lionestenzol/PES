@@ -3,13 +3,17 @@
 PES is a commitment execution and control system. Its guarded lifecycle is
 Captured, Ready, Scheduled, Active, Completed, Verified, and Done.
 
-The repository supports three runtime paths:
+The repository supports five runtime paths, all reachable from `pes`:
 
 - **Path A** — single-user local operation with Python, SQLite, CLI, and TUI.
 - **Path B** — durable local workflow execution through Temporal without Docker.
 - **Path C** — team workflow execution through Camunda 8 SaaS without Docker.
 - **Path D** — optimized week-plan proposals through OR-Tools CP-SAT.
 - **Path E** — shared in-process and HTTP application engine with SQLite.
+
+New here? Read [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md) first, and
+[docs/REASSESS.md](docs/REASSESS.md) for where the system stands. An LLM
+working on this repository should read [AGENTS.md](../AGENTS.md).
 
 Use [setup.md](setup.md) for the complete Windows setup and operating guide.
 Path B details are in [docs/PATH_B_OPERATIONS.md](docs/PATH_B_OPERATIONS.md).
