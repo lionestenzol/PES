@@ -70,6 +70,32 @@ def test_both_workers_can_be_started_through_pes():
     assert "worker" in subcommands()["path-c"]._subparsers._group_actions[0].choices
 
 
+@pytest.mark.parametrize("refused,expected", [
+    (["card", "move", "NOPE", "--to", "done"], 1),
+    (["start", "NOPE"], 1),
+    (["capacity", "set", "--week", "2026-12-14", "--total", "-5"], 1),
+    (["init"], 0),
+    ([], 0),
+])
+def test_running_pes_as_a_module_keeps_the_exit_code(refused, expected, tmp_path):
+    """`python3 -m pes` is how a checkout or a vendored copy runs it.
+
+    The installed script gets its exit code from setuptools wrapping the entry
+    point in sys.exit. Running the package as a module does not, so
+    `__main__.py` has to raise SystemExit itself -- otherwise every refusal
+    exits 0 for anyone who did not pip install.
+    """
+    done = subprocess.run(
+        [sys.executable, "-m", "pes"] + refused,
+        cwd=PROJECT, capture_output=True, text=True, timeout=60,
+        env={**__import__("os").environ,
+             "PES_DB_PATH": str(tmp_path / "m.db"),
+             "PYTHONPATH": str(PROJECT)})
+    assert done.returncode == expected, (
+        f"`python3 -m pes {' '.join(refused)}` exited {done.returncode}, "
+        f"expected {expected}\n{done.stdout}{done.stderr}")
+
+
 def test_typing_pes_with_nothing_after_it_shows_the_way_in(tmp_path):
     """And it does not create a database just because someone looked."""
     db = tmp_path / "untouched.db"
