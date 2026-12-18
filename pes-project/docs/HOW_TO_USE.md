@@ -1,3 +1,5 @@
+**Start here** — Run `pes open` after installation. See the [Workspace guide](../../README.md). The commands below remain available.
+
 # How to use PES
 
 For a person. If you are an LLM working on this repo, read `AGENTS.md` at the

@@ -52,11 +52,12 @@ def test_the_cli_still_builds_when_an_optional_sdk_is_missing(missing):
         from pes.pes_cli import build_parser
         parser = build_parser()
         choices = sorted(parser._subparsers._group_actions[0].choices)
+        assert "open" in choices
         print("SUBCOMMANDS", len(choices))
         print("PATHS", ",".join(c for c in choices if c.startswith("path")))
     ''')
     assert done.returncode == 0, done.stderr
-    assert "SUBCOMMANDS 29" in done.stdout
+    assert "SUBCOMMANDS 30" in done.stdout
     # Every path keeps its place in the parser, so `pes path-b --help` still
     # documents path B on a machine that cannot import the Temporal SDK. All
     # five paths hang off `pes`, which is the only door anyone has to find.

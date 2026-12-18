@@ -1,6 +1,16 @@
 # PES Version Index
 
-Every known PES implementation, labeled and located. Updated 2026-12-15.
+Use main → pes-project → `pes open`. This is the operational product.
+The entries below describe the history before consolidation.
+
+## Archive candidates
+
+Keep the V0 zip, V1 and V2 engines as historical references. Preserve the
+standalone V3 branch at 9d9088a for provenance and prior databases. The
+Workspace, API, migrations and knowledge modules now live in pes/ledger
+with package-relative imports and seed fingerprints for those imports.
+V4 controls commitments. V5 remains a client. Keep the workers and CLI for
+compatibility. No branches, repositories or historical snapshots were removed.
 
 ---
 
@@ -83,7 +93,7 @@ Every known PES implementation, labeled and located. Updated 2026-12-15.
 
 ---
 
-## V4 — December Canonical ← CURRENT
+## V4 — Execution foundation
 
 - **Branch**: `main` on `lionestenzol/pes` (merged Dec 15 2026)
 - **Commit**: `c645eea` (Dec 14 2026)

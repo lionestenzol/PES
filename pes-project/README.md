@@ -1,3 +1,5 @@
+**Start here** — Run `pes open` after installation. See the [Workspace guide](../README.md). The commands below remain available.
+
 # PES
 
 PES is a commitment execution and control system. Its guarded lifecycle is

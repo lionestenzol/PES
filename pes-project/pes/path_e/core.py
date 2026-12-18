@@ -104,6 +104,12 @@ class Engine:
         )
         return event_id
 
+    def after_capture(self, conn, card_id):
+        """Optional related records in the same transaction."""
+
+    def before_move(self, conn, card_id, target):
+        """Optional input staging before the shared gates run."""
+
     def create(self, data, *, actor="user", request_id=None, idempotency_key=None):
         request_id = request_id or self.id_factory()
         conn = self.adapter.connect()
@@ -129,6 +135,7 @@ class Engine:
                 list(data.values()),
             )
             row = conn.execute("SELECT * FROM commitments WHERE id=?", (data["id"],)).fetchone()
+            self.after_capture(conn, data["id"])
             event = self._event(conn, data["id"], "commitment.created", actor, request_id,
                                 new="Captured")
             result = {"ok": True, "data": self._public(row), "event_id": event,
@@ -171,6 +178,7 @@ class Engine:
                 raise EngineError("NOT_FOUND", f"commitment {card_id} not found", status=404)
             if expected_updated_at is not None and before["updated_at"] != expected_updated_at:
                 raise EngineError("STALE_VERSION", "commitment changed; refresh and retry", status=409)
+            self.before_move(conn, card_id, target)
             move_card(card_id, target, _conn=conn, **facts)
             event = self._event(conn, card_id, "commitment.moved", actor, request_id,
                                 old=before["state"], new=target)

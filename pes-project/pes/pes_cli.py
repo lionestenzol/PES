@@ -11,9 +11,10 @@ from pes.path_e import cli as path_e_cli
 
 THE_DOOR = """PES - commitment control system
 
-One system. Five ways to run it. Every path enforces the same gates.
+Open the local workspace with pes open.
 
   Start here
+    pes open                     launch the local workspace and API
     pes init                     create the database
     pes capacity set --week ...  say how much time the week really has
     pes user add NAME --role ... register who may do work and who may certify it
@@ -43,6 +44,7 @@ One system. Five ways to run it. Every path enforces the same gates.
 def build_parser():
     parser = argparse.ArgumentParser(prog="pes", description="PES commitment control system")
     sub = parser.add_subparsers(dest="command")
+    sub.add_parser("open", help="local workspace and API").add_argument("--port", type=int, default=8081)
     temporal_cli.add_parser(sub)
     camunda_cli.add_parser(sub)
     path_d_cli.add_parser(sub)
@@ -135,6 +137,9 @@ def main(argv=None):
     if args.command is None:
         print(THE_DOOR)
         return 0
+    if args.command == "open":
+        from pes.workspace import serve
+        return serve(args.port)
     init_db()
     try:
         console = Console()

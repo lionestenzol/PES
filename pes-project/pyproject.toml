@@ -24,6 +24,7 @@ path-d = ["ortools==9.15.6755"]
 include = ["pes*"]
 
 [tool.setuptools.package-data]
+"pes.ledger" = ["pes.db", "*.json", "*.sql", "*.md", "migrations/*.sql", "webui/*"]
 "pes.camunda" = ["resources/*.bpmn", "resources/*.dmn", "resources/forms/*.form"]
 
 [tool.pytest.ini_options]

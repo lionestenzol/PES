@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS control_jobs(job_id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('intake','recovery','development')), target TEXT NOT NULL, approval_sha TEXT NOT NULL, run_id TEXT NOT NULL UNIQUE, state TEXT NOT NULL CHECK(state IN ('queued','running','finished','blocked','uncertain')), result_sha TEXT, reason TEXT, UNIQUE(kind,target));
+CREATE TABLE IF NOT EXISTS control_events(event_id INTEGER PRIMARY KEY, job_id TEXT NOT NULL REFERENCES control_jobs, state TEXT NOT NULL, detail TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);

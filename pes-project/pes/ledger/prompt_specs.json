@@ -1,0 +1,565 @@
+[
+ {
+  "id": "P-01",
+  "category": "Macro",
+  "stage": "intent",
+  "title": "Intake Conversational Script & Extraction",
+  "component": "Compartment 1 — Intake & Validation Engine",
+  "whatNeedsToKnow": [
+   "User raw input stream",
+   "Conversational context and user history",
+   "Required intake fields schema (what person wants, outcome, targets)"
+  ],
+  "whatNeedsToDo": [
+   "Strip conversational rhetoric and emotional filler",
+   "Extract core operational signal without assuming missing data",
+   "Detect ambiguity gaps and prompt for explicit parameters"
+  ],
+  "whatNeedsToProduce": [
+   "Clean parsed signal payload with discrete outcome target",
+   "Extracted parameters map and explicit constraints list"
+  ],
+  "whatConnectsTo": [
+   "Raw User Input (upstream)",
+   "Intent Sorting & Binning Engine (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Completely empty or unintelligible input",
+   "Contradictory directives that cannot be reconciled"
+  ],
+  "whatHappensNext": [
+   "Passes parsed signal to Intent Binning and Has ↔ Wants Comparator"
+  ],
+  "rules": [
+   "RULE 1: Do not manufacture missing information through assumption.",
+   "RULE 2: Preserve exact constraints stated by the human.",
+   "RULE 3: Treat compound requests as candidate split-intents."
+  ],
+  "gates": [
+   "Intake Completeness Check: Target outcome must be non-empty."
+  ],
+  "failurePaths": [
+   "Ambiguity Trap → Trigger Clarification Sub-prompt → Hold at Intake."
+  ],
+  "templateSnippet": "SYSTEM: You are the PES Intake Extractor.\nINPUT: {raw_user_input}\nINSTRUCTION: Strip conversational noise. Extract:\n1. Target Outcome\n2. Action Parameters\n3. Constraints\nDO NOT ASSUME missing details. If missing, flag as [MISSING_PREREQUISITE]."
+ },
+ {
+  "id": "P-02",
+  "category": "Micro",
+  "stage": "intent",
+  "title": "Intent Sorting & Multi-Intent Binning",
+  "component": "Compartment 1 — Intake Binning Engine",
+  "whatNeedsToKnow": [
+   "Parsed signal components",
+   "Existing operational domains (Infrastructure, Data, Auth, Governance, Ops)"
+  ],
+  "whatNeedsToDo": [
+   "Separate multi-intent requests into discrete work streams",
+   "Assign categorical bin and isolate unrelated scopes"
+  ],
+  "whatNeedsToProduce": [
+   "Discrete categorized intent containers with scope boundaries"
+  ],
+  "whatConnectsTo": [
+   "Intake Parser (upstream)",
+   "Has ↔ Wants Comparator (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Overlapping conflicting intents across mutual domains"
+  ],
+  "whatHappensNext": [
+   "Route each binned intent to Has/Wants reality check"
+  ],
+  "rules": [
+   "RULE: Never merge distinct operational targets into one monolithic work object."
+  ],
+  "gates": [
+   "Bin Consistency Gate: Target domain must have registered execution affordances."
+  ],
+  "failurePaths": [
+   "Unbinnable Scope → Escalate to Human Operator for classification."
+  ],
+  "templateSnippet": "INSTRUCTION: Analyze parsed intent. Separate independent work items.\nAssign: Primary Domain, Priority Class, and Isolation Boundaries."
+ },
+ {
+  "id": "P-03",
+  "category": "Macro",
+  "stage": "validation",
+  "title": "Has ↔ Wants Delta & Deterministic Validation Gate",
+  "component": "Compartment 1 — Feasibility & Validation Gate",
+  "whatNeedsToKnow": [
+   "Desired state (What Person Wants)",
+   "Current available state (What Person Has: assets, tokens, state)",
+   "System baseline rules and resource constraints"
+  ],
+  "whatNeedsToDo": [
+   "Compute Delta = Wants - Has",
+   "Identify prerequisite gaps and missing credentials",
+   "Enforce pass/fail deterministic gate check"
+  ],
+  "whatNeedsToProduce": [
+   "Validation Decision: PASSED | FAILED | NEEDS_CLARIFICATION",
+   "Detailed Delta inventory and gap analysis report"
+  ],
+  "whatConnectsTo": [
+   "Intent Bins (upstream)",
+   "Knowledge & Resource Graph Extraction (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Violations of hard system invariants or missing critical tokens",
+   "Target outcome physically or logically unachievable with current affordances"
+  ],
+  "whatHappensNext": [
+   "If PASSED: Permit progression into Compartment 2 (Knowledge & Resources)",
+   "If FAILED: Reject with specific gap diagnostics"
+  ],
+  "rules": [
+   "RULE: Nothing proceeds simply because the model generated something plausible.",
+   "RULE: Any unverified capability in the \"Has\" vector halts the gate."
+  ],
+  "gates": [
+   "Feasibility Gate: All required inputs must be provably accessible or constructible."
+  ],
+  "failurePaths": [
+   "Gate Rejection → Return to Intake with Missing Affordance List."
+  ],
+  "templateSnippet": "VALIDATION_GATE_RULES:\n1. Check: DesiredState != CurrentState\n2. Check: RequiredAffordances ⊆ AvailableAffordances\n3. Assert: No rule invariant breaches.\nOUTPUT: { status: \"PASSED\" | \"FAILED\", delta: [], blockers: [] }"
+ },
+ {
+  "id": "P-04",
+  "category": "Macro",
+  "stage": "knowledge_resources",
+  "title": "Knowledge Graph & Resource Affordance Mapping",
+  "component": "Compartment 2 — Knowledge & Resource Graph",
+  "whatNeedsToKnow": [
+   "Validated Intent Delta",
+   "Current system topology (databases, schemas, services, tokens, tools)",
+   "Historical execution state and audit records"
+  ],
+  "whatNeedsToDo": [
+   "Map conceptual entities into structured nodes and edges",
+   "Distinguish knowing something exists from having permission/ability to use it",
+   "Produce structured Knowledge Graph and Resource Graph"
+  ],
+  "whatNeedsToProduce": [
+   "Knowledge Graph (Entities, Types, Properties, Relational Edges)",
+   "Resource Graph (Tools, APIs, Files, Tokens, Availability status)"
+  ],
+  "whatConnectsTo": [
+   "Validation Gate (upstream)",
+   "Dependency Discovery Matrix (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Unresolved entity collision or orphaned dependencies in resource tree"
+  ],
+  "whatHappensNext": [
+   "Feed connected graph into Dependency Discovery Layer"
+  ],
+  "rules": [
+   "RULE: Distinctly isolate Knowledge (what is true) from Resources (what can act)."
+  ],
+  "gates": [
+   "Resource Availability Check: Locked or Missing resources cannot be scheduled."
+  ],
+  "failurePaths": [
+   "Resource Deficit → Trigger Resource Acquisition Workflow."
+  ],
+  "templateSnippet": "EXTRACT_GRAPHS:\nIdentify all entities, active connections, and required tools.\nTag tool availability: [AVAILABLE] | [LOCKED] | [MISSING]."
+ },
+ {
+  "id": "P-05",
+  "category": "Micro",
+  "stage": "dependencies",
+  "title": "Dependency Discovery Matrix & Condition Gating",
+  "component": "Compartment 2 — Dependency Matrix",
+  "whatNeedsToKnow": [
+   "Resource Graph and Knowledge Entities",
+   "Execution prerequisites and temporal ordering requirements"
+  ],
+  "whatNeedsToDo": [
+   "Discover all hard blockers, soft sequencing, and prerequisite conditions",
+   "Construct explicit condition matrix (Source -> Condition -> Target)"
+  ],
+  "whatNeedsToProduce": [
+   "Condition Matrix with satisfaction evaluation for every link"
+  ],
+  "whatConnectsTo": [
+   "Knowledge/Resource Graphs (upstream)",
+   "Structural Evolution: The List & The Tree (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Circular dependency loops (A requires B, B requires A)"
+  ],
+  "whatHappensNext": [
+   "Conditions govern the structural decomposition in Compartment 3"
+  ],
+  "rules": [
+   "RULE: Dependency discovery identifies conditions; structuring determines work.",
+   "RULE: Circular dependencies are catastrophic errors and abort immediately."
+  ],
+  "gates": [
+   "Acyclicity Gate: Directed graph must be a strict DAG (Directed Acyclic Graph)."
+  ],
+  "failurePaths": [
+   "Cycle Detected → Abort with Cycle Trace → Human Operator Intervention."
+  ],
+  "templateSnippet": "DISCOVER_DEPENDENCIES:\nMatrix format: [Source] -[Condition Type]-> [Target].\nAssert: Acyclic topology. Verify satisfaction status."
+ },
+ {
+  "id": "P-06",
+  "category": "Macro",
+  "stage": "list",
+  "title": "The List — Flat Operational Inventory",
+  "component": "Compartment 3 — Structural Evolution (Stage 1)",
+  "whatNeedsToKnow": [
+   "Validated Delta and Discovered Conditions"
+  ],
+  "whatNeedsToDo": [
+   "Generate an exhaustive, flat inventory of every required action and output",
+   "Ensure zero omissions prior to hierarchical nesting"
+  ],
+  "whatNeedsToProduce": [
+   "Complete sequential List of discrete items with required outputs"
+  ],
+  "whatConnectsTo": [
+   "Dependency Matrix (upstream)",
+   "The Tree Hierarchical Decomposer (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Incomplete output specification for any action item"
+  ],
+  "whatHappensNext": [
+   "Flat list is transformed into hierarchical parent/child tree"
+  ],
+  "rules": [
+   "RULE: Every list item must have a verifiable tangible output."
+  ],
+  "gates": [
+   "Completeness Audit: Does the union of list outputs satisfy the intent delta?"
+  ],
+  "failurePaths": [
+   "Omission Gap → Re-evaluate Delta against Inventory."
+  ],
+  "templateSnippet": "GENERATE_LIST:\nCatalog all necessary operations, required assets, and tangible deliverables.\nDo not nest or group yet. Keep strictly flat."
+ },
+ {
+  "id": "P-07",
+  "category": "Macro",
+  "stage": "tree",
+  "title": "The Tree — Hierarchical Decomposition",
+  "component": "Compartment 3 — Structural Evolution (Stage 2)",
+  "whatNeedsToKnow": [
+   "Flat List Inventory",
+   "Functional and operational domains"
+  ],
+  "whatNeedsToDo": [
+   "Decompose flat items into Parent Tasks and Child Subtasks",
+   "Establish structural and organizational nesting levels (Level 0, 1, 2)"
+  ],
+  "whatNeedsToProduce": [
+   "Tree Node Hierarchy with explicit parent_id pointers"
+  ],
+  "whatConnectsTo": [
+   "Flat List (upstream)",
+   "Dependency Graph (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Unbalanced depth or ambiguous ownership hierarchy"
+  ],
+  "whatHappensNext": [
+   "Tree hierarchy is cross-referenced with prerequisite dependencies"
+  ],
+  "rules": [
+   "RULE: Child tasks must be collectively exhaustive of their parent node."
+  ],
+  "gates": [
+   "Hierarchy Integrity: No leaf node without clear execution scope."
+  ],
+  "failurePaths": [
+   "Orphaned Subtask → Re-bind to appropriate parent epic."
+  ],
+  "templateSnippet": "DECOMPOSE_TREE:\nOrganize flat inventory into:\n- Epic / Objective (Root)\n  - Milestone (Parent)\n    - Subtask / Unit of Work (Leaf)"
+ },
+ {
+  "id": "P-08",
+  "category": "Macro",
+  "stage": "bpmn",
+  "title": "BPMN Operational Process Routing & Decision Gates",
+  "component": "Compartment 3 — Process Routing Engine",
+  "whatNeedsToKnow": [
+   "Dependency Graph and Tree Hierarchy",
+   "Decision points, gateways, and failure branch conditions"
+  ],
+  "whatNeedsToDo": [
+   "Map structural graph into operational sequence flows",
+   "Insert Exclusive (XOR) and Parallel (AND) gateways",
+   "Model formal Start/End events and exception routing"
+  ],
+  "whatNeedsToProduce": [
+   "Formal BPMN process diagram schema with sequence flows and gateways"
+  ],
+  "whatConnectsTo": [
+   "Dependency Graph (upstream)",
+   "Ticket Generator (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Deadlock gateways or unhandled error branch termination"
+  ],
+  "whatHappensNext": [
+   "Process activities are sliced into discrete executable tickets"
+  ],
+  "rules": [
+   "RULE: Every gateway condition must have an explicit fallback/timeout path."
+  ],
+  "gates": [
+   "BPMN Validation: All paths must reach a designated terminal EndEvent."
+  ],
+  "failurePaths": [
+   "Deadlock Branch → Refactor Gateway join logic."
+  ],
+  "templateSnippet": "ROUTING_BPMN:\nDefine:\n- StartEvent\n- Activity Tasks\n- Gateways (Parallel / Exclusive)\n- Error Boundaries & Escalation Paths\n- EndEvents"
+ },
+ {
+  "id": "P-09",
+  "category": "Macro",
+  "stage": "tickets",
+  "title": "Ticket Generation, Packaging & Executor Routing",
+  "component": "Compartment 3 — The Core Ticket Engine",
+  "whatNeedsToKnow": [
+   "BPMN Activities",
+   "Executor capability registry (Human, AI, System, Tool)",
+   "Proof standards and required evidence formats"
+  ],
+  "whatNeedsToDo": [
+   "Package each activity into a standalone, discrete executable ticket",
+   "Assign executor class (Human, AI, System, Tool)",
+   "Attach inputs, dependencies, expected result, and proof criteria"
+  ],
+  "whatNeedsToProduce": [
+   "Collection of validated V2Ticket objects ready for execution"
+  ],
+  "whatConnectsTo": [
+   "BPMN Routing (upstream)",
+   "Deterministic Middle-Box Execution Engine (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Ticket missing proof requirements or input contract"
+  ],
+  "whatHappensNext": [
+   "Tickets are sent to executor queues; Middle Box runs deterministic work"
+  ],
+  "rules": [
+   "RULE: A ticket is never a vague note; it is a self-contained contract of work.",
+   "RULE: Every ticket MUST state explicit proof criteria."
+  ],
+  "gates": [
+   "Ticket Contract Gate: Missing inputs or proof requirements block ticket issuance."
+  ],
+  "failurePaths": [
+   "Incomplete Ticket → Return to Ticket Packaging."
+  ],
+  "templateSnippet": "GENERATE_TICKETS:\nFor each activity, output:\n{\n  id: \"T-XXX\",\n  executor: \"Human\" | \"AI\" | \"System\" | \"Tool\",\n  inputs: {},\n  expected_result: \"\",\n  proof_requirement: \"\"\n}"
+ },
+ {
+  "id": "P-10",
+  "category": "Macro",
+  "stage": "execution",
+  "title": "The Middle Box — Hardened Deterministic Execution",
+  "component": "Compartment 3 — Execution Runner (Middle Box)",
+  "whatNeedsToKnow": [
+   "Active Ticket parameters and inputs",
+   "Deterministic runner harness (Node.js, SQL, API Client, Shell)"
+  ],
+  "whatNeedsToDo": [
+   "Execute work strictly deterministically without AI interference",
+   "Stream step-by-step stdout, stderr, and execution telemetry",
+   "Capture raw output artifact and execution status"
+  ],
+  "whatNeedsToProduce": [
+   "Execution result payload and raw telemetry logs"
+  ],
+  "whatConnectsTo": [
+   "Ticket Dispatcher (upstream)",
+   "Proof Verification Gate (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Runtime exception, timeout, non-zero exit code, or network failure"
+  ],
+  "whatHappensNext": [
+   "On success: Pass result to Proof Validation Gate",
+   "On failure: Generate failure telemetry and invoke Troubleshooting Loop"
+  ],
+  "rules": [
+   "RULE: AI is stepped OUT of the loop during deterministic execution.",
+   "RULE: Execution occurring does NOT automatically equal successful completion."
+  ],
+  "gates": [
+   "Execution Exit Code Check: Process must exit with code 0 and non-empty output."
+  ],
+  "failurePaths": [
+   "Non-zero Exit Code → Capture STDERR → Dispatch to Troubleshooting Pipeline."
+  ],
+  "templateSnippet": "EXECUTION_MIDDLE_BOX:\nInput: Validated Ticket\nAction: Invoke deterministic handler. AI is decoupled.\nCapture: STDOUT, STDERR, Artifacts."
+ },
+ {
+  "id": "P-11",
+  "category": "Macro",
+  "stage": "proof",
+  "title": "Proof Gate & Telemetry Verification",
+  "component": "Compartment 3 — Proof & Verification Engine",
+  "whatNeedsToKnow": [
+   "Ticket proof requirements",
+   "Submitted result artifact and evidence location"
+  ],
+  "whatNeedsToDo": [
+   "Verify submitted proof directly against required criteria",
+   "Enforce Separation of Duties (SoD) for high-risk executions"
+  ],
+  "whatNeedsToProduce": [
+   "Proof Verification Decision: VERIFIED | REJECTED",
+   "Signed verification audit stamp"
+  ],
+  "whatConnectsTo": [
+   "Middle Box Runner (upstream)",
+   "State Update & Feedback Engine (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Evidence missing, corrupted, or failing schema assertion",
+   "Self-verification attempt by unauthorized author"
+  ],
+  "whatHappensNext": [
+   "If VERIFIED: Mark ticket Completed and trigger State Update feedback loop",
+   "If REJECTED: Return ticket to Executing/Failed state"
+  ],
+  "rules": [
+   "RULE: Proof sits between raw execution and accepted completion.",
+   "RULE: No completion without verifiable evidence."
+  ],
+  "gates": [
+   "Evidence Integrity Gate: Proof artifact must be accessible and verifiable."
+  ],
+  "failurePaths": [
+   "Proof Rejected → Mark Ticket Failed → Emit Audit Warning."
+  ],
+  "templateSnippet": "VERIFY_PROOF:\nAssert: Evidence matches ProofCriteria.\nCheck: Verifier != Author (Separation of Duties).\nStatus: [VERIFIED] | [REJECTED]."
+ },
+ {
+  "id": "P-12",
+  "category": "Macro",
+  "stage": "state_update",
+  "title": "State Update & Dependency Unlock Feedback Loop",
+  "component": "Compartment 3/4 — System Feedback Engine",
+  "whatNeedsToKnow": [
+   "Verified Ticket completion result",
+   "Current Knowledge Graph, Resource Graph, and Dependency Matrix"
+  ],
+  "whatNeedsToDo": [
+   "Push execution outcomes back into Knowledge and Resource state",
+   "Re-evaluate Dependency Matrix and unlock downstream dependent tickets",
+   "Record state transition into immutable audit telemetry"
+  ],
+  "whatNeedsToProduce": [
+   "Updated Knowledge entities, freed resources, and newly UNLOCKED tickets"
+  ],
+  "whatConnectsTo": [
+   "Proof Gate (upstream)",
+   "Downstream Ticket Dispatcher & Terminal Payload (downstream)"
+  ],
+  "whatCanStopIt": [
+   "State mutation conflict or corrupted relational pointer"
+  ],
+  "whatHappensNext": [
+   "Newly unlocked tickets transition to Ready/Scheduled state",
+   "If all tickets completed: Compile Terminal JSON Payload"
+  ],
+  "rules": [
+   "RULE: Execution changes reality; state must reflect actual changed reality."
+  ],
+  "gates": [
+   "Atomic Update Gate: All graph mutations and unlocks occur in one atomic cycle."
+  ],
+  "failurePaths": [
+   "State Mutation Failure → Rollback transaction and flag system error."
+  ],
+  "templateSnippet": "STATE_FEEDBACK_LOOP:\n1. Update Knowledge/Resource Graph.\n2. Re-evaluate Dependency Matrix.\n3. For each dependent ticket: if all prerequisites satisfied, set status = READY."
+ },
+ {
+  "id": "P-13",
+  "category": "Macro",
+  "stage": "state_update",
+  "title": "Failure Isolation & Troubleshooting Pipeline Re-entry",
+  "component": "Compartment 3 — Failure & Troubleshooting Engine",
+  "whatNeedsToKnow": [
+   "Failed Ticket identity and parameters",
+   "Failure evidence, stderr, error code, and context snapshot"
+  ],
+  "whatNeedsToDo": [
+   "Capture failure evidence and generate structured Troubleshooting Ticket",
+   "Formulate root-cause hypothesis and concrete mitigation plan",
+   "Determine exact re-entry stage in the pipeline (Intake, Validation, or Execution)"
+  ],
+  "whatNeedsToProduce": [
+   "V2TroubleshootingTicket with mitigation plan and targeted re-entry point"
+  ],
+  "whatConnectsTo": [
+   "Failed Middle Box / Proof Gate (upstream)",
+   "Pipeline Re-entry Point (Intake, Resource, or Ticket layer) (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Catastrophic system failure requiring external human infrastructure intervention"
+  ],
+  "whatHappensNext": [
+   "Re-inject troubleshooting work unit into the designated pipeline compartment"
+  ],
+  "rules": [
+   "RULE: Failure is never just an error message; failure is structured work.",
+   "RULE: Troubleshooting re-enters the pipeline with explicit evidence."
+  ],
+  "gates": [
+   "Mitigation Feasibility Gate: Proposed fix must address the recorded root cause."
+  ],
+  "failurePaths": [
+   "Unresolvable Failure → Escalate to Human Administrator."
+  ],
+  "templateSnippet": "TROUBLESHOOTING_ENGINE:\nFailure detected on Ticket: {id}\nGenerate:\n1. Root cause hypothesis\n2. Mitigation steps\n3. Re-entry compartment (Intake | Resources | Execution)"
+ },
+ {
+  "id": "P-14",
+  "category": "Macro",
+  "stage": "terminal_payload",
+  "title": "Terminal JSON Payload Compiler & Machine Artifact",
+  "component": "Compartment 4 — Terminal Artifact Generator",
+  "whatNeedsToKnow": [
+   "Complete end-to-end lifecycle artifacts from Compartments 0 through 4"
+  ],
+  "whatNeedsToDo": [
+   "Compile original input, validated intent, knowledge/resource graphs, list, tree, dependencies, BPMN, tickets, proof, logs, and state updates",
+   "Compute cryptographic SHA-256 integrity hash across the document",
+   "Produce the immutable, machine-readable Terminal JSON Payload"
+  ],
+  "whatNeedsToProduce": [
+   "Immutable V2TerminalJsonPayload JSON document"
+  ],
+  "whatConnectsTo": [
+   "Entire PES V2 Pipeline (upstream)",
+   "External Consumers, Auditors, and Downstream Systems (downstream)"
+  ],
+  "whatCanStopIt": [
+   "Missing lifecycle stages or schema validation failure"
+  ],
+  "whatHappensNext": [
+   "Payload is archived to cold storage and exported to external systems"
+  ],
+  "rules": [
+   "RULE: The Terminal JSON Payload is the definitive machine-readable proof of execution.",
+   "RULE: The payload is immutable once generated."
+  ],
+  "gates": [
+   "Schema Validation Gate: Payload must conform strictly to PES V2 Terminal Schema."
+  ],
+  "failurePaths": [
+   "Payload Schema Breach → Abort compilation and flag integrity alert."
+  ],
+  "templateSnippet": "COMPILE_TERMINAL_PAYLOAD:\nPackage all compartments into comprehensive JSON.\nGenerate SHA-256 integrity hash.\nStatus: COMPLETED."
+ }
+]
